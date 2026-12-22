@@ -69,7 +69,7 @@
     .status-badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: bold; }
     .status-ok { background: #dcfce7; color: #166534; }
     .status-pending { background: #fef3c7; color: #92400e; }
-    .ledger-input { width: 110px; padding: 5px 6px; font-size: 12px; }
+    .ledger-input { width: 115px; padding: 5px 6px; font-size: 12px; }
 
     /* Loom & Tables */
     .weaver-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
@@ -179,8 +179,8 @@
       </div>
 
       <div class="menu-grid" style="margin-bottom:16px;">
-        <div class="menu-tile menu-tile-gst" id="homeOpenGstInvoice"><div class="menu-tile-title">🧾 GST INVOICE</div><div class="menu-tile-desc">கடை GST Tax Invoice உருவாக்க, வாடிக்கையாளர்களைத் தேர்ந்தெடுக்க மற்றும் PDF சேமிக்க.</div></div>
-        <div class="menu-tile menu-tile-gst" id="homeOpenLedger"><div class="menu-tile-title">📊 Invoice Amount Details</div><div class="menu-tile-desc">GST & Weaver இன்வாய்ஸ் தொகை, Credited, Carry Forward மற்றும் Status பார்க்க.</div></div>
+        <div class="menu-tile menu-tile-gst" id="homeOpenGstInvoice"><div class="menu-tile-title">🧾 GST INVOICE</div><div class="menu-tile-desc">கடை GST Tax Invoice உருவாக்க, PDF/Print செய்தவுடன் தானாக Ledger-இல் சேமிக்க.</div></div>
+        <div class="menu-tile menu-tile-gst" id="homeOpenLedger"><div class="menu-tile-title">📊 Invoice Amount Details</div><div class="menu-tile-desc">தானாகப் பதிவாகும் GST & Weaver இன்வாய்ஸ் தொகை, Credited, Carry Forward மற்றும் Status.</div></div>
         <div class="menu-tile" id="homeGoWeavers"><div class="menu-tile-title">👥 நெசவாளர் பட்டியல்</div><div class="menu-tile-desc">பவர் லூம் நெசவாளர்கள், பாவு இருப்பு மற்றும் தினசரி கூலிப் பதிவுகளைப் பார்க்க.</div></div>
         <div class="menu-tile" id="homeAddWeaver"><div class="menu-tile-title">➕ புதிய நெசவாளர்</div><div class="menu-tile-desc">புதிய நெசவாளர், முதல் லூம், பாவு மீட்டர் மற்றும் அட்வான்ஸ் விவரங்களைச் சேர்க்க.</div></div>
         <div class="menu-tile" id="homeToggleSettings"><div class="menu-tile-title">⚙️ கடை அமைப்பு</div><div class="menu-tile-desc">கடைப் பெயர் அமைப்புகள்.</div></div>
@@ -227,7 +227,7 @@
       </div>
     </div>
 
-    <!-- INVOICE AMOUNT DETAILS TAB -->
+    <!-- INVOICE AMOUNT DETAILS TAB (AUTO-POPULATED ON PDF / PRINT) -->
     <div id="ledgerScreen" class="hidden">
       <div class="top-bar">
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -250,33 +250,7 @@
             </select>
           </div>
           <div style="display:flex; align-items:flex-end;">
-            <div style="font-size:12px; color:#475569;">Credited தொகை Invoice தொகையை விட அதிகமாக இருந்தால், மீதம் அடுத்த இன்வாய்ஸின் Credited-இல் Carry Forward ஆகும்.</div>
-          </div>
-        </div>
-
-        <div id="addManualEntryBox" class="grid-3" style="margin-bottom:14px;">
-          <div>
-            <label for="ledgerInvNo">Invoice No</label>
-            <input type="text" id="ledgerInvNo" placeholder="Ex: 1 / W-1" />
-          </div>
-          <div>
-            <label for="ledgerDate">Date</label>
-            <input type="date" id="ledgerDate" />
-          </div>
-          <div>
-            <label for="ledgerAmount">Invoice Amount (₹)</label>
-            <input type="number" id="ledgerAmount" step="0.01" min="0" value="0" />
-          </div>
-          <div>
-            <label for="ledgerCredited">Credited Amount (₹)</label>
-            <input type="number" id="ledgerCredited" step="0.01" min="0" value="0" />
-          </div>
-          <div id="ledgerGstinWrap">
-            <label for="ledgerGstin">Buyer GST Number</label>
-            <input type="text" id="ledgerGstin" placeholder="Ex: 33AAAAA0000A1Z5" />
-          </div>
-          <div style="display:flex; align-items:flex-end;">
-            <button type="button" id="btnAddLedgerRow" class="btn-green" style="width:100%;">+ சேர்க்கவும்</button>
+            <div style="font-size:12px; color:#0f766e; font-weight:bold;">PDF பதிவிறக்கம் அல்லது Print செய்தவுடன் இன்வாய்ஸ் விவரங்கள் இங்கே தானாகச் சேரும். Credited Amount மட்டும் கைமுறையாக உள்ளிடலாம்.</div>
           </div>
         </div>
 
@@ -673,6 +647,60 @@
         if (typeof window.gkCloudSave === "function") window.gkCloudSave(buildDbSnapshot());
       }
 
+      function upsertLedgerEntry(list, entry, matchKeyFn) {
+        const idx = list.findIndex(matchKeyFn);
+        if (idx >= 0) {
+          list[idx] = Object.assign({}, list[idx], entry, { creditedAmount: list[idx].creditedAmount ?? 0 });
+        } else {
+          list.push(Object.assign({ creditedAmount: 0 }, entry));
+        }
+      }
+
+      function recordGstLedgerEntry() {
+        recalcInvoice();
+        const inv = document.getElementById("invoiceNoDisplay").innerText.trim() || "1";
+        const dc = document.getElementById("dcNoDisplay").innerText.trim() || "1";
+        const cust = document.getElementById("billToName").innerText.trim();
+        const totText = document.getElementById("grandTotalDisplay").innerText.trim();
+        const dt = document.getElementById("invoiceDateDisplay").innerText.trim() || todayISO();
+        const buyerGstin = document.getElementById("billToGSTIN").innerText.trim();
+        const numericTotal = parseFloat(totText.replace(/[^0-9.]/g, "")) || 0;
+        localStorage.setItem(LAST_GST_KEY, JSON.stringify({ invNo: inv, dcNo: dc, customer: cust, total: totText, date: dt }));
+        upsertLedgerEntry(gstLedger, {
+          id: Date.now(),
+          invoiceNo: inv,
+          date: dt,
+          invoiceAmount: numericTotal,
+          buyerGstin
+        }, x => String(x.invoiceNo) === String(inv) && String(x.buyerGstin || "").trim() === buyerGstin);
+        saveAll();
+      }
+
+      function recordWeaverLedgerEntry() {
+        const w = getWeaver(); if (!w) return;
+        const activeLooms = w.looms.filter(l => selectedInvoiceLoomIds.includes(l.id));
+        const looms = activeLooms.length ? activeLooms : [getLoom(w)].filter(Boolean);
+        const mode = document.getElementById("invPrintMode").value;
+        const dateVal = document.getElementById("invDateSelect").value || todayISO();
+        let totalNetWage = 0;
+        looms.forEach(l => {
+          (getWarp(l).logs || [])
+            .filter(log => mode === "all" || log.date === dateVal)
+            .forEach(log => {
+              totalNetWage += +(log.netWage ?? ((log.grossWage || 0) - (log.deductAdv || 0) - (log.midCash || 0)));
+            });
+        });
+        const labelDate = mode === "all" ? "ALL" : dateVal;
+        const invNo = `${w.name} (${looms.map(l => l.loomNo).join(", ")}) #${labelDate}`;
+        upsertLedgerEntry(weaverLedger, {
+          id: Date.now(),
+          invoiceNo: invNo,
+          date: mode === "all" ? todayISO() : dateVal,
+          invoiceAmount: Math.max(0, totalNetWage)
+        }, x => x.invoiceNo === invNo);
+        saveAll();
+      }
+
       function computeCarryForwardRows(rows, type) {
         let carryIn = 0;
         return rows.map(r => {
@@ -680,10 +708,7 @@
           const manualCredited = +r.creditedAmount || 0;
           const effectiveCredited = manualCredited + carryIn;
           const diff = effectiveCredited - invAmt;
-          let balance = 0;
-          let statusText = "";
-          let isOk = false;
-
+          let balance = 0, statusText = "", isOk = false;
           if (diff >= 0) {
             balance = 0;
             carryIn = diff;
@@ -695,16 +720,7 @@
             statusText = "Pending";
             isOk = false;
           }
-
-          return {
-            row: r,
-            invAmt,
-            manualCredited,
-            effectiveCredited,
-            balance,
-            statusText,
-            isOk
-          };
+          return { row: r, invAmt, manualCredited, effectiveCredited, balance, statusText, isOk };
         });
       }
 
@@ -714,14 +730,10 @@
         document.getElementById("tabGstLedger").classList.toggle("active", isGst);
         document.getElementById("tabWeaverLedger").classList.toggle("active", !isGst);
         document.getElementById("gstLedgerFilterRow").classList.toggle("hidden", !isGst);
-        document.getElementById("ledgerGstinWrap").classList.toggle("hidden", !isGst);
-        if (!document.getElementById("ledgerDate").value) document.getElementById("ledgerDate").value = todayISO();
 
         const gstFilterSel = document.getElementById("gstFilterSelect");
         const currentFilter = gstFilterSel.value || "ALL";
-        const uniqueGstins = Array.from(new Set(
-          gstLedger.map(x => (x.buyerGstin || "").trim()).filter(Boolean)
-        ));
+        const uniqueGstins = Array.from(new Set(gstLedger.map(x => (x.buyerGstin || "").trim()).filter(Boolean)));
         gstFilterSel.innerHTML = `<option value="ALL">அனைத்து Buyer GST Numbers</option>` +
           uniqueGstins.map(g => `<option value="${g}" ${g === currentFilter ? "selected" : ""}>${g}</option>`).join("");
 
@@ -748,7 +760,7 @@
               <td><button type="button" class="btn-red" data-del-ledger="${r.id}">நீக்கு</button></td>
             </tr>
           `;
-        }).join("") : `<tr><td colspan="7">பதிவுகள் இல்லை</td></tr>`;
+        }).join("") : `<tr><td colspan="7">PDF பதிவிறக்கம் அல்லது Print செய்தவுடன் இன்வாய்ஸ் விவரங்கள் இங்கே தானாகத் தோன்றும்.</td></tr>`;
 
         tbody.querySelectorAll(".ledger-input").forEach(inp => {
           inp.addEventListener("change", () => {
@@ -775,25 +787,6 @@
       document.getElementById("tabGstLedger").addEventListener("click", () => { activeLedgerTab = "gst"; renderLedger(); });
       document.getElementById("tabWeaverLedger").addEventListener("click", () => { activeLedgerTab = "weaver"; renderLedger(); });
       document.getElementById("gstFilterSelect").addEventListener("change", renderLedger);
-      document.getElementById("btnAddLedgerRow").addEventListener("click", () => {
-        const invNo = document.getElementById("ledgerInvNo").value.trim();
-        if (!invNo) return;
-        const entry = {
-          id: Date.now(),
-          invoiceNo: invNo,
-          date: document.getElementById("ledgerDate").value || todayISO(),
-          invoiceAmount: Math.max(0, parseFloat(document.getElementById("ledgerAmount").value) || 0),
-          creditedAmount: Math.max(0, parseFloat(document.getElementById("ledgerCredited").value) || 0),
-          buyerGstin: document.getElementById("ledgerGstin").value.trim()
-        };
-        if (activeLedgerTab === "gst") gstLedger.push(entry);
-        else weaverLedger.push(entry);
-        saveAll();
-        document.getElementById("ledgerInvNo").value = "";
-        document.getElementById("ledgerAmount").value = "0";
-        document.getElementById("ledgerCredited").value = "0";
-        renderLedger();
-      });
 
       function downloadJsonBackup() {
         const fileName = `BACKUP_${todayISO()}.json`;
@@ -924,10 +917,13 @@
       }
 
       async function exportPdfLocal(elementId, invoiceType, fileName, statusBoxId, printClass) {
+        if (invoiceType === "gst") recordGstLedgerEntry();
+        if (invoiceType === "weaver") recordWeaverLedgerEntry();
+
         const box = document.getElementById(statusBoxId), el = document.getElementById(elementId);
         if (!el || typeof window.html2pdf !== "function") {
           document.body.classList.add(printClass); window.print(); document.body.classList.remove(printClass);
-          if (box) { box.textContent = "PDF லைப்ரரி கிடைக்காததால் Print மாற்று வழியில் திறக்கப்பட்டது."; box.className = "sync-status sync-err no-print"; box.classList.remove("hidden"); }
+          if (box) { box.textContent = "Print வழியில் திறக்கப்பட்டது; Ledger-இல் தானாகச் சேர்க்கப்பட்டது."; box.className = "sync-status sync-ok no-print"; box.classList.remove("hidden"); }
           return;
         }
         const isLandscape = invoiceType === "weaver";
@@ -937,10 +933,10 @@
           const pdfBlob = pdfDoc.output("blob"), blobUrl = URL.createObjectURL(pdfBlob), link = document.createElement("a");
           link.href = blobUrl; link.download = fileName; document.body.appendChild(link); link.click(); link.remove();
           setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
-          if (box) { box.textContent = `PDF சேமிக்கப்பட்டது: ${fileName}`; box.className = "sync-status sync-ok no-print"; box.classList.remove("hidden"); }
+          if (box) { box.textContent = `PDF சேமிக்கப்பட்டது & Ledger-இல் பதிவாகியது: ${fileName}`; box.className = "sync-status sync-ok no-print"; box.classList.remove("hidden"); }
         } catch (_) {
           document.body.classList.add(printClass); window.print(); document.body.classList.remove(printClass);
-          if (box) { box.textContent = "PDF உருவாக்கத்தில் தற்காலிகப் பிழை; Print வழியில் திறக்கப்பட்டது."; box.className = "sync-status sync-err no-print"; box.classList.remove("hidden"); }
+          if (box) { box.textContent = "Print வழியில் திறக்கப்பட்டது; Ledger-இல் பதிவாகியது."; box.className = "sync-status sync-ok no-print"; box.classList.remove("hidden"); }
         }
       }
 
@@ -979,13 +975,6 @@
         const grossWage = sarees * rate, netWage = grossWage - deductAdv - midCash;
         wp.wagePerSaree = rate; l.advanceBalance = Math.max(0, (+l.advanceBalance||0) - deductAdv);
         wp.logs.unshift({ date: document.getElementById("prodDate").value||todayISO(), sarees, givenYarnKg, returnYarnKg, givenJarigaiKg, grossWage, deductAdv, midCash, netWage });
-        weaverLedger.push({
-          id: Date.now(),
-          invoiceNo: `${w.name}-${l.loomNo}`,
-          date: document.getElementById("prodDate").value || todayISO(),
-          invoiceAmount: Math.max(0, netWage),
-          creditedAmount: 0
-        });
         saveAll(); renderDetail();
       });
 
@@ -1007,7 +996,10 @@
       document.getElementById("invPrintMode").addEventListener("change", renderWeaverInvoice);
       document.getElementById("invDateSelect").addEventListener("change", renderWeaverInvoice);
       document.getElementById("btnCloseWeaverInvoice").addEventListener("click", renderDetail);
-      document.getElementById("btnPrintWeaverInvoice").addEventListener("click", () => { document.body.classList.add("print-weaver-invoice"); window.print(); document.body.classList.remove("print-weaver-invoice"); });
+      document.getElementById("btnPrintWeaverInvoice").addEventListener("click", () => {
+        recordWeaverLedgerEntry();
+        document.body.classList.add("print-weaver-invoice"); window.print(); document.body.classList.remove("print-weaver-invoice");
+      });
       document.getElementById("btnWeaverPdfDrive").addEventListener("click", () => { const w = getWeaver(); exportPdfLocal("weaverInvoiceArea", "weaver", `Weaver_${w ? w.name : "Invoice"}_${todayISO()}.pdf`, "syncStatusBox", "print-weaver-invoice"); });
 
       function populateCustomerDropdown() { const sel = document.getElementById("customerSelect"); sel.innerHTML = `<option value="">-- Choose Saved Customer --</option>`; Object.keys(customers).forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = customers[k].name; sel.appendChild(o); }); }
@@ -1027,13 +1019,11 @@
       document.getElementById("btnAddItem").addEventListener("click", () => { const tr = document.createElement("tr"); tr.innerHTML = `<td class="text-center"><span class="row-num"></span><button type="button" class="delete-row-btn">✕</button></td><td class="editable-cell item-name" contenteditable="true"></td><td class="text-right editable-cell item-qty" contenteditable="true">0</td><td class="text-right editable-cell item-price" contenteditable="true">0</td><td class="text-right font-bold item-amount">0.00</td>`; document.getElementById("itemsTableBody").appendChild(tr); recalcInvoice(); });
       document.getElementById("itemsTableBody").addEventListener("click", e => { if (e.target.classList.contains("delete-row-btn") && document.querySelectorAll("#itemsTableBody tr").length > 1) { e.target.closest("tr").remove(); recalcInvoice(); } });
       document.getElementById("itemsTableBody").addEventListener("input", recalcInvoice);
-      document.getElementById("btnGstPdfDrive").addEventListener("click", () => { recalcInvoice(); const inv = document.getElementById("invoiceNoDisplay").innerText.trim(), cust = document.getElementById("billToName").innerText.trim() || "Invoice"; exportPdfLocal("invoiceArea", "gst", `GST_Inv_${inv}_${cust}.pdf`, "gstStatusBox", "print-gst-invoice"); });
+      document.getElementById("btnGstPdfDrive").addEventListener("click", () => { const inv = document.getElementById("invoiceNoDisplay").innerText.trim(), cust = document.getElementById("billToName").innerText.trim() || "Invoice"; exportPdfLocal("invoiceArea", "gst", `GST_Inv_${inv}_${cust}.pdf`, "gstStatusBox", "print-gst-invoice"); });
       document.getElementById("btnPrintGst").addEventListener("click", () => {
-        recalcInvoice(); const inv = document.getElementById("invoiceNoDisplay").innerText.trim(), dc = document.getElementById("dcNoDisplay").innerText.trim(), cust = document.getElementById("billToName").innerText.trim(), tot = document.getElementById("grandTotalDisplay").innerText.trim(), dt = document.getElementById("invoiceDateDisplay").innerText.trim() || todayISO();
-        const buyerGstin = document.getElementById("billToGSTIN").innerText.trim();
-        const numericTotal = parseFloat(tot.replace(/[^0-9.]/g, "")) || 0;
-        localStorage.setItem(LAST_GST_KEY, JSON.stringify({ invNo: inv, dcNo: dc, customer: cust, total: tot, date: dt }));
-        gstLedger.push({ id: Date.now(), invoiceNo: inv, date: dt, invoiceAmount: numericTotal, creditedAmount: 0, buyerGstin });
+        recordGstLedgerEntry();
+        const inv = document.getElementById("invoiceNoDisplay").innerText.trim();
+        const dc = document.getElementById("dcNoDisplay").innerText.trim();
         document.body.classList.add("print-gst-invoice"); window.print(); document.body.classList.remove("print-gst-invoice");
         const next = (parseInt(inv,10)||1)+1, nextDc = (parseInt(dc,10)||1)+1;
         document.getElementById("invoiceNoDisplay").innerText = next; document.getElementById("dcNoDisplay").innerText = nextDc;
