@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>பவர் லூம் & GST INVOICE</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#14532d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GK Textiles">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root { --primary-color: #0d47a1; --border-color: #000; }
@@ -159,6 +164,7 @@
         <p class="hero-title" id="homeShopName"></p>
         <div class="cloud-bar">
           <span class="cloud-pill" id="cloudStatusText">Local DB (Blank)</span>
+          <button type="button" id="btnInstallApp" class="btn-green hidden" style="padding:4px 10px; font-size:12px;">Install App</button>
           <button type="button" id="btnLogout" class="btn-gray" style="padding:4px 10px; font-size:12px;">Logout</button>
         </div>
       </div>
@@ -834,6 +840,40 @@
 
       loadAll();
       renderHome();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      let deferredPrompt = null;
+      const installBtn = document.getElementById("btnInstallApp");
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.classList.remove("hidden");
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener("click", async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          installBtn.classList.add("hidden");
+        });
+      }
+
+      window.addEventListener("appinstalled", () => {
+        deferredPrompt = null;
+        if (installBtn) installBtn.classList.add("hidden");
+      });
     })();
   </script>
 
