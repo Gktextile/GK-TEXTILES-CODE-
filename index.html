@@ -26,6 +26,11 @@
     .btn-teal { background: #0f766e; color: #fff; }
     .btn-red { background: #dc2626; color: #fff; padding: 6px 10px; font-size: 12px; }
 
+    /* Auth Gate Modal */
+    .auth-gate { position: fixed; inset: 0; background: #0f172a; display: flex; align-items: center; justify-content: center; z-index: 10000; padding: 16px; }
+    .auth-card { background: #fff; border-radius: 12px; padding: 24px; width: 100%; max-width: 380px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+    .auth-msg { margin-top: 10px; font-size: 12px; color: #b91c1c; min-height: 18px; }
+
     /* Home */
     .hero-card { background: linear-gradient(135deg, #14532d, #166534); color: #fff; border-radius: 12px; padding: 28px 22px; margin-bottom: 16px; text-align: center; }
     .hero-title { font-size: 32px; font-weight: bold; margin: 0 0 8px 0; color: #fff; }
@@ -109,7 +114,6 @@
     .text-center { text-align: center; } .text-right { text-align: right; } .font-bold { font-weight: bold; }
     .company-title { font-size: 22px; font-weight: 900; letter-spacing: 1px; color: #000; }
     .logo-container { display: flex; align-items: center; gap: 10px; }
-    .logo-symbol { font-size: 36px; font-weight: 900; line-height: 1; color: #000; font-family: 'Times New Roman', serif; }
     .editable-cell { outline: none; min-height: 16px; }
     .editable-cell:focus { background-color: #e8f0fe; outline: 1px dashed var(--primary-color); }
     .items-table th, .tax-table th { background-color: #f2f2f2; text-align: center; font-size: 11px; }
@@ -118,7 +122,7 @@
     @media (max-width: 700px) { .grid-2, .grid-3, .dash-stats, .stats-grid, .home-extra-grid { grid-template-columns: 1fr; } .hero-title { font-size: 24px; } }
     @media print {
       body { background: #fff; padding: 0; }
-      .no-print, #homeScreen, #listScreen, #detailScreen, .control-panel, .modal-overlay, .btn-add-item, .delete-row-btn { display: none !important; }
+      .no-print, #authGate, #homeScreen, #listScreen, #detailScreen, .control-panel, .modal-overlay, .btn-add-item, .delete-row-btn { display: none !important; }
       .print-weaver-invoice #weaverInvoiceScreen { display: block !important; }
       .print-gst-invoice #gstInvoiceScreen { display: block !important; }
       .gst-wrap { max-width: 100%; }
@@ -128,6 +132,26 @@
   </style>
 </head>
 <body>
+  <!-- Full Login Modal HTML -->
+  <div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <h3 id="authTitle">Cloud Login</h3>
+      <div class="form-group">
+        <label for="authEmail">Email</label>
+        <input type="email" id="authEmail" placeholder="name@example.com" autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label for="authPassword">Password</label>
+        <input type="password" id="authPassword" placeholder="Password" autocomplete="current-password" />
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button type="button" id="btnSignIn" class="btn-green" style="flex:1;">Login</button>
+        <button type="button" id="btnSignUp" class="btn-blue" style="flex:1;">Create Account</button>
+      </div>
+      <div id="authMsg" class="auth-msg"></div>
+    </div>
+  </div>
+
   <div class="container">
     <!-- HOME -->
     <div id="homeScreen">
@@ -135,6 +159,7 @@
         <p class="hero-title" id="homeShopName"></p>
         <div class="cloud-bar">
           <span class="cloud-pill" id="cloudStatusText">Local DB (Blank)</span>
+          <button type="button" id="btnLogout" class="btn-gray" style="padding:4px 10px; font-size:12px;">Logout</button>
         </div>
       </div>
 
@@ -323,9 +348,7 @@
 
       <div id="weaverInvoiceArea">
         <div class="shop-banner">
-          <div>
-            <p class="shop-title" id="invShopName"></p>
-          </div>
+          <div><p class="shop-title" id="invShopName"></p></div>
           <div style="text-align:right; font-size:13px;">
             <div><strong>WEAVER WAGE INVOICE</strong></div>
             <div id="invModeLabel">-</div>
@@ -508,20 +531,14 @@
             WEAVERS_KEY = "gk_weavers_v6", CUST_KEY = "gk_customers_v6", INV_NO_KEY = "gk_inv_no_v6", DC_NO_KEY = "gk_dc_no_v6", LAST_GST_KEY = "gk_last_gst_v6";
 
       const defaultCustomers = {};
-
       function todayISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
       function defaultWeavers() { return []; }
 
-      let shop = { name: "" };
-      let backupEmail = "";
-      let weavers = defaultWeavers(), customers = Object.assign({}, defaultCustomers), activeWeaverId = null, selectedInvoiceLoomIds = [];
+      let shop = { name: "" }, backupEmail = "", weavers = defaultWeavers(), customers = Object.assign({}, defaultCustomers), activeWeaverId = null, selectedInvoiceLoomIds = [];
 
       function buildDbSnapshot() {
         return {
-          shop,
-          backupEmail,
-          weavers,
-          customers,
+          shop, backupEmail, weavers, customers,
           invNo: localStorage.getItem(INV_NO_KEY) || "1",
           dcNo: localStorage.getItem(DC_NO_KEY) || "1",
           lastGst: JSON.parse(localStorage.getItem(LAST_GST_KEY) || "null")
@@ -560,6 +577,7 @@
         localStorage.setItem(BACKUP_EMAIL_KEY, backupEmail);
         localStorage.setItem(WEAVERS_KEY, JSON.stringify(weavers));
         localStorage.setItem(CUST_KEY, JSON.stringify(customers));
+        if (typeof window.gkCloudSave === "function") window.gkCloudSave(buildDbSnapshot());
       }
 
       function downloadJsonBackup() {
@@ -567,11 +585,8 @@
         const blob = new Blob([JSON.stringify(buildDbSnapshot(), null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.href = url;
-        a.download = fileName;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        a.href = url; a.download = fileName;
+        document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 2000);
         return fileName;
       }
@@ -583,27 +598,16 @@
 
       function calcWarpTotals(warp) {
         if (!warp) return { logs: [], cfYarn: 0, cfJarigai: 0, recSarees: 0, balSarees: 0, reqYarn: 0, netGivenYarn: 0, balYarn: 0, reqJarigai: 0, netGivenJarigai: 0, balJarigai: 0, totalMidCash: 0, totalNetWage: 0 };
-        const logs = warp.logs || [];
-        const cfYarn = +(warp.carryForwardYarnKg || 0), cfJarigai = +(warp.carryForwardJarigaiKg || 0);
-        const recSarees = logs.reduce((s,l)=>s+(+l.sarees||0),0);
-        const givenYarn = logs.reduce((s,l)=>s+(+l.givenYarnKg||0),0);
-        const returnYarn = logs.reduce((s,l)=>s+(+l.returnYarnKg||0),0);
-        const netGivenYarn = cfYarn + givenYarn - returnYarn;
-        const netGivenJarigai = cfJarigai + logs.reduce((s,l)=>s+(+l.givenJarigaiKg||0),0);
-        const totalMidCash = logs.reduce((s,l)=>s+(+l.midCash||0),0);
-        const totalNetWage = logs.reduce((s,l)=>s+(+(l.netWage ?? ((l.grossWage||0)-(l.deductAdv||0)-(l.midCash||0)))),0);
-        const reqYarn = +(warp.totalSarees||0) * +(warp.yarnPerSaree||0);
-        const reqJarigai = +(warp.totalSarees||0) * +(warp.jarigaiPerSaree||0);
+        const logs = warp.logs || [], cfYarn = +(warp.carryForwardYarnKg || 0), cfJarigai = +(warp.carryForwardJarigaiKg || 0);
+        const recSarees = logs.reduce((s,l)=>s+(+l.sarees||0),0), givenYarn = logs.reduce((s,l)=>s+(+l.givenYarnKg||0),0), returnYarn = logs.reduce((s,l)=>s+(+l.returnYarnKg||0),0);
+        const netGivenYarn = cfYarn + givenYarn - returnYarn, netGivenJarigai = cfJarigai + logs.reduce((s,l)=>s+(+l.givenJarigaiKg||0),0);
+        const totalMidCash = logs.reduce((s,l)=>s+(+l.midCash||0),0), totalNetWage = logs.reduce((s,l)=>s+(+(l.netWage ?? ((l.grossWage||0)-(l.deductAdv||0)-(l.midCash||0)))),0);
+        const reqYarn = +(warp.totalSarees||0) * +(warp.yarnPerSaree||0), reqJarigai = +(warp.totalSarees||0) * +(warp.jarigaiPerSaree||0);
         return { logs, cfYarn, cfJarigai, recSarees, balSarees: (+warp.totalSarees||0)-recSarees, reqYarn, netGivenYarn, balYarn: reqYarn-netGivenYarn, reqJarigai, netGivenJarigai, balJarigai: reqJarigai-netGivenJarigai, totalMidCash, totalNetWage };
       }
 
       function updateCalcPreviews() {
-        const sets = [
-          ["inWarpSarees","inYarnPerSaree","inJarigaiPerSaree","addWeaverCalcPreview"],
-          ["newLoomSarees","newLoomYarnPerSaree","newLoomJarigaiPerSaree","addLoomCalcPreview"],
-          ["nextWarpSarees","nextWarpYarnPerSaree","nextWarpJarigaiPerSaree","nextWarpCalcPreview"]
-        ];
-        sets.forEach(([s,y,j,out]) => {
+        [["inWarpSarees","inYarnPerSaree","inJarigaiPerSaree","addWeaverCalcPreview"],["newLoomSarees","newLoomYarnPerSaree","newLoomJarigaiPerSaree","addLoomCalcPreview"],["nextWarpSarees","nextWarpYarnPerSaree","nextWarpJarigaiPerSaree","nextWarpCalcPreview"]].forEach(([s,y,j,out]) => {
           const sv = +document.getElementById(s).value || 0, yv = +document.getElementById(y).value || 0, jv = +document.getElementById(j).value || 0;
           document.getElementById(out).textContent = `மொத்த நூல் தேவை: ${(sv*yv).toFixed(3)} kg | மொத்த ஜரிகை தேவை: ${(sv*jv).toFixed(3)} kg`;
         });
@@ -611,11 +615,8 @@
       ["inWarpSarees","inYarnPerSaree","inJarigaiPerSaree","newLoomSarees","newLoomYarnPerSaree","newLoomJarigaiPerSaree","nextWarpSarees","nextWarpYarnPerSaree","nextWarpJarigaiPerSaree"].forEach(id => document.getElementById(id).addEventListener("input", updateCalcPreviews));
 
       function renderHomeSearch() {
-        const q = (document.getElementById("homeSearchInput").value || "").trim().toLowerCase();
-        const matches = [];
-        weavers.forEach(w => w.looms.forEach(l => {
-          if (!q || w.name.toLowerCase().includes(q) || l.loomNo.toLowerCase().includes(q)) matches.push({ w, l, bal: calcWarpTotals(getWarp(l)).balSarees });
-        }));
+        const q = (document.getElementById("homeSearchInput").value || "").trim().toLowerCase(), matches = [];
+        weavers.forEach(w => w.looms.forEach(l => { if (!q || w.name.toLowerCase().includes(q) || l.loomNo.toLowerCase().includes(q)) matches.push({ w, l, bal: calcWarpTotals(getWarp(l)).balSarees }); }));
         document.getElementById("homeSearchResults").innerHTML = matches.slice(0,8).map(m => `<div class="search-item" data-w="${m.w.id}" data-l="${m.l.id}"><span><strong>${m.w.name}</strong> • ${m.l.loomNo}</span><span>மீதம்: ${m.bal}</span></div>`).join("") || `<div style="font-size:12px;color:#64748b;">பதிவுகள் இல்லை.</div>`;
         document.querySelectorAll(".search-item").forEach(el => el.addEventListener("click", () => { activeWeaverId = +el.dataset.w; const w = getWeaver(); if (w) w.activeLoomId = +el.dataset.l; saveAll(); renderDetail(); }));
       }
@@ -646,8 +647,7 @@
 
       function renderList() {
         showScreen("listScreen");
-        const q = (document.getElementById("listSearchInput").value || "").trim().toLowerCase();
-        const box = document.getElementById("weaverListContainer");
+        const q = (document.getElementById("listSearchInput").value || "").trim().toLowerCase(), box = document.getElementById("weaverListContainer");
         box.innerHTML = "";
         weavers.filter(w => !q || w.name.toLowerCase().includes(q) || w.looms.some(l => l.loomNo.toLowerCase().includes(q))).forEach(w => {
           const meta = w.looms.map(l => `${l.loomNo} (${(+getWarp(l).warpMeter||0).toFixed(2)}m) • பாக்கி: ₹${(+l.advanceBalance||0).toFixed(0)}`).join("<br>");
@@ -661,8 +661,7 @@
       }
 
       function updateLiveWage() {
-        const s = +document.getElementById("prodSarees").value || 0, r = +document.getElementById("prodRate").value || 0, d = +document.getElementById("prodDeductAdv").value || 0, m = +document.getElementById("prodMidCash").value || 0;
-        const g = s * r;
+        const s = +document.getElementById("prodSarees").value || 0, r = +document.getElementById("prodRate").value || 0, d = +document.getElementById("prodDeductAdv").value || 0, m = +document.getElementById("prodMidCash").value || 0, g = s * r;
         document.getElementById("liveGrossWage").textContent = g.toFixed(2);
         document.getElementById("liveDeductAdv").textContent = d.toFixed(2);
         document.getElementById("liveMidCash").textContent = m.toFixed(2);
@@ -670,11 +669,9 @@
       }
 
       function renderDetail() {
-        const w = getWeaver();
-        if (!w) { renderList(); return; }
+        const w = getWeaver(); if (!w) { renderList(); return; }
         showScreen("detailScreen");
-        const l = getLoom(w);
-        if (!l) return;
+        const l = getLoom(w); if (!l) return;
         w.activeLoomId = l.id;
         const wp = getWarp(l), t = calcWarpTotals(wp);
         document.getElementById("lblWeaverName").textContent = w.name;
@@ -697,10 +694,8 @@
       }
 
       function renderWeaverInvoice() {
-        const w = getWeaver();
-        if (!w) return;
-        const activeLooms = w.looms.filter(l => selectedInvoiceLoomIds.includes(l.id));
-        const looms = activeLooms.length ? activeLooms : [getLoom(w)].filter(Boolean);
+        const w = getWeaver(); if (!w) return;
+        const activeLooms = w.looms.filter(l => selectedInvoiceLoomIds.includes(l.id)), looms = activeLooms.length ? activeLooms : [getLoom(w)].filter(Boolean);
         const mode = document.getElementById("invPrintMode").value, dateVal = document.getElementById("invDateSelect").value || todayISO();
         document.getElementById("invDateSelect").classList.toggle("hidden", mode === "all");
         document.getElementById("invModeLabel").textContent = mode === "all" ? "அனைத்து தேதிகளும்" : `தேதி: ${dateVal}`;
@@ -714,50 +709,34 @@
       }
 
       async function exportPdfLocal(elementId, invoiceType, fileName, statusBoxId, printClass) {
-        const box = document.getElementById(statusBoxId);
-        const el = document.getElementById(elementId);
-
+        const box = document.getElementById(statusBoxId), el = document.getElementById(elementId);
         if (!el || typeof window.html2pdf !== "function") {
           document.body.classList.add(printClass); window.print(); document.body.classList.remove(printClass);
           if (box) { box.textContent = "PDF லைப்ரரி கிடைக்காததால் Print மாற்று வழியில் திறக்கப்பட்டது."; box.className = "sync-status sync-err no-print"; box.classList.remove("hidden"); }
           return;
         }
-
         const isLandscape = invoiceType === "weaver";
         const opt = { margin: isLandscape ? 5 : 8, filename: fileName, image: { type: "jpeg", quality: 0.85 }, html2canvas: { scale: 1.5, useCORS: true, logging: false }, jsPDF: { unit: "mm", format: "a4", orientation: isLandscape ? "landscape" : "portrait" } };
         el.classList.add("pdf-export");
-
         try {
-          const worker = html2pdf().set(opt).from(el).toPdf();
-          const pdfDoc = await worker.get("pdf");
-          const pdfBlob = pdfDoc.output("blob");
-          const blobUrl = URL.createObjectURL(pdfBlob);
-          const link = document.createElement("a");
-          link.href = blobUrl; link.download = fileName;
-          document.body.appendChild(link); link.click(); link.remove();
+          const pdfDoc = await html2pdf().set(opt).from(el).toPdf().get("pdf");
+          const pdfBlob = pdfDoc.output("blob"), blobUrl = URL.createObjectURL(pdfBlob), link = document.createElement("a");
+          link.href = blobUrl; link.download = fileName; document.body.appendChild(link); link.click(); link.remove();
           setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
           if (box) { box.textContent = `PDF சேமிக்கப்பட்டது: ${fileName}`; box.className = "sync-status sync-ok no-print"; box.classList.remove("hidden"); }
-        } catch (pdfErr) {
+        } catch (_) {
           document.body.classList.add(printClass); window.print(); document.body.classList.remove(printClass);
           if (box) { box.textContent = "PDF உருவாக்கத்தில் தற்காலிகப் பிழை; Print வழியில் திறக்கப்பட்டது."; box.className = "sync-status sync-err no-print"; box.classList.remove("hidden"); }
-        } finally {
-          el.classList.remove("pdf-export");
-        }
+        } finally { el.classList.remove("pdf-export"); }
       }
 
-      // Navigation & Events
       document.querySelectorAll(".btnGoHome").forEach(b => b.addEventListener("click", renderHome));
       document.getElementById("homeGoWeavers").addEventListener("click", renderList);
       document.getElementById("homeAddWeaver").addEventListener("click", () => { renderList(); document.getElementById("addWeaverForm").classList.remove("hidden"); });
       document.getElementById("homeToggleSettings").addEventListener("click", () => document.getElementById("homeSettingsCard").classList.toggle("hidden"));
-      document.getElementById("btnSaveHomeSettings").addEventListener("click", () => {
-        shop.name = document.getElementById("homeShopNameInput").value.trim();
-        saveAll(); renderHome();
-      });
-      document.getElementById("backupEmailInput").addEventListener("input", e => {
-        backupEmail = e.target.value.trim();
-        localStorage.setItem(BACKUP_EMAIL_KEY, backupEmail);
-      });
+      document.getElementById("btnSaveHomeSettings").addEventListener("click", () => { shop.name = document.getElementById("homeShopNameInput").value.trim(); saveAll(); renderHome(); });
+      document.getElementById("btnLogout").addEventListener("click", () => { if (typeof window.gkLogout === "function") window.gkLogout(); });
+      document.getElementById("backupEmailInput").addEventListener("input", e => { backupEmail = e.target.value.trim(); localStorage.setItem(BACKUP_EMAIL_KEY, backupEmail); });
       document.getElementById("btnResetDemo").addEventListener("click", () => { weavers = []; activeWeaverId = null; saveAll(); renderList(); });
       document.getElementById("btnToggleAdd").addEventListener("click", () => document.getElementById("addWeaverForm").classList.toggle("hidden"));
       document.getElementById("btnBackList").addEventListener("click", renderList);
@@ -838,35 +817,92 @@
         saveAll();
       });
 
-      document.getElementById("btnBackupJson").addEventListener("click", () => {
-        const fileName = downloadJsonBackup();
-        document.getElementById("backupStatus").textContent = `Backup பதிவிறக்கப்பட்டது: ${fileName}`;
-      });
+      document.getElementById("btnBackupJson").addEventListener("click", () => { const fileName = downloadJsonBackup(); document.getElementById("backupStatus").textContent = `Backup பதிவிறக்கப்பட்டது: ${fileName}`; });
       document.getElementById("btnEmailBackup").addEventListener("click", () => {
         const email = document.getElementById("backupEmailInput").value.trim();
-        if (!email) {
-          document.getElementById("backupStatus").textContent = "முதலில் Email address உள்ளிடவும்.";
-          return;
-        }
-        backupEmail = email;
-        localStorage.setItem(BACKUP_EMAIL_KEY, backupEmail);
+        if (!email) { document.getElementById("backupStatus").textContent = "முதலில் Email address உள்ளிடவும்."; return; }
+        backupEmail = email; localStorage.setItem(BACKUP_EMAIL_KEY, backupEmail);
         const fileName = downloadJsonBackup();
-        const subject = encodeURIComponent(`JSON Backup (${todayISO()})`);
-        const body = encodeURIComponent(`JSON Backup கோப்பு பதிவிறக்கப்பட்டுள்ளது: ${fileName}\n\nமின்னஞ்சலில் அந்த .json கோப்பை attach செய்து அனுப்பவும்.`);
-        window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
+        window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`JSON Backup (${todayISO()})`)}&body=${encodeURIComponent(`JSON Backup கோப்பு பதிவிறக்கப்பட்டுள்ளது: ${fileName}\n\nமின்னஞ்சலில் அந்த .json கோப்பை attach செய்து அனுப்பவும்.`)}`;
         document.getElementById("backupStatus").textContent = `${fileName} பதிவிறக்கப்பட்டது; Email draft திறக்கப்பட்டது.`;
       });
-      document.getElementById("btnOpenDriveBackup").addEventListener("click", () => {
-        const fileName = downloadJsonBackup();
-        window.open("https://drive.google.com/drive/my-drive", "_blank", "noopener,noreferrer");
-        document.getElementById("backupStatus").textContent = `${fileName} பதிவிறக்கப்பட்டது; Google Drive-இல் upload செய்யவும்.`;
-      });
+      document.getElementById("btnOpenDriveBackup").addEventListener("click", () => { const fileName = downloadJsonBackup(); window.open("https://drive.google.com/drive/my-drive", "_blank", "noopener,noreferrer"); document.getElementById("backupStatus").textContent = `${fileName} பதிவிறக்கப்பட்டது; Google Drive-இல் upload செய்யவும்.`; });
       document.getElementById("btnRestoreJsonTrigger").addEventListener("click", () => document.getElementById("restoreFileInput").click());
       document.getElementById("restoreFileInput").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { const d = JSON.parse(ev.target.result); applyDbSnapshot(d); saveAll(); renderHome(); document.getElementById("backupStatus").textContent = "Restore வெற்றி!"; }; r.readAsText(f); });
+
+      window.gkApplyCloudSnapshot = (db) => { applyDbSnapshot(db); loadAll(); renderHome(); };
 
       loadAll();
       renderHome();
     })();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const authGate = document.getElementById("authGate");
+    const authEmail = document.getElementById("authEmail");
+    const authPassword = document.getElementById("authPassword");
+    const authMsg = document.getElementById("authMsg");
+    const statusPill = document.getElementById("cloudStatusText");
+
+    document.getElementById("btnSignIn").addEventListener("click", async () => {
+      authMsg.textContent = "";
+      try { await signInWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value); }
+      catch (e) { authMsg.textContent = e.message; }
+    });
+
+    document.getElementById("btnSignUp").addEventListener("click", async () => {
+      authMsg.textContent = "";
+      try { await createUserWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value); }
+      catch (e) { authMsg.textContent = e.message; }
+    });
+
+    window.gkCloudSave = async function (snapshot) {
+      const user = auth.currentUser;
+      if (!user) return;
+      try {
+        await setDoc(doc(db, "users", user.uid, "appData", "state"), { ...snapshot, updatedAt: new Date().toISOString() }, { merge: true });
+        if (statusPill) statusPill.textContent = "Cloud Synced";
+      } catch (_) {
+        if (statusPill) statusPill.textContent = "Sync Error";
+      }
+    };
+
+    window.gkLogout = () => signOut(auth);
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        authGate.classList.remove("hidden");
+        if (statusPill) statusPill.textContent = "Signed Out";
+        return;
+      }
+      authGate.classList.add("hidden");
+      if (statusPill) statusPill.textContent = `Cloud: ${user.email}`;
+      try {
+        const snap = await getDoc(doc(db, "users", user.uid, "appData", "state"));
+        if (snap.exists() && typeof window.gkApplyCloudSnapshot === "function") {
+          window.gkApplyCloudSnapshot(snap.data());
+        }
+      } catch (_) {
+        if (statusPill) statusPill.textContent = "Cloud Read Error";
+      }
+    });
   </script>
 </body>
 </html>
