@@ -847,7 +847,17 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -859,17 +869,130 @@
       appId: "1:360313540618:web:da22f521f1f94fed2e4ff3",
       measurementId: "G-0YDJ3Q91XK"
     };
-    const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-    const authMsg=document.getElementById("authMsg"),statusPill=document.getElementById("cloudStatusText");
-    document.getElementById("btnSignIn").addEventListener("click",async()=>{authMsg.textContent="";try{await signInWithEmailAndPassword(auth,document.getElementById("authEmail").value.trim(),document.getElementById("authPassword").value);}catch(e){authMsg.textContent=e.message;}});
-    document.getElementById("btnSignUp").addEventListener("click",async()=>{authMsg.textContent="";try{await createUserWithEmailAndPassword(auth,document.getElementById("authEmail").value.trim(),document.getElementById("authPassword").value);}catch(e){authMsg.textContent=e.message;}});
-    window.gkCloudSave=async(snap)=>{const u=auth.currentUser;if(!u)return false;try{await setDoc(doc(db,"users",u.uid,"appData","state"),{...snap,updatedAt:new Date().toISOString()},{merge:true});if(statusPill)statusPill.textContent="Cloud Synced";return true;}catch(_){return false;}};
-    window.gkLogout=()=>signOut(auth);
-    onAuthStateChanged(auth,async(user)=>{
-      if(!user){if(statusPill)statusPill.textContent="Signed Out";if(typeof window.gkOnAuthState==="function")window.gkOnAuthState(null);return;}
-      if(statusPill)statusPill.textContent=`Cloud: ${user.email}`;
-      if(typeof window.gkOnAuthState==="function")window.gkOnAuthState(user);
-      try{const snap=await getDoc(doc(db,"users",user.uid,"appData","state"));if(snap.exists()&&typeof window.gkApplyCloudSnapshot==="function")window.gkApplyCloudSnapshot(snap.data());}catch(_){}
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    const authMsg = document.getElementById("authMsg");
+    const statusPill = document.getElementById("cloudStatusText");
+    const authCard = document.querySelector("#authGate .auth-card");
+
+    if (authCard && !document.getElementById("btnGoogleLogin")) {
+      const gBtn = document.createElement("button");
+      gBtn.type = "button";
+      gBtn.id = "btnGoogleLogin";
+      gBtn.className = "btn-teal";
+      gBtn.style.cssText = "width:100%; margin-top:8px;";
+      gBtn.textContent = "Continue with Google";
+      authMsg.before(gBtn);
+
+      gBtn.addEventListener("click", async () => {
+        authMsg.textContent = "";
+        try {
+          await signInWithPopup(auth, provider);
+        } catch (err) {
+          if (err && (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment")) {
+            await signInWithRedirect(auth, provider);
+          } else {
+            authMsg.textContent = formatAuthError(err);
+          }
+        }
+      });
+    }
+
+    function formatAuthError(err) {
+      const code = err?.code || "";
+      if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+        return "Email அல்லது Password தவறு.";
+      }
+      if (code === "auth/email-already-in-use") {
+        return "இந்த Email ஏற்கனவே உள்ளது. Login பொத்தானை அழுத்தவும்.";
+      }
+      if (code === "auth/operation-not-allowed") {
+        return "Firebase Console-இல் Email/Password அல்லது Google Sign-In Enable செய்யப்படவில்லை.";
+      }
+      if (code === "auth/unauthorized-domain") {
+        return "இந்த domain Firebase Authorized Domains-இல் இல்லை.";
+      }
+      if (code === "auth/network-request-failed") {
+        return "இணைய இணைப்பு இல்லை (Network error).";
+      }
+      return err?.message || "Cloud login தோல்வியடைந்தது.";
+    }
+
+    getRedirectResult(auth).catch((err) => {
+      if (err && authMsg) authMsg.textContent = formatAuthError(err);
+    });
+
+    document.getElementById("btnSignIn").addEventListener("click", async () => {
+      authMsg.textContent = "";
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPassword").value;
+      if (!email || !pass) {
+        authMsg.textContent = "Email மற்றும் Password உள்ளிடவும்.";
+        return;
+      }
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        authMsg.textContent = formatAuthError(e);
+      }
+    });
+
+    document.getElementById("btnSignUp").addEventListener("click", async () => {
+      authMsg.textContent = "";
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPassword").value;
+      if (!email || pass.length < 6) {
+        authMsg.textContent = "குறைந்தது 6 எழுத்துகள் கொண்ட Password உள்ளிடவும்.";
+        return;
+      }
+      try {
+        await createUserWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        authMsg.textContent = formatAuthError(e);
+      }
+    });
+
+    window.gkCloudSave = async function (snap) {
+      const u = auth.currentUser;
+      if (!u) return false;
+      try {
+        await setDoc(
+          doc(db, "users", u.uid, "appData", "state"),
+          { ...snap, updatedAt: new Date().toISOString() },
+          { merge: true }
+        );
+        if (statusPill) statusPill.textContent = "Cloud Synced";
+        return true;
+      } catch (_) {
+        if (statusPill) statusPill.textContent = "Cloud Rule / Offline";
+        return false;
+      }
+    };
+
+    window.gkLogout = () => signOut(auth);
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        if (statusPill) statusPill.textContent = "Signed Out";
+        if (typeof window.gkOnAuthState === "function") window.gkOnAuthState(null);
+        return;
+      }
+      if (statusPill) statusPill.textContent = `Cloud: ${user.email || user.uid}`;
+      if (typeof window.gkOnAuthState === "function") window.gkOnAuthState(user);
+
+      try {
+        const snap = await getDoc(doc(db, "users", user.uid, "appData", "state"));
+        if (snap.exists() && typeof window.gkApplyCloudSnapshot === "function") {
+          window.gkApplyCloudSnapshot(snap.data());
+        }
+      } catch (err) {
+        if (statusPill) statusPill.textContent = "Cloud (Local Cache)";
+        console.warn("Firestore read fallback:", err?.code || err);
+      }
     });
   </script>
 </body>
