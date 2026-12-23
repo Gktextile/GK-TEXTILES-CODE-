@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ta">
+<html lang="ta" data-theme="light" data-contrast="normal">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GK Textiles — Power Loom, GST, Ledger & Statements</title>
+  <title>GK Textiles — Power Loom, GST, DC Register, Ledger & Statements</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#14532d">
   <meta name="mobile-web-app-capable" content="yes">
@@ -11,206 +11,231 @@
   <meta name="apple-mobile-web-app-title" content="GK Textiles">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
-    :root { --primary-color: #0d47a1; --border-color: #000; --brand-green: #14532d; }
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { background: #eef2f5; margin: 0; padding: 16px 16px 88px 16px; color: #0f172a; }
-    .container { max-width: 1120px; margin: 0 auto; }
+    /* 1. Typography & Colour System */
+    :root {
+      --font-sans: "Noto Sans Tamil", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --bg: #eef2f5;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --brand-green: #14532d;
+      --brand-green-2: #166534;
+      --primary-color: #0d47a1;
+      --teal: #0f766e;
+      --amber: #b45309;
+      --danger: #dc2626;
+      --border-color: #000000;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --brand-green: #22c55e;
+      --brand-green-2: #15803d;
+      --primary-color: #60a5fa;
+      --teal: #2dd4bf;
+      --amber: #fbbf24;
+      --danger: #f87171;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    html[data-contrast="high"] {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #000000;
+      --muted: #000000;
+      --border: #000000;
+      --brand-green: #004d25;
+      --primary-color: #002b80;
+      --teal: #004d40;
+      --shadow: none;
+    }
+    html[data-theme="dark"][data-contrast="high"] {
+      --bg: #000000;
+      --surface: #000000;
+      --surface-soft: #111111;
+      --text: #ffffff;
+      --muted: #ffffff;
+      --border: #ffffff;
+      --brand-green: #4ade80;
+      --primary-color: #93c5fd;
+      --teal: #5eead4;
+      --shadow: none;
+    }
+
+    * { box-sizing: border-box; font-family: var(--font-sans); }
+    body { background: var(--bg); margin: 0; padding: 14px 14px 88px 14px; color: var(--text); font-size: 14px; line-height: 1.45; }
+    .num, .loom-table td, .loom-table th, .stat-val, .dash-stat-val, .sum-box-val, .item-qty, .item-price, .item-amount {
+      font-variant-numeric: tabular-nums;
+    }
+    .container { max-width: 1140px; margin: 0 auto; }
     .hidden { display: none !important; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     h1, h2, h3, h4 { margin: 0 0 10px 0; color: var(--brand-green); }
-    .card { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
-    input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; background: #fff; }
-    label { display: block; font-size: 12px; font-weight: bold; color: #334155; margin-bottom: 4px; }
-    button { padding: 9px 15px; border: none; border-radius: 6px; font-size: 14px; font-weight: bold; cursor: pointer; }
+    input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; background: var(--surface); color: var(--text); }
+    label { display: block; font-size: 12px; font-weight: bold; color: var(--muted); margin-bottom: 4px; }
+    button { padding: 9px 14px; border: 1px solid transparent; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; }
     .btn-green { background: #15803d; color: #fff; }
     .btn-blue { background: #1d4ed8; color: #fff; }
     .btn-gray { background: #475569; color: #fff; }
     .btn-amber { background: #b45309; color: #fff; }
     .btn-teal { background: #0f766e; color: #fff; }
     .btn-red { background: #dc2626; color: #fff; padding: 6px 10px; font-size: 12px; }
+    .btn-outline { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
 
-    /* Auth Gate */
-    .auth-gate { position: fixed; inset: 0; background: #0f172a; display: flex; align-items: center; justify-content: center; z-index: 10000; padding: 16px; }
-    .auth-card { background: #fff; border-radius: 12px; padding: 24px; width: 100%; max-width: 380px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
-    .auth-msg { margin-top: 10px; font-size: 12px; color: #b91c1c; min-height: 18px; }
+    /* Auth & Role PIN Gate */
+    .auth-gate { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.94); display: flex; align-items: center; justify-content: center; z-index: 10000; padding: 16px; }
+    .auth-card { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 24px; width: 100%; max-width: 390px; box-shadow: 0 14px 36px rgba(0,0,0,0.45); }
+    .auth-msg { margin-top: 10px; font-size: 12px; color: var(--danger); min-height: 18px; }
+    .pin-row { display: flex; gap: 8px; }
 
     /* Home */
-    .hero-card { background: linear-gradient(135deg, #14532d, #166534); color: #fff; border-radius: 12px; padding: 26px 20px; margin-bottom: 16px; text-align: center; }
-    .hero-title { font-size: 30px; font-weight: bold; margin: 0 0 8px 0; color: #fff; }
-    .cloud-bar { margin-top: 10px; font-size: 12px; color: #ecfdf5; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .cloud-pill { background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 999px; }
-    .dash-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
-    .dash-stat { background: #fff; border: 1px solid #bbf7d0; border-radius: 10px; padding: 16px; text-align: center; }
-    .dash-stat-label { font-size: 12px; color: #475569; margin-bottom: 6px; font-weight: bold; }
-    .dash-stat-val { font-size: 22px; font-weight: bold; color: var(--brand-green); }
+    .hero-card { background: linear-gradient(135deg, #14532d, #0f766e); color: #fff; border-radius: 12px; padding: 22px 18px; margin-bottom: 14px; text-align: center; }
+    .hero-title { font-size: 28px; font-weight: bold; margin: 0 0 8px 0; color: #fff; }
+    .cloud-bar { margin-top: 10px; font-size: 12px; color: #ecfdf5; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .cloud-pill { background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px; font-family: var(--font-mono); }
+    .dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .dash-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+    .dash-stat-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: bold; }
+    .dash-stat-val { font-size: 21px; font-weight: bold; color: var(--brand-green); }
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .menu-tile { background: #fff; border: 2px solid #e2e8f0; border-radius: 10px; padding: 16px; text-align: left; cursor: pointer; transition: 0.15s ease; }
-    .menu-tile:hover { border-color: #15803d; background: #f0fdf4; transform: translateY(-2px); }
-    .menu-tile-gst { border-color: #93c5fd; }
-    .menu-tile-gst:hover { border-color: #0d47a1; background: #eff6ff; }
-    .menu-tile-rep { border-color: #99f6e4; }
-    .menu-tile-rep:hover { border-color: #0f766e; background: #f0fdfa; }
+    .menu-tile { background: var(--surface); border: 2px solid var(--border); border-radius: 10px; padding: 15px; text-align: left; cursor: pointer; transition: 0.15s ease; }
+    .menu-tile:hover { border-color: #15803d; transform: translateY(-2px); }
     .menu-tile-title { font-size: 15px; font-weight: bold; color: var(--brand-green); margin-bottom: 4px; }
     .menu-tile-gst .menu-tile-title { color: var(--primary-color); }
-    .menu-tile-rep .menu-tile-title { color: #0f766e; }
-    .menu-tile-desc { font-size: 12px; color: #475569; line-height: 1.4; }
-    .home-extra-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
-    .widget-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .menu-tile-rep .menu-tile-title { color: var(--teal); }
+    .menu-tile-dc .menu-tile-title { color: var(--amber); }
+    .menu-tile-desc { font-size: 12px; color: var(--muted); }
+    .home-extra-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
+    .widget-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 15px; }
     .search-results { display: flex; flex-direction: column; gap: 6px; max-height: 160px; overflow-y: auto; margin-top: 8px; }
-    .search-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; font-size: 13px; cursor: pointer; display: flex; justify-content: space-between; }
-    .alert-item { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; border-radius: 6px; padding: 8px 10px; font-size: 13px; margin-bottom: 6px; display: flex; justify-content: space-between; cursor: pointer; }
-    .alert-ok { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; border-radius: 6px; padding: 10px; font-size: 13px; }
-    .last-inv-info { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 12px; font-size: 13px; line-height: 1.7; color: #1e3a8a; }
+    .alert-item { background: rgba(245,158,11,0.14); border: 1px solid var(--amber); color: var(--text); border-radius: 6px; padding: 8px 10px; font-size: 13px; margin-bottom: 6px; display: flex; justify-content: space-between; cursor: pointer; }
+    .alert-ok { background: rgba(21,128,61,0.14); border: 1px solid #16a34a; color: var(--text); border-radius: 6px; padding: 10px; font-size: 13px; }
+    .last-inv-info { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 13px; line-height: 1.7; }
 
     /* Tabs & Badges */
     .tab-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .tab-btn { background: #e2e8f0; color: #0f172a; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; }
-    .tab-btn.active { background: var(--primary-color); color: #fff; }
-    .tab-btn.active-teal { background: #0f766e; color: #fff; }
+    .tab-btn { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); padding: 8px 13px; border-radius: 6px; font-size: 13px; font-weight: bold; }
+    .tab-btn.active { background: var(--primary-color); color: #fff; border-color: var(--primary-color); }
+    .tab-btn.active-teal { background: var(--teal); color: #fff; border-color: var(--teal); }
     .status-badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: bold; }
     .status-ok { background: #dcfce7; color: #166534; }
     .status-pending { background: #fef3c7; color: #92400e; }
-    .pay-log-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 8px; margin-top: 6px; font-size: 11px; text-align: left; }
-
-    /* Statements Summary Cards */
-    .summary-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
-    .sum-box { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 12px; text-align: center; }
-    .sum-box-label { font-size: 11px; color: #475569; font-weight: bold; margin-bottom: 4px; }
-    .sum-box-val { font-size: 17px; font-weight: bold; color: #0f766e; }
-
-    /* Loom & Tables */
-    .weaver-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
-    .weaver-card { background: #fff; border: 2px solid #bbf7d0; border-radius: 10px; padding: 16px; cursor: pointer; }
-    .weaver-card:hover { border-color: #15803d; background: #f0fdf4; }
-    .weaver-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .weaver-name { font-size: 18px; font-weight: bold; color: var(--brand-green); }
-    .weaver-meta { margin-top: 8px; font-size: 13px; color: #334155; line-height: 1.6; }
-    .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 16px; }
-    .stat-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 12px; text-align: center; }
-    .stat-label { font-size: 12px; color: #475569; margin-bottom: 4px; }
-    .stat-val { font-size: 15px; font-weight: bold; color: #065f46; }
-    .stat-sub { font-size: 11px; color: #b45309; margin-top: 2px; }
-    .live-box { background: #f8fafc; border: 1px dashed #64748b; padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
-    .calc-preview { background: #ecfdf5; border: 1px solid #86efac; color: var(--brand-green); padding: 8px 12px; border-radius: 6px; font-size: 13px; font-weight: bold; margin-bottom: 12px; }
-    .cf-note { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; padding: 8px 12px; border-radius: 6px; font-size: 13px; margin-bottom: 12px; }
-    .history-card { text-align: center; }
-    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 14px; }
-    .loom-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 780px; margin: 0 auto; }
-    .loom-table th, .loom-table td { border: 1px solid #cbd5e1; padding: 8px; text-align: center; white-space: nowrap; }
-    .loom-table th { background: var(--brand-green); color: #fff; }
-    .loom-table tfoot td { background: #f1f5f9; font-weight: bold; }
-    .loom-picker-box { background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 12px; margin-bottom: 14px; }
-    .loom-picker-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-    .loom-checks { display: flex; flex-wrap: wrap; gap: 12px; }
-    .loom-check-item { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 10px; font-size: 13px; font-weight: bold; cursor: pointer; }
-    .loom-check-item input { width: auto; margin: 0; }
-    .shop-banner { border-bottom: 2px solid var(--brand-green); padding-bottom: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-    .shop-title { font-size: 22px; font-weight: bold; color: var(--brand-green); margin: 0; }
-    .weaver-inv-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+    .pay-log-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; margin-top: 6px; font-size: 11px; text-align: left; }
     .sync-status { font-size: 13px; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; }
     .sync-ok { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
 
+    /* Statements & Loom Tables */
+    .summary-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .sum-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; }
+    .sum-box-label { font-size: 11px; color: var(--muted); font-weight: bold; margin-bottom: 4px; }
+    .sum-box-val { font-size: 17px; font-weight: bold; color: var(--teal); }
+    .weaver-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .weaver-card { background: var(--surface); border: 2px solid var(--border); border-radius: 10px; padding: 15px; cursor: pointer; }
+    .weaver-card:hover { border-color: #15803d; }
+    .weaver-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .weaver-name { font-size: 17px; font-weight: bold; color: var(--brand-green); }
+    .weaver-meta { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; }
+    .stat-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .stat-val { font-size: 15px; font-weight: bold; color: var(--brand-green); }
+    .stat-sub { font-size: 11px; color: var(--amber); margin-top: 2px; }
+    .live-box { background: var(--surface-soft); border: 1px dashed var(--border); padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+    .history-card { text-align: center; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 12px; }
+    .loom-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 760px; margin: 0 auto; }
+    .loom-table th, .loom-table td { border: 1px solid var(--border); padding: 8px; text-align: center; white-space: nowrap; }
+    .loom-table th { background: var(--brand-green); color: #fff; }
+    .loom-table tfoot td { background: var(--surface-soft); font-weight: bold; }
+    .shop-banner { border-bottom: 2px solid var(--brand-green); padding-bottom: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .shop-title { font-size: 21px; font-weight: bold; color: var(--brand-green); margin: 0; }
+    .weaver-inv-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+    .loom-picker-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .loom-picker-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .loom-checks { display: flex; flex-wrap: wrap; gap: 10px; }
+    .loom-check-item { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-size: 13px; font-weight: bold; cursor: pointer; }
+    .loom-check-item input { width: auto; margin: 0; }
+
     /* GST Invoice */
     .gst-wrap { max-width: 900px; margin: 0 auto; }
-    .control-panel { background: #fff; padding: 14px 18px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.08); margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .control-panel { background: var(--surface); border: 1px solid var(--border); padding: 12px 16px; border-radius: 8px; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
     .customer-selector { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-grow: 1; }
-    .customer-selector select { width: auto; min-width: 220px; }
-    .btn-add-item { background-color: #0288d1; color: #fff; padding: 4px 10px; font-size: 12px; margin-left: 8px; }
+    .customer-selector select { width: auto; min-width: 210px; }
+    .btn-add-item { background: #0288d1; color: #fff; padding: 4px 10px; font-size: 12px; margin-left: 8px; }
     .delete-row-btn { background: #d32f2f; color: #fff; border: none; border-radius: 3px; padding: 2px 6px; cursor: pointer; font-size: 11px; margin-left: 4px; }
     .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: center; z-index: 9999; }
     .modal-overlay.open { display: flex; }
-    .modal { background: #fff; padding: 24px; border-radius: 8px; width: 92%; max-width: 480px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
-    .modal h3 { color: var(--primary-color); }
+    .modal { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 22px; border-radius: 8px; width: 92%; max-width: 480px; }
     .form-group { margin-bottom: 10px; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
-    .invoice-box { background: #fff; padding: 22px; border: 1px solid #ccc; box-shadow: 0 0 10px rgba(0,0,0,0.08); width: 100%; }
-    .invoice-table, .header-table { width: 100%; border-collapse: collapse; margin-top: -1px; }
-    .invoice-table td, .invoice-table th, .header-table td { border: 1px solid var(--border-color); padding: 5px 8px; font-size: 12px; vertical-align: top; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+    .invoice-box { background: #fff; color: #000; padding: 16px; border: 1px solid #000; width: 100%; overflow: hidden; }
+    .invoice-table, .header-table { width: 100%; max-width: 100%; border-collapse: collapse; margin-top: -1px; table-layout: fixed; }
+    .invoice-table td, .invoice-table th, .header-table td { border: 1px solid var(--border-color); padding: 5px 6px; font-size: 11px; vertical-align: top; word-wrap: break-word; overflow-wrap: anywhere; }
+    .tax-table th, .tax-table td { padding: 4px !important; font-size: 10px !important; }
     .text-center { text-align: center; } .text-right { text-align: right; } .font-bold { font-weight: bold; }
-    .company-title { font-size: 22px; font-weight: 900; letter-spacing: 1px; color: #000; }
-    .logo-container { display: flex; align-items: center; gap: 10px; }
+    .company-title { font-size: 19px; font-weight: 900; color: #000; }
     .editable-cell { outline: none; min-height: 16px; }
-    .editable-cell:focus { background-color: #e8f0fe; outline: 1px dashed var(--primary-color); }
-    .items-table th, .tax-table th { background-color: #f2f2f2; text-align: center; font-size: 11px; }
+    .editable-cell:focus { background: #e8f0fe; outline: 1px dashed var(--primary-color); }
+    .items-table th, .tax-table th { background: #f2f2f2; color: #000; text-align: center; }
 
-    /* Dedicated PDF Print Preview Overlay */
-    .print-preview-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.85); z-index: 10050; display: none; flex-direction: column; }
+    /* Separate Print / PDF Template Overlay */
+    .print-preview-overlay { position: fixed; inset: 0; background: rgba(2,6,23,0.9); z-index: 10050; display: none; flex-direction: column; }
     .print-preview-overlay.open { display: flex; }
-    .print-preview-toolbar { background: #0f172a; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .print-preview-scroll { flex: 1; overflow: auto; padding: 20px; display: flex; justify-content: center; align-items: flex-start; }
-    .print-sheet { background: #fff; width: 210mm; min-height: 297mm; padding: 10mm; box-shadow: 0 12px 32px rgba(0,0,0,0.45); color: #000; }
-    .print-sheet.landscape { width: 297mm; min-height: 210mm; }
+    .print-preview-toolbar { background: #0f172a; color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .print-preview-scroll { flex: 1; overflow: auto; padding: 14px; display: flex; justify-content: center; align-items: flex-start; }
+    .print-sheet { background: #fff; color: #000; width: 194mm; min-height: 277mm; padding: 6mm; box-shadow: 0 12px 32px rgba(0,0,0,0.5); overflow: hidden; transform-origin: top center; }
+    .print-sheet.tpl-landscape { width: 281mm; min-height: 194mm; }
+    .print-sheet.tpl-dc { border: 2px solid #000; }
+    .print-sheet table { width: 100% !important; max-width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; }
+    .print-sheet th, .print-sheet td { word-wrap: break-word !important; overflow-wrap: anywhere !important; white-space: normal !important; color: #000 !important; border-color: #000 !important; }
     .print-sheet .btn-add-item, .print-sheet .delete-row-btn { display: none !important; }
-    .print-sheet .editable-cell { background: transparent !important; outline: none !important; }
     .print-sheet .table-wrap { overflow: visible !important; }
-    .print-sheet .loom-table { min-width: 0 !important; width: 100% !important; font-size: 10px !important; }
-    .print-sheet .loom-table th, .print-sheet .loom-table td { white-space: normal !important; word-break: break-word !important; padding: 4px !important; }
+    .print-sheet .loom-table { min-width: 0 !important; font-size: 9.5px !important; }
 
     /* Mobile Bottom Navigation */
     .mobile-bottom-nav {
-      display: none;
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      height: 64px;
-      background: #ffffff;
-      border-top: 1px solid #cbd5e1;
-      box-shadow: 0 -4px 14px rgba(15,23,42,0.08);
-      z-index: 9500;
-      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; height: 64px;
+      background: var(--surface); border-top: 1px solid var(--border); z-index: 9500;
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); grid-template-columns: repeat(5, 1fr); gap: 4px;
     }
-    .bottom-nav-btn {
-      background: transparent;
-      color: #475569;
-      border-radius: 10px;
-      padding: 4px 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-size: 10px;
-      font-weight: bold;
-    }
+    .bottom-nav-btn { background: transparent; color: var(--muted); border-radius: 10px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10px; font-weight: bold; }
     .bottom-nav-btn span.ico { font-size: 17px; line-height: 1; }
-    .bottom-nav-btn.active { background: #ecfdf5; color: var(--brand-green); }
+    .bottom-nav-btn.active { background: rgba(21,128,61,0.14); color: var(--brand-green); }
 
-    @media (max-width: 900px) {
-      .mobile-bottom-nav { display: grid; }
-      .print-sheet, .print-sheet.landscape { width: 100%; min-height: auto; padding: 6mm; }
-      .summary-strip, .grid-4 { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 820px) { .dash-stats, .stats-grid, .home-extra-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 700px) { .grid-2, .grid-3, .grid-4, .dash-stats, .stats-grid, .home-extra-grid, .summary-strip { grid-template-columns: 1fr; } .hero-title { font-size: 24px; } }
+    @media (max-width: 900px) { .mobile-bottom-nav { display: grid; } .dash-stats, .summary-strip { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 720px) { .grid-2, .grid-3, .grid-4, .stats-grid, .home-extra-grid, .dash-stats, .summary-strip { grid-template-columns: 1fr; } }
 
+    @page { size: A4 portrait; margin: 8mm; }
     @media print {
       body { background: #fff; padding: 0; margin: 0; }
-      .no-print, .mobile-bottom-nav, #authGate, .container { display: none !important; }
+      .no-print, .mobile-bottom-nav, #authGate, #pinLockModal, .container { display: none !important; }
       .print-preview-overlay, .print-preview-overlay.open { position: static; display: block !important; background: #fff; }
       .print-preview-toolbar { display: none !important; }
       .print-preview-scroll { padding: 0; overflow: visible; display: block; }
-      .print-sheet, .print-sheet.landscape { width: 100% !important; min-height: auto !important; box-shadow: none !important; padding: 0 !important; }
+      .print-sheet, .print-sheet.tpl-landscape { width: 100% !important; min-height: auto !important; box-shadow: none !important; padding: 0 !important; transform: none !important; }
     }
   </style>
 </head>
 <body>
   <!-- Cloud Login Modal -->
-  <div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div id="authGate" class="auth-gate" role="dialog" aria-modal="true">
     <div class="auth-card">
-      <h3 id="authTitle">Cloud Login</h3>
-      <div class="form-group">
-        <label for="authEmail">Email</label>
-        <input type="email" id="authEmail" placeholder="name@example.com" autocomplete="email" />
-      </div>
-      <div class="form-group">
-        <label for="authPassword">Password</label>
-        <input type="password" id="authPassword" placeholder="Password" autocomplete="current-password" />
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+      <h3>Cloud Login</h3>
+      <div class="form-group"><label for="authEmail">Email</label><input type="email" id="authEmail" autocomplete="email" /></div>
+      <div class="form-group"><label for="authPassword">Password</label><input type="password" id="authPassword" autocomplete="current-password" /></div>
+      <div class="pin-row" style="margin-top:12px;">
         <button type="button" id="btnSignIn" class="btn-green" style="flex:1;">Login</button>
         <button type="button" id="btnSignUp" class="btn-blue" style="flex:1;">Create Account</button>
       </div>
@@ -218,17 +243,36 @@
     </div>
   </div>
 
-  <!-- Dedicated PDF Print View Overlay -->
+  <!-- Role PIN Lock Modal (Mobile) -->
+  <div id="pinLockModal" class="auth-gate hidden" role="dialog" aria-modal="true">
+    <div class="auth-card">
+      <h3>🔐 Role PIN Lock</h3>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">Owner PIN (முழு உரிமை) அல்லது Operator PIN (Read-Only) உள்ளிடவும்.</div>
+      <div class="form-group"><label for="pinInput">PIN Code</label><input type="password" id="pinInput" inputmode="numeric" maxlength="6" placeholder="••••" /></div>
+      <button type="button" id="btnUnlockPin" class="btn-green" style="width:100%;">Unlock</button>
+      <div id="pinMsg" class="auth-msg"></div>
+    </div>
+  </div>
+
+  <!-- Separate Print / PDF Template Overlay -->
   <div id="printPreviewOverlay" class="print-preview-overlay" role="dialog" aria-modal="true">
     <div class="print-preview-toolbar no-print">
-      <div style="font-size:14px; font-weight:bold;" id="printPreviewTitle">PDF / Print View</div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <strong id="printPreviewTitle">PDF / Print View</strong>
+        <select id="printTemplateSelect" style="width:auto; padding:5px 8px; font-size:12px;">
+          <option value="gst">Template: GST Tax Invoice (A4)</option>
+          <option value="weaver">Template: Weaver Wage (Landscape)</option>
+          <option value="statement">Template: Multi/Loom Statement (Landscape)</option>
+          <option value="dc">Template: Delivery Challan (DC)</option>
+        </select>
+      </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" id="btnConfirmDownloadPdf" class="btn-green">⬇️ Download PDF</button>
         <button type="button" id="btnConfirmPrintNow" class="btn-blue">🖨️ Print A4</button>
         <button type="button" id="btnClosePrintPreview" class="btn-gray">✕ மூடு</button>
       </div>
     </div>
-    <div class="print-preview-scroll">
+    <div class="print-preview-scroll" id="printPreviewScroll">
       <div id="printSheetTarget" class="print-sheet"></div>
     </div>
   </div>
@@ -240,37 +284,45 @@
         <p class="hero-title" id="homeShopName"></p>
         <div class="cloud-bar">
           <span class="cloud-pill" id="cloudStatusText">Signed Out</span>
-          <button type="button" id="btnInstallApp" class="btn-green hidden" style="padding:4px 10px; font-size:12px;">Install App</button>
-          <button type="button" id="btnLogout" class="btn-gray" style="padding:4px 10px; font-size:12px;">Logout</button>
+          <span class="cloud-pill" id="roleBadgeText">Role: OWNER</span>
+          <span class="cloud-pill" id="queueBadgeText">Queue: 0</span>
+          <button type="button" id="btnToggleDark" class="btn-outline" style="padding:4px 9px; font-size:11px;">🌓 Dark</button>
+          <button type="button" id="btnToggleContrast" class="btn-outline" style="padding:4px 9px; font-size:11px;">◐ Contrast</button>
+          <button type="button" id="btnLockPinNow" class="btn-amber" style="padding:4px 9px; font-size:11px;">🔒 PIN Lock</button>
+          <button type="button" id="btnInstallApp" class="btn-green hidden" style="padding:4px 9px; font-size:11px;">Install App</button>
+          <button type="button" id="btnLogout" class="btn-gray" style="padding:4px 9px; font-size:11px;">Logout</button>
         </div>
       </div>
 
       <div class="dash-stats">
         <div class="dash-stat"><div class="dash-stat-label">மொத்த நெசவாளர்கள்</div><div class="dash-stat-val" id="dashWeavers">0</div></div>
         <div class="dash-stat"><div class="dash-stat-label">மொத்த லூம்கள்</div><div class="dash-stat-val" id="dashLooms">0</div></div>
-        <div class="dash-stat"><div class="dash-stat-label">அடுத்த GST இன்வாய்ஸ் #</div><div class="dash-stat-val" id="dashNextInvNo">1</div></div>
+        <div class="dash-stat"><div class="dash-stat-label">Pending DC</div><div class="dash-stat-val" id="dashPendingDc">0</div></div>
+        <div class="dash-stat"><div class="dash-stat-label">அடுத்த GST #</div><div class="dash-stat-val" id="dashNextInvNo">1</div></div>
       </div>
 
-      <div class="menu-grid" style="margin-bottom:16px;">
-        <div class="menu-tile menu-tile-gst" id="homeOpenGstInvoice"><div class="menu-tile-title">🧾 GST INVOICE</div><div class="menu-tile-desc">GST Tax Invoice உருவாக்க, Clean PDF View & Ledger-இல் சேமிக்க.</div></div>
-        <div class="menu-tile menu-tile-gst" id="homeOpenLedger"><div class="menu-tile-title">📊 Ledger & Accounting</div><div class="menu-tile-desc">Partial Payment Log, Carry Forward, Buyer GSTIN Filter & CSV Export.</div></div>
-        <div class="menu-tile menu-tile-rep" id="homeOpenReports"><div class="menu-tile-title">📑 Reports & Statements</div><div class="menu-tile-desc">Multi-Loom Summary, Loom Statement & Weaver Statement (PDF / CSV).</div></div>
-        <div class="menu-tile" id="homeGoWeavers"><div class="menu-tile-title">👥 நெசவாளர் பட்டியல்</div><div class="menu-tile-desc">பவர் லூம் நெசவாளர்கள், பாவு இருப்பு மற்றும் தினசரி கூலிப் பதிவுகள்.</div></div>
-        <div class="menu-tile" id="homeAddWeaver"><div class="menu-tile-title">➕ புதிய நெசவாளர்</div><div class="menu-tile-desc">புதிய நெசவாளர், முதல் லூம், பாவு மீட்டர் மற்றும் அட்வான்ஸ் சேர்க்க.</div></div>
-        <div class="menu-tile" id="homeToggleSettings"><div class="menu-tile-title">⚙️ கடை அமைப்பு</div><div class="menu-tile-desc">கடைப் பெயர் அமைப்புகள்.</div></div>
+      <div class="menu-grid" style="margin-bottom:14px;">
+        <div class="menu-tile menu-tile-gst" id="homeOpenGstInvoice"><div class="menu-tile-title">🧾 GST INVOICE</div><div class="menu-tile-desc">Auto-Fit A4 PDF, Duplicate-Safe Ledger.</div></div>
+        <div class="menu-tile menu-tile-dc" id="homeOpenDcRegister"><div class="menu-tile-title">🚚 DC Register</div><div class="menu-tile-desc">Job Work Delivery Challan Issue / Receipt & PDF.</div></div>
+        <div class="menu-tile menu-tile-rep" id="homeOpenReports"><div class="menu-tile-title">📑 Reports & Statements</div><div class="menu-tile-desc">Multi-Loom, Loom & Weaver Statements.</div></div>
+        <div class="menu-tile menu-tile-gst" id="homeOpenLedger"><div class="menu-tile-title">📊 Ledger & Accounting</div><div class="menu-tile-desc">Partial Payment, Carry Forward, GSTIN Filter.</div></div>
+        <div class="menu-tile" id="homeGoWeavers"><div class="menu-tile-title">👥 நெசவாளர் பட்டியல்</div><div class="menu-tile-desc">பாவு, நூல், ஜரிகை & கூலிப் பதிவுகள்.</div></div>
+        <div class="menu-tile owner-only" id="homeToggleSettings"><div class="menu-tile-title">⚙️ கடை & PIN அமைப்பு</div><div class="menu-tile-desc">கடைப் பெயர், Owner/Operator PIN.</div></div>
       </div>
 
-      <div id="homeSettingsCard" class="card hidden">
-        <h3>கடை அமைப்பு</h3>
-        <div class="grid-2">
+      <div id="homeSettingsCard" class="card hidden owner-only">
+        <h3>கடை & Role PIN அமைப்பு (SHA-256 Protected)</h3>
+        <div class="grid-3">
           <div><label>கடைப் பெயர்</label><input type="text" id="homeShopNameInput" /></div>
+          <div><label>புதிய Owner PIN (4-6 digits)</label><input type="password" id="ownerPinInput" inputmode="numeric" maxlength="6" placeholder="மாற்ற வேண்டுமெனில் உள்ளிடவும்" /></div>
+          <div><label>புதிய Operator PIN (4-6 digits)</label><input type="password" id="operatorPinInput" inputmode="numeric" maxlength="6" placeholder="மாற்ற வேண்டுமெனில் உள்ளிடவும்" /></div>
         </div>
         <button type="button" id="btnSaveHomeSettings" class="btn-green">சேமிக்கவும்</button>
       </div>
 
       <div class="home-extra-grid">
         <div class="widget-card">
-          <h3>🔎 விரைவுத் தேடல் (நெசவாளர் / லூம்)</h3>
+          <h3>🔎 விரைவுத் தேடல்</h3>
           <input type="text" id="homeSearchInput" placeholder="பெயர் அல்லது லூம் எண்..." />
           <div id="homeSearchResults" class="search-results"></div>
         </div>
@@ -283,116 +335,107 @@
           <div id="lowWarpAlertBox"></div>
         </div>
         <div class="widget-card">
-          <h3>💾 தரவு Backup / Restore (JSON)</h3>
-          <div style="font-size:12px; color:#475569; margin-bottom:8px;">அனைத்து தரவுகளையும் JSON-ஆகச் சேமிக்கலாம்.</div>
-          <div style="margin-bottom:8px;">
-            <label for="backupEmailInput">Backup Email Address</label>
-            <input type="email" id="backupEmailInput" />
+          <h3>💾 Backup / Restore (JSON)</h3>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <input type="email" id="backupEmailInput" placeholder="Backup Email" />
+            <button type="button" id="btnFlushQueue" class="btn-teal">↻ Sync Offline Queue</button>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" id="btnBackupJson" class="btn-teal">⬇️ Backup</button>
             <button type="button" id="btnEmailBackup" class="btn-blue">✉️ Email</button>
             <button type="button" id="btnOpenDriveBackup" class="btn-green">📁 Drive</button>
-            <button type="button" id="btnRestoreJsonTrigger" class="btn-amber">⬆️ Restore</button>
+            <button type="button" id="btnRestoreJsonTrigger" class="btn-amber owner-only">⬆️ Restore</button>
             <input type="file" id="restoreFileInput" accept=".json,application/json" class="hidden" />
           </div>
-          <div id="backupStatus" style="margin-top:8px; font-size:12px; font-weight:bold;"></div>
+          <div id="backupStatus" style="margin-top:6px; font-size:12px;"></div>
         </div>
       </div>
     </div>
 
-    <!-- REPORTS & STATEMENTS (Multi-Loom Summary, Loom Statement, Weaver Statement) -->
-    <div id="reportsScreen" class="hidden">
+    <!-- DC REGISTER -->
+    <div id="dcScreen" class="hidden">
       <div class="top-bar">
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <button type="button" class="btn-gray btnGoHome">🏠 முகப்பு</button>
-          <h1 style="margin:0;">Reports & Statements</h1>
+          <h1 style="margin:0;">Job Work DC Register</h1>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" id="btnExportReportCsv" class="btn-teal">📥 Export CSV</button>
-          <button type="button" id="btnPrintReportView" class="btn-green">📄 PDF / Print View</button>
+          <button type="button" id="btnExportDcCsv" class="btn-teal">📥 Export CSV</button>
+          <button type="button" id="btnPrintDcRegister" class="btn-green">📄 Print DC Sheet</button>
         </div>
       </div>
 
+      <form id="dcForm" class="card owner-only">
+        <h3>புதிய Delivery Challan பதிவு</h3>
+        <div class="grid-4">
+          <div><label>DC No</label><input type="text" id="dcNoInput" required /></div>
+          <div><label>தேதி</label><input type="date" id="dcDateInput" required /></div>
+          <div><label>கட்சி / நெசவாளர்</label><input type="text" id="dcPartyInput" required /></div>
+          <div><label>வகை</label><select id="dcTypeInput"><option value="Yarn Issue">Yarn Issue</option><option value="Warp Issue">Warp Issue</option><option value="Jarigai Issue">Jarigai Issue</option><option value="Saree Receipt">Saree Receipt</option><option value="Yarn Return">Yarn Return</option></select></div>
+          <div><label>பொருள் விவரம்</label><input type="text" id="dcItemInput" placeholder="எ.கா. 2/80 Warp Yarn" required /></div>
+          <div><label>அளவு (kg / pcs)</label><input type="number" id="dcQtyInput" step="0.001" value="0" required /></div>
+          <div><label>வாகனம் / குறிப்பு</label><input type="text" id="dcNoteInput" /></div>
+          <div><label>நிலை</label><select id="dcStatusInput"><option value="Pending">Pending</option><option value="Received">Received</option></select></div>
+        </div>
+        <button type="submit" class="btn-blue">+ DC சேமி</button>
+      </form>
+
+      <div id="dcPrintArea" class="card">
+        <div class="shop-banner">
+          <div><p class="shop-title" id="dcShopTitle"></p><div style="font-size:12px; color:var(--muted);">Job Work Delivery Challan Register</div></div>
+          <div style="font-size:12px;" id="dcGeneratedAt"></div>
+        </div>
+        <div class="table-wrap">
+          <table class="loom-table">
+            <thead><tr><th>DC No</th><th>தேதி</th><th>கட்சி / நெசவாளர்</th><th>வகை</th><th>பொருள்</th><th>அளவு</th><th>குறிப்பு</th><th>நிலை</th><th>செயல்</th></tr></thead>
+            <tbody id="dcTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPORTS & STATEMENTS -->
+    <div id="reportsScreen" class="hidden">
+      <div class="top-bar">
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><button type="button" class="btn-gray btnGoHome">🏠 முகப்பு</button><h1 style="margin:0;">Reports & Statements</h1></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;"><button type="button" id="btnExportReportCsv" class="btn-teal">📥 CSV</button><button type="button" id="btnPrintReportView" class="btn-green">📄 PDF / Print</button></div>
+      </div>
       <div class="card">
         <div class="tab-row">
           <button type="button" id="tabRepMulti" class="tab-btn active-teal">Multi-Loom Summary</button>
           <button type="button" id="tabRepLoom" class="tab-btn">Loom Statement</button>
           <button type="button" id="tabRepWeaver" class="tab-btn">Weaver Statement</button>
         </div>
-
         <div class="grid-3">
-          <div>
-            <label for="repMonthFilter">மாதம் (Filter)</label>
-            <input type="month" id="repMonthFilter" />
-          </div>
-          <div id="repWeaverFilterWrap" class="hidden">
-            <label for="repWeaverSelect">நெசவாளர் தேர்ந்தெடுக்கவும்</label>
-            <select id="repWeaverSelect"></select>
-          </div>
-          <div id="repLoomFilterWrap" class="hidden">
-            <label for="repLoomSelect">லூம் தேர்ந்தெடுக்கவும்</label>
-            <select id="repLoomSelect"></select>
-          </div>
+          <div><label>மாதம்</label><input type="month" id="repMonthFilter" /></div>
+          <div id="repWeaverFilterWrap" class="hidden"><label>நெசவாளர்</label><select id="repWeaverSelect"></select></div>
+          <div id="repLoomFilterWrap" class="hidden"><label>லூம்</label><select id="repLoomSelect"></select></div>
         </div>
-        <div style="margin-bottom:12px;">
-          <button type="button" id="btnClearRepMonth" class="btn-gray" style="padding:5px 10px; font-size:12px;">அனைத்து மாதங்களும் காட்டு</button>
-        </div>
-
         <div id="reportStatusBox" class="sync-status hidden no-print"></div>
-
         <div id="reportPrintArea">
-          <div class="shop-banner">
-            <div>
-              <p class="shop-title" id="repShopName"></p>
-              <div style="font-size:13px; color:#334155;" id="repSubTitle">Multi-Loom Summary</div>
-            </div>
-            <div style="text-align:right; font-size:12px; color:#334155;">
-              <div id="repPeriodLabel">அனைத்து தேதிகளும்</div>
-              <div id="repGeneratedAt"></div>
-            </div>
-          </div>
-
+          <div class="shop-banner"><div><p class="shop-title" id="repShopName"></p><div id="repSubTitle">Multi-Loom Summary</div></div><div style="text-align:right; font-size:12px;"><div id="repPeriodLabel">அனைத்து தேதிகளும்</div><div id="repGeneratedAt"></div></div></div>
           <div id="repSummaryStrip" class="summary-strip"></div>
-
-          <div class="table-wrap">
-            <table class="loom-table" id="repTable">
-              <thead id="repTableHead"></thead>
-              <tbody id="repTableBody"></tbody>
-              <tfoot id="repTableFoot"></tfoot>
-            </table>
-          </div>
+          <div class="table-wrap"><table class="loom-table"><thead id="repTableHead"></thead><tbody id="repTableBody"></tbody><tfoot id="repTableFoot"></tfoot></table></div>
         </div>
       </div>
     </div>
 
-    <!-- LEDGER & ACCOUNTING -->
+    <!-- LEDGER -->
     <div id="ledgerScreen" class="hidden">
       <div class="top-bar">
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <button type="button" class="btn-gray btnGoHome">🏠 முகப்பு</button>
-          <h1 style="margin:0;">Ledger & Accounting</h1>
-        </div>
-        <button type="button" id="btnExportLedgerCsv" class="btn-teal">📥 Export CSV</button>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><button type="button" class="btn-gray btnGoHome">🏠 முகப்பு</button><h1 style="margin:0;">Ledger & Accounting</h1></div>
+        <button type="button" id="btnExportLedgerCsv" class="btn-teal">📥 CSV</button>
       </div>
       <div class="card">
         <div class="tab-row">
           <button type="button" id="tabGstLedger" class="tab-btn active">GST Invoices</button>
           <button type="button" id="tabWeaverLedger" class="tab-btn">Weavers Invoices</button>
         </div>
-        <div id="gstLedgerFilterRow" class="grid-2" style="margin-bottom:12px;">
-          <div>
-            <label for="gstFilterSelect">Buyer GST Number Filter (GST Invoices மட்டும்)</label>
-            <select id="gstFilterSelect"><option value="ALL">அனைத்து Buyer GST Numbers</option></select>
-          </div>
-          <div style="display:flex; align-items:flex-end; font-size:12px; color:#0f766e; font-weight:bold;">PDF / Print செய்தவுடன் தானாகச் சேரும். Partial payment சேர்த்தால் Carry Forward தானாகக் கணக்கிடப்படும்.</div>
+        <div id="gstLedgerFilterRow" class="grid-2" style="margin-bottom:10px;">
+          <div><label>Buyer GSTIN Filter</label><select id="gstFilterSelect"><option value="ALL">அனைத்து Buyer GST Numbers</option></select></div>
+          <div style="display:flex; align-items:flex-end; font-size:12px; color:var(--teal); font-weight:bold;">Duplicate Ledger Prevention செயலில் உள்ளது.</div>
         </div>
-        <div class="table-wrap">
-          <table class="loom-table">
-            <thead><tr><th>Invoice No</th><th>Date</th><th>Invoice Amount</th><th>Credited Amount & Log</th><th>Balance</th><th>Status</th><th>Add Payment</th><th>நீக்கு</th></tr></thead>
-            <tbody id="ledgerTableBody"></tbody>
-          </table>
-        </div>
+        <div class="table-wrap"><table class="loom-table"><thead><tr><th>Invoice No</th><th>Date</th><th>Amount</th><th>Credited & Log</th><th>Balance</th><th>Status</th><th>Payment</th><th>நீக்கு</th></tr></thead><tbody id="ledgerTableBody"></tbody></table></div>
       </div>
     </div>
 
@@ -400,121 +443,94 @@
     <div id="listScreen" class="hidden">
       <div class="top-bar">
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><button type="button" class="btn-gray btnGoHome">🏠 முகப்பு</button><h1 style="margin:0;">நெசவாளர் பட்டியல்</h1></div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;"><button type="button" id="btnResetDemo" class="btn-gray">Clear Data</button><button type="button" id="btnToggleAdd" class="btn-green">+ புதிய நெசவாளர்</button></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;"><button type="button" id="btnResetDemo" class="btn-gray owner-only">Clear Data</button><button type="button" id="btnToggleAdd" class="btn-green owner-only">+ புதிய நெசவாளர்</button></div>
       </div>
-      <div class="card" style="padding:12px;"><input type="text" id="listSearchInput" placeholder="🔎 நெசவாளர் பெயர் அல்லது லூம் எண்ணால் தேடு..." /></div>
-      <form id="addWeaverForm" class="card hidden">
-        <h3>புதிய நெசவாளர் & முதல் லூம் / பாவு</h3>
+      <div class="card" style="padding:12px;"><input type="text" id="listSearchInput" placeholder="🔎 பெயர் அல்லது லூம்..." /></div>
+      <form id="addWeaverForm" class="card hidden owner-only">
+        <h3>புதிய நெசவாளர்</h3>
         <div class="grid-2">
-          <div><label>நெசவாளர் பெயர்</label><input type="text" id="inWeaverName" required /></div>
-          <div><label>முதல் லூம் எண்</label><input type="text" id="inLoomNo" value="Loom-1" required /></div>
-          <div><label>தொடக்க அட்வான்ஸ் / பாக்கி (₹)</label><input type="number" id="inAdvance" step="0.01" value="0" min="0" required /></div>
+          <div><label>பெயர்</label><input type="text" id="inWeaverName" required /></div>
+          <div><label>முதல் லூம்</label><input type="text" id="inLoomNo" value="Loom-1" required /></div>
+          <div><label>அட்வான்ஸ் (₹)</label><input type="number" id="inAdvance" step="0.01" value="0" min="0" required /></div>
           <div><label>பாவு மீட்டர்</label><input type="number" id="inWarpMeter" step="0.01" value="0" required /></div>
-          <div><label>பாவு மொத்த சேலைகள்</label><input type="number" id="inWarpSarees" min="1" value="1" required /></div>
-          <div><label>ஒரு சேலைக்கு நூல் எடை (kg)</label><input type="number" id="inYarnPerSaree" step="0.001" min="0" value="0" required /></div>
-          <div><label>ஒரு சேலைக்கு ஜரிகை எடை (kg)</label><input type="number" id="inJarigaiPerSaree" step="0.001" min="0" value="0" required /></div>
-          <div><label>ஒரு சேலை கூலி (₹)</label><input type="number" id="inWage" step="0.01" value="0" required /></div>
+          <div><label>பாவு சேலைகள்</label><input type="number" id="inWarpSarees" min="1" value="1" required /></div>
+          <div><label>நூல் / சேலை (kg)</label><input type="number" id="inYarnPerSaree" step="0.001" value="0" required /></div>
+          <div><label>ஜரிகை / சேலை (kg)</label><input type="number" id="inJarigaiPerSaree" step="0.001" value="0" required /></div>
+          <div><label>கூலி (₹)</label><input type="number" id="inWage" step="0.01" value="0" required /></div>
         </div>
-        <div class="calc-preview" id="addWeaverCalcPreview">மொத்த நூல் தேவை: 0.000 kg | மொத்த ஜரிகை தேவை: 0.000 kg</div>
         <button type="submit" class="btn-blue">சேமிக்கவும்</button>
       </form>
       <div id="weaverListContainer" class="weaver-grid"></div>
     </div>
 
-    <!-- DETAIL -->
+    <!-- WEAVER DETAIL -->
     <div id="detailScreen" class="hidden">
       <div class="top-bar">
-        <div style="display:flex; gap:8px; flex-wrap:wrap;"><button type="button" class="btn-gray btnGoHome">🏠 முகப்பு</button><button type="button" id="btnBackList" class="btn-gray">← பட்டியலுக்குச் செல்</button></div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;"><button type="button" id="btnToggleAddLoom" class="btn-blue">+ லூம் சேர்</button><button type="button" id="btnOpenWeaverInvoice" class="btn-amber">தனி இன்வாய்ஸ் பில்</button></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;"><button type="button" class="btn-gray btnGoHome">🏠 முகப்பு</button><button type="button" id="btnBackList" class="btn-gray">← பட்டியல்</button></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;"><button type="button" id="btnToggleAddLoom" class="btn-blue owner-only">+ லூம்</button><button type="button" id="btnOpenWeaverInvoice" class="btn-amber">தனி பில்</button></div>
       </div>
-      <div class="card">
-        <h2 id="lblWeaverName">-</h2>
-        <div class="grid-2">
-          <div><label>லூம் எண்</label><select id="selectLoom"></select></div>
-          <div><label>பாவு</label><select id="selectWarp"></select></div>
-        </div>
-      </div>
-      <form id="addLoomForm" class="card hidden">
-        <h3>புதிய லூம் சேர்க்க</h3>
+      <div class="card"><h2 id="lblWeaverName">-</h2><div class="grid-2"><div><label>லூம்</label><select id="selectLoom"></select></div><div><label>பாவு</label><select id="selectWarp"></select></div></div></div>
+      <form id="addLoomForm" class="card hidden owner-only">
+        <h3>புதிய லூம்</h3>
         <div class="grid-3">
           <div><label>லூம் எண்</label><input type="text" id="newLoomNo" value="Loom-2" required /></div>
-          <div><label>தொடக்க அட்வான்ஸ் (₹)</label><input type="number" id="newLoomAdvance" step="0.01" value="0" min="0" required /></div>
-          <div><label>பாவு மீட்டர்</label><input type="number" id="newLoomWarpMeter" step="0.01" value="0" required /></div>
-          <div><label>பாவு சேலைகள்</label><input type="number" id="newLoomSarees" min="1" value="1" required /></div>
-          <div><label>நூல் / சேலை (kg)</label><input type="number" id="newLoomYarnPerSaree" step="0.001" min="0" value="0" required /></div>
-          <div><label>ஜரிகை / சேலை (kg)</label><input type="number" id="newLoomJarigaiPerSaree" step="0.001" min="0" value="0" required /></div>
-          <div><label>கூலி (₹)</label><input type="number" id="newLoomWage" step="0.01" value="0" required /></div>
+          <div><label>அட்வான்ஸ்</label><input type="number" id="newLoomAdvance" value="0" required /></div>
+          <div><label>மீட்டர்</label><input type="number" id="newLoomWarpMeter" value="0" required /></div>
+          <div><label>சேலைகள்</label><input type="number" id="newLoomSarees" value="1" required /></div>
+          <div><label>நூல்/சேலை</label><input type="number" id="newLoomYarnPerSaree" step="0.001" value="0" required /></div>
+          <div><label>ஜரிகை/சேலை</label><input type="number" id="newLoomJarigaiPerSaree" step="0.001" value="0" required /></div>
+          <div><label>கூலி</label><input type="number" id="newLoomWage" value="0" required /></div>
         </div>
-        <div class="calc-preview" id="addLoomCalcPreview">மொத்த நூல் தேவை: 0.000 kg | மொத்த ஜரிகை தேவை: 0.000 kg</div>
-        <button type="submit" class="btn-green">லூம் சேமி</button>
+        <button type="submit" class="btn-green">சேமி</button>
       </form>
-      <div id="carryForwardBanner" class="cf-note hidden"></div>
       <div class="stats-grid">
-        <div class="stat-box"><div class="stat-label">சேலை (பெற்றது / மீதம்)</div><div class="stat-val" id="statSarees">0 / 0</div><div class="stat-sub" id="statMeterSub"></div></div>
-        <div class="stat-box"><div class="stat-label">நூல் மீதம்</div><div class="stat-val" id="statYarnBal">0.000 kg</div><div class="stat-sub" id="statYarnReqSub"></div></div>
-        <div class="stat-box"><div class="stat-label">ஜரிகை மீதம்</div><div class="stat-val" id="statJarigaiBal">0.000 kg</div><div class="stat-sub" id="statJarigaiReqSub"></div></div>
-        <div class="stat-box"><div class="stat-label">அட்வான்ஸ் மீதம்</div><div class="stat-val" id="statAdvBal">₹0.00</div></div>
-        <div class="stat-box"><div class="stat-label">நிகர கூலி (ரு கழித்து)</div><div class="stat-val" id="statWage">₹0.00</div><div class="stat-sub" id="statMidCashSub"></div></div>
+        <div class="stat-box"><div class="stat-label">சேலை</div><div class="stat-val" id="statSarees">0 / 0</div></div>
+        <div class="stat-box"><div class="stat-label">நூல் மீதம்</div><div class="stat-val" id="statYarnBal">0.000 kg</div></div>
+        <div class="stat-box"><div class="stat-label">ஜரிகை மீதம்</div><div class="stat-val" id="statJarigaiBal">0.000 kg</div></div>
+        <div class="stat-box"><div class="stat-label">பாக்கி</div><div class="stat-val" id="statAdvBal">₹0.00</div></div>
+        <div class="stat-box"><div class="stat-label">நிகர கூலி</div><div class="stat-val" id="statWage">₹0.00</div></div>
       </div>
-      <form id="prodForm" class="card">
-        <h3>சேலை / நூல் / Return நூல் / ஜரிகை / அட்வான்ஸ் / ரு பதிவு</h3>
+      <form id="prodForm" class="card owner-only">
+        <h3>தினசரி பதிவு</h3>
         <div class="grid-3">
           <div><label>தேதி</label><input type="date" id="prodDate" required /></div>
-          <div><label>சேலை எண்ணிக்கை</label><input type="number" id="prodSarees" min="0" step="1" value="0" required /></div>
-          <div><label>ஒரு சேலை கூலி (₹)</label><input type="number" id="prodRate" step="0.01" value="0" required /></div>
-          <div><label>கொடுத்த நூல் (kg)</label><input type="number" id="prodGivenYarn" min="0" step="0.001" value="0" required /></div>
-          <div><label>திரும்பப் பெற்ற நூல் (kg)</label><input type="number" id="prodReturnYarn" min="0" step="0.001" value="0" required /></div>
-          <div><label>கொடுத்த ஜரிகை (kg)</label><input type="number" id="prodGivenJarigai" min="0" step="0.001" value="0" required /></div>
-          <div><label>அட்வான்ஸ் கழித்தல் (-பாக்கி ₹)</label><input type="number" id="prodDeductAdv" min="0" step="0.01" value="0" required /></div>
-          <div><label>நடுவாரப் பணம் (ரு ₹)</label><input type="number" id="prodMidCash" min="0" step="0.01" value="0" required /></div>
+          <div><label>சேலை</label><input type="number" id="prodSarees" value="0" required /></div>
+          <div><label>கூலி / சேலை</label><input type="number" id="prodRate" step="0.01" value="0" required /></div>
+          <div><label>கொடுத்த நூல்</label><input type="number" id="prodGivenYarn" step="0.001" value="0" required /></div>
+          <div><label>Return நூல்</label><input type="number" id="prodReturnYarn" step="0.001" value="0" required /></div>
+          <div><label>ஜரிகை</label><input type="number" id="prodGivenJarigai" step="0.001" value="0" required /></div>
+          <div><label>-பாக்கி</label><input type="number" id="prodDeductAdv" step="0.01" value="0" required /></div>
+          <div><label>-ரு</label><input type="number" id="prodMidCash" step="0.01" value="0" required /></div>
         </div>
-        <div class="live-box">
-          <div><strong>மொத்த கூலி:</strong> ₹<span id="liveGrossWage">0.00</span></div>
-          <div><strong>-பாக்கி:</strong> -₹<span id="liveDeductAdv">0.00</span></div>
-          <div><strong>-ரு:</strong> -₹<span id="liveMidCash">0.00</span></div>
-          <div><strong>நிகர கூலி:</strong> ₹<span id="liveNetWage">0.00</span></div>
-        </div>
-        <button type="submit" class="btn-green">பதிவைச் சேமி</button>
+        <div class="live-box"><div>மொத்தம்: ₹<span id="liveGrossWage">0.00</span></div><div>நிகரம்: ₹<span id="liveNetWage">0.00</span></div></div>
+        <button type="submit" class="btn-green">சேமி</button>
       </form>
       <div class="card history-card">
         <h3>பதிவுகள் (<span id="lblActiveWarpTitle">-</span>)</h3>
-        <div class="table-wrap"><table class="loom-table"><thead><tr><th>தேதி</th><th>சேலை</th><th>கொடுத்த நூல்</th><th>Return நூல்</th><th>ஜரிகை</th><th>கூலி</th><th>-பாக்கி</th><th>-ரு</th><th>நிகர கூலி</th><th>நீக்கு</th></tr></thead><tbody id="historyBody"></tbody></table></div>
-      </div>
-      <div class="card">
-        <h4>புதிய பாவு (Next Warp) தொடங்கு</h4>
-        <div class="grid-3">
-          <div><label>பாவு மீட்டர்</label><input type="number" id="nextWarpMeter" step="0.01" value="0" /></div>
-          <div><label>பாவு சேலைகள்</label><input type="number" id="nextWarpSarees" min="1" value="1" /></div>
-          <div><label>நூல் / சேலை (kg)</label><input type="number" id="nextWarpYarnPerSaree" step="0.001" min="0" value="0" /></div>
-          <div><label>ஜரிகை / சேலை (kg)</label><input type="number" id="nextWarpJarigaiPerSaree" step="0.001" min="0" value="0" /></div>
-        </div>
-        <div class="calc-preview" id="nextWarpCalcPreview">மொத்த நூல் தேவை: 0.000 kg | மொத்த ஜரிகை தேவை: 0.000 kg</div>
-        <button type="button" id="btnNextWarp" class="btn-blue">புதிய பாவு தொடங்கு</button>
+        <div class="table-wrap"><table class="loom-table"><thead><tr><th>தேதி</th><th>சேலை</th><th>நூல்</th><th>Return</th><th>ஜரிகை</th><th>கூலி</th><th>-பாக்கி</th><th>-ரு</th><th>நிகரம்</th><th>நீக்கு</th></tr></thead><tbody id="historyBody"></tbody></table></div>
       </div>
     </div>
 
     <!-- WEAVER INVOICE -->
     <div id="weaverInvoiceScreen" class="card hidden">
       <div class="top-bar no-print">
-        <button type="button" id="btnCloseWeaverInvoice" class="btn-gray">← பதிவுப் பக்கத்திற்குச் செல்</button>
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <select id="invPrintMode" style="width:auto;"><option value="single">குறிப்பிட்ட தேதி</option><option value="all">அனைத்து தேதிகளும்</option></select>
+        <button type="button" id="btnCloseWeaverInvoice" class="btn-gray">← பதிவு</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <select id="invPrintMode" style="width:auto;"><option value="single">குறிப்பிட்ட தேதி</option><option value="all">அனைத்தும்</option></select>
           <input type="date" id="invDateSelect" style="width:auto;" />
-          <button type="button" id="btnWeaverPdfDrive" class="btn-green">PDF Print View</button>
-          <button type="button" id="btnPrintWeaverInvoice" class="btn-gray">பில் பிரிண்ட்</button>
+          <button type="button" id="btnWeaverPdfDrive" class="btn-green">PDF View</button>
         </div>
       </div>
       <div class="loom-picker-box no-print">
-        <div class="loom-picker-head"><strong>பில்லில் சேர்க்க வேண்டிய லூம்களைத் தேர்ந்தெடுக்கவும்:</strong><button type="button" id="btnSelectAllLooms" class="btn-green" style="padding:6px 10px; font-size:12px;">அனைத்து லூம்களும்</button></div>
+        <div class="loom-picker-head"><strong>லூம்கள்:</strong><button type="button" id="btnSelectAllLooms" class="btn-green" style="padding:5px 10px; font-size:12px;">அனைத்தும்</button></div>
         <div id="invoiceLoomChecks" class="loom-checks"></div>
       </div>
       <div id="syncStatusBox" class="sync-status hidden no-print"></div>
       <div id="weaverInvoiceArea">
-        <div class="shop-banner"><div><p class="shop-title" id="invShopName"></p></div><div style="text-align:right; font-size:13px;"><div><strong>WEAVER WAGE INVOICE</strong></div><div id="invModeLabel">-</div></div></div>
-        <div class="weaver-inv-box"><div><strong>நெசவாளர்:</strong> <span id="invName"></span></div><div><strong>லூம்கள்:</strong> <span id="invLoom"></span></div><div><strong>அட்வான்ஸ் பாக்கி:</strong> <strong id="invAdvBalanceTop">₹0.00</strong></div></div>
-        <div class="table-wrap"><table class="loom-table"><thead><tr><th>லூம்</th><th>தேதி</th><th>சேலை</th><th>நூல் (kg)</th><th>ஜரிகை (kg)</th><th>கூலி (₹)</th><th>-பாக்கி (₹)</th><th>-ரு (₹)</th><th>நிகர கூலி (₹)</th></tr></thead><tbody id="invMainRows"></tbody></table></div>
-        <h3>பாவு நூல், ஜரிகை & சேலை சுருக்கம் (லூம் வாரியாக)</h3>
-        <div class="table-wrap"><table class="loom-table"><thead><tr><th>லூம்</th><th>பாக்கி (₹)</th><th>நூல் தேவை</th><th>நூல் கொடுத்தது</th><th>நூல் மீதம்</th><th>சேலை மொத்தம்</th><th>சேலை பெற்றது</th><th>சேலை மீதம்</th><th>ஜரிகை தேவை</th><th>ஜரிகை கொடுத்தது</th><th>ஜரிகை மீதம்</th></tr></thead><tbody id="invPerLoomSummaryRows"></tbody></table></div>
+        <div class="shop-banner"><div><p class="shop-title" id="invShopName"></p></div><div style="text-align:right; font-size:13px;"><strong>WEAVER WAGE INVOICE</strong></div></div>
+        <div class="weaver-inv-box"><div>நெசவாளர்: <strong id="invName"></strong></div><div>லூம்கள்: <strong id="invLoom"></strong></div><div>பாக்கி: <strong id="invAdvBalanceTop">₹0.00</strong></div></div>
+        <div class="table-wrap"><table class="loom-table"><thead><tr><th>லூம்</th><th>தேதி</th><th>சேலை</th><th>நூல்</th><th>ஜரிகை</th><th>கூலி</th><th>-பாக்கி</th><th>-ரு</th><th>நிகரம்</th></tr></thead><tbody id="invMainRows"></tbody></table></div>
+        <div class="table-wrap"><table class="loom-table"><thead><tr><th>லூம்</th><th>பாக்கி</th><th>நூல் தேவை</th><th>கொடுத்தது</th><th>மீதம்</th><th>சேலை</th><th>பெற்றது</th><th>மீதம்</th><th>ஜரிகை மீதம்</th></tr></thead><tbody id="invPerLoomSummaryRows"></tbody></table></div>
       </div>
     </div>
 
@@ -524,78 +540,67 @@
         <div class="control-panel no-print">
           <div class="customer-selector">
             <button type="button" class="btn-gray btnGoHome">🏠 முகப்பு</button>
-            <label for="customerSelect">👤 வாடிக்கையாளர்:</label>
-            <select id="customerSelect"><option value="">-- Choose Saved Customer --</option></select>
-            <button type="button" class="btn-gray" id="btnOpenModal">+ Add New Customer</button>
+            <select id="customerSelect"><option value="">-- Saved Customer --</option></select>
+            <button type="button" class="btn-gray owner-only" id="btnOpenModal">+ Customer</button>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" id="btnGstPdfDrive" class="btn-green">📄 PDF Print View</button>
-            <button type="button" id="btnPrintGst" class="btn-blue">🖨️ Print & Next Inv</button>
+            <button type="button" id="btnGstPdfDrive" class="btn-green">📄 PDF View</button>
+            <button type="button" id="btnPrintGst" class="btn-blue owner-only">🖨️ Print & Next</button>
           </div>
         </div>
         <div class="invoice-box" id="invoiceArea">
           <table class="header-table">
+            <colgroup><col style="width:22%;"><col style="width:50%;"><col style="width:28%;"></colgroup>
             <tr>
-              <td style="width:25%; vertical-align:middle;"><div class="logo-container"><div class="editable-cell" contenteditable="true" style="font-weight:900; font-size:16px;"></div></div></td>
-              <td class="text-center" style="width:50%; vertical-align:middle;"><div style="font-size:16px; font-weight:bold;">Tax Invoice</div><div class="company-title editable-cell" contenteditable="true"></div></td>
-              <td style="width:25%; font-size:10px;" class="text-right"><div class="font-bold">ORIGINAL FOR RECIPIENT</div><br><br><div>GSTIN: <span class="font-bold editable-cell" contenteditable="true"></span></div></td>
+              <td><div class="editable-cell" contenteditable="true" style="font-weight:900;"></div></td>
+              <td class="text-center"><div style="font-weight:bold;">Tax Invoice</div><div class="company-title editable-cell" contenteditable="true"></div></td>
+              <td class="text-right" style="font-size:10px;"><div class="font-bold">ORIGINAL</div><br><div>GSTIN: <span class="editable-cell" contenteditable="true"></span></div></td>
             </tr>
           </table>
           <table class="invoice-table">
+            <colgroup><col style="width:46%;"><col style="width:27%;"><col style="width:27%;"></colgroup>
             <tr>
-              <td style="width:50%;" rowspan="2">
-                <div class="font-bold" style="text-decoration:underline; margin-bottom:4px;">Bill To:</div>
+              <td rowspan="2">
+                <div class="font-bold" style="text-decoration:underline;">Bill To:</div>
                 <div class="font-bold editable-cell" id="billToName" contenteditable="true"></div>
-                <div class="editable-cell" id="billToAddress" contenteditable="true" style="white-space:pre-line;"></div>
-                <div>Contact No: <span class="editable-cell" id="billToPhone" contenteditable="true"></span></div>
+                <div class="editable-cell" id="billToAddress" contenteditable="true"></div>
+                <div>Phone: <span class="editable-cell" id="billToPhone" contenteditable="true"></span></div>
                 <div>GSTIN: <span class="font-bold editable-cell" id="billToGSTIN" contenteditable="true"></span></div>
-                <div>State: <span class="editable-cell" id="billToState" contenteditable="true"></span></div>
               </td>
-              <td style="width:25%;"><div>Invoice No.: <span class="font-bold editable-cell" id="invoiceNoDisplay" contenteditable="true">1</span></div><div>Date: <span class="editable-cell" id="invoiceDateDisplay" contenteditable="true"></span></div><div>Due Date: <span class="editable-cell" id="dueDateDisplay" contenteditable="true"></span></div></td>
-              <td style="width:25%;"><div>DC No: <span class="editable-cell font-bold" id="dcNoDisplay" contenteditable="true">1</span></div><br><div>Place Of Supply: <span class="editable-cell" contenteditable="true"></span></div></td>
+              <td><div>Inv #: <span class="font-bold editable-cell" id="invoiceNoDisplay" contenteditable="true">1</span></div><div>Date: <span class="editable-cell" id="invoiceDateDisplay" contenteditable="true"></span></div></td>
+              <td><div>DC #: <span class="font-bold editable-cell" id="dcNoDisplay" contenteditable="true">1</span></div><div>Supply: <span class="editable-cell" contenteditable="true"></span></div></td>
             </tr>
             <tr>
-              <td colspan="2" style="padding:0;">
-                <table style="width:100%; border-collapse:collapse;">
-                  <tr>
-                    <td style="border:none; border-bottom:1px solid #000; border-right:1px solid #000; width:50%;"><div class="font-bold" style="text-decoration:underline; margin-bottom:2px;">Ship To:</div><div class="editable-cell" id="shipToName" contenteditable="true"></div><div class="editable-cell" id="shipToAddress" contenteditable="true"></div></td>
-                    <td style="border:none; border-bottom:1px solid #000; width:50%;"><div class="font-bold" style="text-decoration:underline; margin-bottom:2px;">Transportation Details:</div><div>Transport Name: <span class="editable-cell" contenteditable="true"></span></div></td>
-                  </tr>
-                </table>
-              </td>
+              <td colspan="2"><div class="font-bold">Ship To:</div><div class="editable-cell" id="shipToName" contenteditable="true"></div><div class="editable-cell" id="shipToAddress" contenteditable="true"></div></td>
             </tr>
           </table>
           <table class="invoice-table items-table" id="itemsTable">
-            <thead><tr><th style="width:10%;">S.no</th><th style="width:40%;">ITEM NAME</th><th style="width:14%;">QUT</th><th style="width:18%;">RATE PER PIECE</th><th style="width:18%;">AMOUNT</th></tr></thead>
+            <colgroup><col style="width:9%;"><col style="width:41%;"><col style="width:13%;"><col style="width:18%;"><col style="width:19%;"></colgroup>
+            <thead><tr><th>S.no</th><th>ITEM NAME</th><th>QUT</th><th>RATE</th><th>AMOUNT</th></tr></thead>
             <tbody id="itemsTableBody">
-              <tr><td class="text-center"><span class="row-num">1</span><button type="button" class="delete-row-btn">✕</button></td><td class="editable-cell item-name" contenteditable="true"></td><td class="text-right editable-cell item-qty" contenteditable="true">0</td><td class="text-right editable-cell item-price" contenteditable="true">0</td><td class="text-right font-bold item-amount">0.00</td></tr>
+              <tr><td class="text-center"><span class="row-num">1</span><button type="button" class="delete-row-btn owner-only">✕</button></td><td class="editable-cell item-name" contenteditable="true"></td><td class="text-right editable-cell item-qty" contenteditable="true">0</td><td class="text-right editable-cell item-price" contenteditable="true">0</td><td class="text-right font-bold item-amount">0.00</td></tr>
             </tbody>
-            <tfoot><tr><td colspan="2" class="font-bold">Total<button type="button" class="btn-add-item" id="btnAddItem">+ Add Item</button></td><td class="text-right font-bold" id="totalQty">0.00</td><td></td><td class="text-right font-bold" id="totalAmount">0.00</td></tr></tfoot>
+            <tfoot><tr><td colspan="2" class="font-bold">Total<button type="button" class="btn-add-item owner-only" id="btnAddItem">+ Add</button></td><td class="text-right font-bold" id="totalQty">0.00</td><td></td><td class="text-right font-bold" id="totalAmount">0.00</td></tr></tfoot>
           </table>
           <table class="invoice-table tax-table">
-            <thead><tr><th rowspan="2">Taxable (₹)</th><th colspan="2">CGST</th><th colspan="2">SGST</th><th rowspan="2">Total Tax (₹)</th><th colspan="2">Summary</th></tr><tr><th>Rate</th><th>Amt</th><th>Rate</th><th>Amt</th><th>Label</th><th>Value</th></tr></thead>
+            <colgroup><col style="width:15%;"><col style="width:8%;"><col style="width:12%;"><col style="width:8%;"><col style="width:12%;"><col style="width:13%;"><col style="width:15%;"><col style="width:20%;"></colgroup>
+            <thead><tr><th rowspan="2">Taxable</th><th colspan="2">CGST</th><th colspan="2">SGST</th><th rowspan="2">Tax</th><th colspan="2">Summary</th></tr><tr><th>Rate</th><th>Amt</th><th>Rate</th><th>Amt</th><th>Label</th><th>Value</th></tr></thead>
             <tbody>
               <tr><td class="text-right" id="summaryTaxable">0.00</td><td class="text-center">2.5%</td><td class="text-right" id="cgstTotal">0.00</td><td class="text-center">2.5%</td><td class="text-right" id="sgstTotal">0.00</td><td class="text-right font-bold" id="totalTaxSum">0.00</td><td>Round Off</td><td class="text-right" id="roundOffDisplay">₹ 0.00</td></tr>
-              <tr><td colspan="6"><div class="font-bold">Terms & Conditions:</div><div class="editable-cell" contenteditable="true" style="font-size:10px;"></div></td><td class="font-bold" style="font-size:14px;">Total</td><td class="text-right font-bold" id="grandTotalDisplay" style="font-size:14px;">₹ 0</td></tr>
+              <tr><td colspan="6"><div class="font-bold">Terms:</div><div class="editable-cell" contenteditable="true"></div></td><td class="font-bold">Total</td><td class="text-right font-bold" id="grandTotalDisplay">₹ 0</td></tr>
             </tbody>
           </table>
-          <table class="invoice-table" style="margin-top:-1px;">
-            <tr>
-              <td style="width:50%; font-size:11px;"><div class="font-bold" style="text-decoration:underline; margin-bottom:4px;">Bank Details:</div><div>Name: <span class="font-bold editable-cell" contenteditable="true"></span></div><div>Account No.: <span class="font-bold editable-cell" contenteditable="true"></span></div><div>IFSC: <span class="font-bold editable-cell" contenteditable="true"></span></div></td>
-              <td style="width:50%;" class="text-center"><div class="editable-cell" contenteditable="true"><strong></strong></div><div style="height:46px;"></div><div style="font-size:11px;">Authorized Signatory</div></td>
-            </tr>
-          </table>
         </div>
-        <div id="gstStatusBox" class="sync-status hidden no-print" style="margin-top:10px;"></div>
+        <div id="gstStatusBox" class="sync-status hidden no-print" style="margin-top:8px;"></div>
       </div>
     </div>
   </div>
 
-  <!-- Mobile Bottom Navigation -->
-  <nav id="mobileBottomNav" class="mobile-bottom-nav no-print" aria-label="Mobile Navigation">
+  <!-- Mobile Bottom Nav -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav no-print">
     <button type="button" class="bottom-nav-btn active" data-nav="home"><span class="ico">🏠</span><span>Home</span></button>
     <button type="button" class="bottom-nav-btn" data-nav="gst"><span class="ico">🧾</span><span>GST</span></button>
-    <button type="button" class="bottom-nav-btn" data-nav="weavers"><span class="ico">👥</span><span>Weavers</span></button>
+    <button type="button" class="bottom-nav-btn" data-nav="dc"><span class="ico">🚚</span><span>DC</span></button>
     <button type="button" class="bottom-nav-btn" data-nav="reports"><span class="ico">📑</span><span>Reports</span></button>
     <button type="button" class="bottom-nav-btn" data-nav="ledger"><span class="ico">📊</span><span>Ledger</span></button>
   </nav>
@@ -603,36 +608,60 @@
   <!-- Add Customer Modal -->
   <div class="modal-overlay" id="addCustomerModal">
     <div class="modal">
-      <h3>Add New Customer Details</h3>
-      <div class="form-group"><label>Customer / Business Name:</label><input type="text" id="newCustName" /></div>
-      <div class="form-group"><label>GSTIN:</label><input type="text" id="newCustGSTIN" /></div>
-      <div class="form-group"><label>Address:</label><textarea id="newCustAddress" rows="3"></textarea></div>
-      <div class="form-group"><label>Phone Contact:</label><input type="text" id="newCustPhone" /></div>
-      <div class="form-group"><label>Ship To Name (Optional):</label><input type="text" id="newShipName" /></div>
-      <div class="form-group"><label>Ship To Address (Optional):</label><input type="text" id="newShipAddress" /></div>
+      <h3>Add Customer</h3>
+      <div class="form-group"><label>Name</label><input type="text" id="newCustName" /></div>
+      <div class="form-group"><label>GSTIN</label><input type="text" id="newCustGSTIN" /></div>
+      <div class="form-group"><label>Address</label><textarea id="newCustAddress" rows="2"></textarea></div>
+      <div class="form-group"><label>Phone</label><input type="text" id="newCustPhone" /></div>
       <div class="modal-actions">
         <button type="button" class="btn-gray" id="btnCancelModal">Cancel</button>
-        <button type="button" class="btn-green" id="btnSaveCustomer">Save to Dropdown</button>
+        <button type="button" class="btn-green" id="btnSaveCustomer">Save</button>
       </div>
     </div>
   </div>
 
   <script>
     (function () {
-      const SHOP_KEY = "gk_shop_info_v6", BACKUP_EMAIL_KEY = "gk_backup_email_v6",
-            WEAVERS_KEY = "gk_weavers_v6", CUST_KEY = "gk_customers_v6", INV_NO_KEY = "gk_inv_no_v6",
-            DC_NO_KEY = "gk_dc_no_v6", LAST_GST_KEY = "gk_last_gst_v6",
-            GST_LEDGER_KEY = "gk_gst_ledger_v6", WEAVER_LEDGER_KEY = "gk_weaver_ledger_v6";
+      const SHOP_KEY = "gk_shop_info_v8", BACKUP_EMAIL_KEY = "gk_backup_email_v8",
+            WEAVERS_KEY = "gk_weavers_v8", CUST_KEY = "gk_customers_v8", DC_KEY = "gk_dc_reg_v8",
+            INV_NO_KEY = "gk_inv_no_v8", DC_NO_KEY = "gk_dc_no_v8", LAST_GST_KEY = "gk_last_gst_v8",
+            GST_LEDGER_KEY = "gk_gst_ledger_v8", WEAVER_LEDGER_KEY = "gk_weaver_ledger_v8",
+            QUEUE_KEY = "gk_offline_queue_v8", PREFS_KEY = "gk_prefs_v8";
 
       function todayISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
 
-      let shop = { name: "" }, backupEmail = "", weavers = [], customers = {}, gstLedger = [], weaverLedger = [];
+      let shop = { name: "" }, backupEmail = "", weavers = [], customers = {}, dcRegister = [], gstLedger = [], weaverLedger = [];
+      let prefs = { theme: "light", contrast: "normal", ownerPinHash: "", operatorPinHash: "", role: "OWNER" };
       let activeWeaverId = null, selectedInvoiceLoomIds = [], activeLedgerTab = "gst", activeReportTab = "multi";
-      let pendingPrintJob = { fileName: "Invoice.pdf", statusBoxId: "", landscape: false };
-      let currentReportCsvRows = [];
+      let pendingPrintJob = { fileName: "Document.pdf", statusBoxId: "", template: "gst" };
+      let currentReportCsvRows = [], autoSaveTimer = null;
+
+      async function sha256Hex(text) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text)));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      function loadAll() {
+        try {
+          shop = JSON.parse(localStorage.getItem(SHOP_KEY) || '{"name":""}') || { name: "" };
+          backupEmail = localStorage.getItem(BACKUP_EMAIL_KEY) || "";
+          weavers = JSON.parse(localStorage.getItem(WEAVERS_KEY) || "[]") || [];
+          customers = JSON.parse(localStorage.getItem(CUST_KEY) || "{}") || {};
+          dcRegister = JSON.parse(localStorage.getItem(DC_KEY) || "[]") || [];
+          gstLedger = JSON.parse(localStorage.getItem(GST_LEDGER_KEY) || "[]") || [];
+          weaverLedger = JSON.parse(localStorage.getItem(WEAVER_LEDGER_KEY) || "[]") || [];
+          prefs = Object.assign(prefs, JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"));
+        } catch (_) {}
+      }
+
+      async function ensureDefaultPinHashes() {
+        if (!prefs.ownerPinHash) prefs.ownerPinHash = await sha256Hex("gk_owner:1234");
+        if (!prefs.operatorPinHash) prefs.operatorPinHash = await sha256Hex("gk_op:0000");
+        persistLocal();
+      }
 
       function buildDbSnapshot() {
-        return { shop, backupEmail, weavers, customers, gstLedger, weaverLedger, invNo: localStorage.getItem(INV_NO_KEY) || "1", dcNo: localStorage.getItem(DC_NO_KEY) || "1", lastGst: JSON.parse(localStorage.getItem(LAST_GST_KEY) || "null") };
+        return { shop, backupEmail, weavers, customers, dcRegister, gstLedger, weaverLedger, invNo: localStorage.getItem(INV_NO_KEY) || "1", dcNo: localStorage.getItem(DC_NO_KEY) || "1", lastGst: JSON.parse(localStorage.getItem(LAST_GST_KEY) || "null") };
       }
 
       function applyDbSnapshot(db) {
@@ -641,308 +670,267 @@
         if (typeof db.backupEmail === "string") backupEmail = db.backupEmail;
         if (Array.isArray(db.weavers)) weavers = db.weavers;
         if (db.customers && typeof db.customers === "object") customers = db.customers;
+        if (Array.isArray(db.dcRegister)) dcRegister = db.dcRegister;
         if (Array.isArray(db.gstLedger)) gstLedger = db.gstLedger;
         if (Array.isArray(db.weaverLedger)) weaverLedger = db.weaverLedger;
         if (db.invNo) localStorage.setItem(INV_NO_KEY, String(db.invNo));
         if (db.dcNo) localStorage.setItem(DC_NO_KEY, String(db.dcNo));
         if (db.lastGst) localStorage.setItem(LAST_GST_KEY, JSON.stringify(db.lastGst));
+        persistLocal();
+      }
+
+      function persistLocal() {
         localStorage.setItem(SHOP_KEY, JSON.stringify(shop));
         localStorage.setItem(BACKUP_EMAIL_KEY, backupEmail);
         localStorage.setItem(WEAVERS_KEY, JSON.stringify(weavers));
         localStorage.setItem(CUST_KEY, JSON.stringify(customers));
+        localStorage.setItem(DC_KEY, JSON.stringify(dcRegister));
         localStorage.setItem(GST_LEDGER_KEY, JSON.stringify(gstLedger));
         localStorage.setItem(WEAVER_LEDGER_KEY, JSON.stringify(weaverLedger));
+        localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
       }
 
-      function loadAll() {
-        try {
-          const s = JSON.parse(localStorage.getItem(SHOP_KEY) || "null"); if (s && typeof s.name === "string") shop = { name: s.name };
-          backupEmail = localStorage.getItem(BACKUP_EMAIL_KEY) || "";
-          const w = JSON.parse(localStorage.getItem(WEAVERS_KEY) || "null"); if (Array.isArray(w)) weavers = w;
-          const c = JSON.parse(localStorage.getItem(CUST_KEY) || "null"); if (c && typeof c === "object") customers = c;
-          const gl = JSON.parse(localStorage.getItem(GST_LEDGER_KEY) || "null"); if (Array.isArray(gl)) gstLedger = gl;
-          const wl = JSON.parse(localStorage.getItem(WEAVER_LEDGER_KEY) || "null"); if (Array.isArray(wl)) weaverLedger = wl;
-        } catch (_) {}
+      /* Auto-Save Debounce + Offline Queue */
+      function getQueue() { try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]"); } catch (_) { return []; } }
+      function setQueue(q) { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); updateQueueBadge(); }
+      function updateQueueBadge() { const el = document.getElementById("queueBadgeText"); if (el) el.textContent = `Queue: ${getQueue().length}`; }
+
+      async function flushOfflineQueue() {
+        const q = getQueue();
+        if (!q.length || !navigator.onLine || typeof window.gkCloudSave !== "function") return;
+        const ok = await window.gkCloudSave(q[q.length - 1]);
+        if (ok !== false) setQueue([]);
       }
 
       function saveAll() {
-        localStorage.setItem(SHOP_KEY, JSON.stringify(shop)); localStorage.setItem(BACKUP_EMAIL_KEY, backupEmail);
-        localStorage.setItem(WEAVERS_KEY, JSON.stringify(weavers)); localStorage.setItem(CUST_KEY, JSON.stringify(customers));
-        localStorage.setItem(GST_LEDGER_KEY, JSON.stringify(gstLedger)); localStorage.setItem(WEAVER_LEDGER_KEY, JSON.stringify(weaverLedger));
-        if (typeof window.gkCloudSave === "function") window.gkCloudSave(buildDbSnapshot());
+        persistLocal();
+        clearTimeout(autoSaveTimer);
+        autoSaveTimer = setTimeout(async () => {
+          const snap = buildDbSnapshot();
+          if (!navigator.onLine || typeof window.gkCloudSave !== "function") { setQueue([snap]); return; }
+          const ok = await window.gkCloudSave(snap);
+          if (ok === false) setQueue([snap]); else setQueue([]);
+        }, 900);
+      }
+      window.addEventListener("online", flushOfflineQueue);
+
+      /* Role & Hard Guard */
+      function isOwner() { return prefs.role === "OWNER"; }
+      function requireOwner(actionName = "இந்தச் செயல்") {
+        if (!isOwner()) {
+          alert(`🔒 Read-Only Mode: ${actionName} Owner PIN மூலம் மட்டுமே செய்ய முடியும்.`);
+          return false;
+        }
+        return true;
       }
 
-      function syncBottomNav(activeKey) {
-        document.querySelectorAll("#mobileBottomNav .bottom-nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.nav === activeKey));
+      function applyRolePermissions() {
+        const owner = isOwner();
+        document.getElementById("roleBadgeText").textContent = `Role: ${owner ? "OWNER" : "OPERATOR (READ-ONLY)"}`;
+        document.querySelectorAll(".owner-only").forEach(el => {
+          el.classList.toggle("hidden", !owner);
+          if ("disabled" in el) el.disabled = !owner;
+        });
+        const lockSelectors = [
+          "#dcForm input, #dcForm select, #dcForm button",
+          "#addWeaverForm input, #addWeaverForm button",
+          "#addLoomForm input, #addLoomForm button",
+          "#prodForm input, #prodForm button",
+          "#homeSettingsCard input, #homeSettingsCard button",
+          "#btnRestoreJsonTrigger, #btnResetDemo, #btnOpenModal, #btnPrintGst, #btnAddItem",
+          "[data-toggle-dc], [data-del-dc], [data-pay], [data-del-ledger], [data-del]"
+        ];
+        lockSelectors.forEach(sel => {
+          document.querySelectorAll(sel).forEach(el => {
+            el.disabled = !owner;
+            el.style.opacity = owner ? "" : "0.55";
+          });
+        });
+        document.querySelectorAll("#gstInvoiceScreen .editable-cell").forEach(cell => {
+          cell.setAttribute("contenteditable", owner ? "true" : "false");
+        });
       }
 
+      function applyThemePrefs() {
+        document.documentElement.setAttribute("data-theme", prefs.theme);
+        document.documentElement.setAttribute("data-contrast", prefs.contrast);
+        applyRolePermissions();
+      }
+
+      /* PIN Lock */
+      document.getElementById("btnLockPinNow").addEventListener("click", () => {
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinMsg").textContent = "";
+        document.getElementById("pinLockModal").classList.remove("hidden");
+      });
+      document.getElementById("btnUnlockPin").addEventListener("click", async () => {
+        const pin = document.getElementById("pinInput").value.trim();
+        const ownerHash = await sha256Hex(`gk_owner:${pin}`);
+        const opHash = await sha256Hex(`gk_op:${pin}`);
+        if (ownerHash === prefs.ownerPinHash) {
+          prefs.role = "OWNER"; persistLocal(); applyRolePermissions();
+          document.getElementById("pinLockModal").classList.add("hidden");
+        } else if (opHash === prefs.operatorPinHash) {
+          prefs.role = "OPERATOR"; persistLocal(); applyRolePermissions();
+          document.getElementById("pinLockModal").classList.add("hidden");
+        } else {
+          document.getElementById("pinMsg").textContent = "தவறான PIN!";
+        }
+      });
+
+      function syncBottomNav(k) { document.querySelectorAll("#mobileBottomNav .bottom-nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === k)); }
       function showScreen(id) {
-        ["homeScreen","reportsScreen","ledgerScreen","listScreen","detailScreen","weaverInvoiceScreen","gstInvoiceScreen"].forEach(s => document.getElementById(s).classList.toggle("hidden", s !== id));
-        if (id === "homeScreen") syncBottomNav("home");
-        else if (id === "gstInvoiceScreen") syncBottomNav("gst");
-        else if (id === "listScreen" || id === "detailScreen" || id === "weaverInvoiceScreen") syncBottomNav("weavers");
-        else if (id === "reportsScreen") syncBottomNav("reports");
-        else if (id === "ledgerScreen") syncBottomNav("ledger");
+        ["homeScreen","dcScreen","reportsScreen","ledgerScreen","listScreen","detailScreen","weaverInvoiceScreen","gstInvoiceScreen"].forEach(s => document.getElementById(s).classList.toggle("hidden", s !== id));
+        const map = { homeScreen:"home", gstInvoiceScreen:"gst", dcScreen:"dc", reportsScreen:"reports", ledgerScreen:"ledger", listScreen:"weavers", detailScreen:"weavers", weaverInvoiceScreen:"weavers" };
+        syncBottomNav(map[id] || "home");
+        applyRolePermissions();
       }
 
       function getWeaver() { return weavers.find(w => w.id === activeWeaverId) || weavers[0] || null; }
       function getLoom(w) { return w ? (w.looms.find(l => l.id === w.activeLoomId) || w.looms[0] || null) : null; }
       function getWarp(l) { return l ? (l.warps.find(wp => wp.warpNo === l.activeWarpNo) || l.warps[l.warps.length - 1] || null) : null; }
-
       function calcWarpTotals(warp) {
-        if (!warp) return { logs: [], cfYarn: 0, cfJarigai: 0, recSarees: 0, balSarees: 0, reqYarn: 0, netGivenYarn: 0, balYarn: 0, reqJarigai: 0, netGivenJarigai: 0, balJarigai: 0, totalMidCash: 0, totalNetWage: 0 };
-        const logs = warp.logs || [], cfYarn = +(warp.carryForwardYarnKg || 0), cfJarigai = +(warp.carryForwardJarigaiKg || 0);
-        const recSarees = logs.reduce((s,l)=>s+(+l.sarees||0),0), givenYarn = logs.reduce((s,l)=>s+(+l.givenYarnKg||0),0), returnYarn = logs.reduce((s,l)=>s+(+l.returnYarnKg||0),0);
-        const netGivenYarn = cfYarn + givenYarn - returnYarn, netGivenJarigai = cfJarigai + logs.reduce((s,l)=>s+(+l.givenJarigaiKg||0),0);
-        const totalMidCash = logs.reduce((s,l)=>s+(+l.midCash||0),0), totalNetWage = logs.reduce((s,l)=>s+(+(l.netWage ?? ((l.grossWage||0)-(l.deductAdv||0)-(l.midCash||0)))),0);
-        const reqYarn = +(warp.totalSarees||0) * +(warp.yarnPerSaree||0), reqJarigai = +(warp.totalSarees||0) * +(warp.jarigaiPerSaree||0);
-        return { logs, cfYarn, cfJarigai, recSarees, balSarees: (+warp.totalSarees||0)-recSarees, reqYarn, netGivenYarn, balYarn: reqYarn-netGivenYarn, reqJarigai, netGivenJarigai, balJarigai: reqJarigai-netGivenJarigai, totalMidCash, totalNetWage };
+        if (!warp) return { logs:[], cfYarn:0, cfJarigai:0, recSarees:0, balSarees:0, reqYarn:0, netGivenYarn:0, balYarn:0, reqJarigai:0, netGivenJarigai:0, balJarigai:0, totalMidCash:0, totalNetWage:0 };
+        const logs = warp.logs || [], cfYarn = +(warp.carryForwardYarnKg||0), cfJarigai = +(warp.carryForwardJarigaiKg||0);
+        const recSarees = logs.reduce((s,l)=>s+(+l.sarees||0),0), netGivenYarn = cfYarn + logs.reduce((s,l)=>s+(+l.givenYarnKg||0)-(+l.returnYarnKg||0),0);
+        const netGivenJarigai = cfJarigai + logs.reduce((s,l)=>s+(+l.givenJarigaiKg||0),0), totalMidCash = logs.reduce((s,l)=>s+(+l.midCash||0),0);
+        const totalNetWage = logs.reduce((s,l)=>s+(+(l.netWage ?? ((l.grossWage||0)-(l.deductAdv||0)-(l.midCash||0)))),0);
+        const reqYarn = (+warp.totalSarees||0)*(+warp.yarnPerSaree||0), reqJarigai = (+warp.totalSarees||0)*(+warp.jarigaiPerSaree||0);
+        return { logs, cfYarn, cfJarigai, recSarees, balSarees:(+warp.totalSarees||0)-recSarees, reqYarn, netGivenYarn, balYarn:reqYarn-netGivenYarn, reqJarigai, netGivenJarigai, balJarigai:reqJarigai-netGivenJarigai, totalMidCash, totalNetWage };
       }
 
-      /* ========== REPORTS: MULTI-LOOM SUMMARY, LOOM STATEMENT, WEAVER STATEMENT ========== */
-      function populateReportSelectors() {
-        const wSel = document.getElementById("repWeaverSelect");
-        const prevW = wSel.value;
-        wSel.innerHTML = weavers.length
-          ? weavers.map(w => `<option value="${w.id}">${w.name}</option>`).join("")
-          : `<option value="">-- நெசவாளர்கள் இல்லை --</option>`;
-        if (prevW && weavers.some(w => String(w.id) === String(prevW))) wSel.value = prevW;
-
-        const lSel = document.getElementById("repLoomSelect");
-        const prevL = lSel.value;
-        const loomOpts = [];
-        weavers.forEach(w => w.looms.forEach(l => loomOpts.push({ id: `${w.id}::${l.id}`, label: `${w.name} — ${l.loomNo}` })));
-        lSel.innerHTML = loomOpts.length
-          ? loomOpts.map(o => `<option value="${o.id}">${o.label}</option>`).join("")
-          : `<option value="">-- லூம்கள் இல்லை --</option>`;
-        if (prevL && loomOpts.some(o => o.id === prevL)) lSel.value = prevL;
+      /* Print / PDF Template */
+      function applyPrintTemplateClass(tpl) {
+        const sheet = document.getElementById("printSheetTarget");
+        sheet.classList.remove("tpl-landscape", "tpl-dc");
+        if (tpl === "weaver" || tpl === "statement") sheet.classList.add("tpl-landscape");
+        if (tpl === "dc") sheet.classList.add("tpl-dc");
       }
-
-      function matchMonth(dateStr, monthVal) {
-        if (!monthVal) return true;
-        return typeof dateStr === "string" && dateStr.startsWith(monthVal);
+      function autoFitPrintSheet() {
+        const scroll = document.getElementById("printPreviewScroll"), sheet = document.getElementById("printSheetTarget");
+        sheet.style.transform = "scale(1)"; sheet.style.marginBottom = "0px";
+        const scale = Math.min(1, Math.max(240, scroll.clientWidth - 28) / (sheet.offsetWidth || 1));
+        sheet.style.transform = `scale(${scale})`;
+        sheet.style.marginBottom = `${Math.max(0, (sheet.offsetHeight || 0) * scale - (sheet.offsetHeight || 0))}px`;
       }
-
-      function getAllLogsForLoom(loom, monthVal) {
-        const out = [];
-        (loom.warps || []).forEach(wp => {
-          (wp.logs || []).forEach(log => {
-            if (matchMonth(log.date, monthVal)) out.push({ ...log, warpNo: wp.warpNo });
-          });
-        });
-        return out.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      function openDedicatedPrintPreview(sourceId, title, fileName, statusBoxId, template) {
+        const src = document.getElementById(sourceId); if (!src) return;
+        const target = document.getElementById("printSheetTarget");
+        target.innerHTML = src.innerHTML;
+        document.getElementById("printTemplateSelect").value = template;
+        applyPrintTemplateClass(template);
+        pendingPrintJob = { fileName, statusBoxId, template };
+        document.getElementById("printPreviewTitle").textContent = title;
+        document.getElementById("printPreviewOverlay").classList.add("open");
+        requestAnimationFrame(() => { autoFitPrintSheet(); setTimeout(autoFitPrintSheet, 60); });
       }
+      document.getElementById("printTemplateSelect").addEventListener("change", e => { applyPrintTemplateClass(e.target.value); autoFitPrintSheet(); });
+      document.getElementById("btnClosePrintPreview").addEventListener("click", () => document.getElementById("printPreviewOverlay").classList.remove("open"));
+      document.getElementById("btnConfirmPrintNow").addEventListener("click", () => { window.print(); });
+      document.getElementById("btnConfirmDownloadPdf").addEventListener("click", async () => {
+        const sheet = document.getElementById("printSheetTarget"), tpl = document.getElementById("printTemplateSelect").value;
+        if (typeof window.html2pdf !== "function") { window.print(); return; }
+        const pdfDoc = await html2pdf().set({ margin:6, filename:pendingPrintJob.fileName, image:{type:"jpeg",quality:0.92}, html2canvas:{scale:1.7,useCORS:true,logging:false}, jsPDF:{unit:"mm",format:"a4",orientation:(tpl==="weaver"||tpl==="statement")?"landscape":"portrait"} }).from(sheet).toPdf().get("pdf");
+        const a = document.createElement("a"); a.href = URL.createObjectURL(pdfDoc.output("blob")); a.download = pendingPrintJob.fileName; a.click();
+      });
 
-      function renderReports() {
-        showScreen("reportsScreen");
-        populateReportSelectors();
-
-        const isMulti = activeReportTab === "multi";
-        const isLoom = activeReportTab === "loom";
-        const isWeaver = activeReportTab === "weaver";
-
-        document.getElementById("tabRepMulti").className = "tab-btn" + (isMulti ? " active-teal" : "");
-        document.getElementById("tabRepLoom").className = "tab-btn" + (isLoom ? " active-teal" : "");
-        document.getElementById("tabRepWeaver").className = "tab-btn" + (isWeaver ? " active-teal" : "");
-
-        document.getElementById("repWeaverFilterWrap").classList.toggle("hidden", !isWeaver);
-        document.getElementById("repLoomFilterWrap").classList.toggle("hidden", !isLoom);
-
-        const monthVal = document.getElementById("repMonthFilter").value || "";
-        document.getElementById("repShopName").textContent = shop.name || "GK Textiles";
-        document.getElementById("repPeriodLabel").textContent = monthVal ? `மாதம்: ${monthVal}` : "அனைத்து தேதிகளும்";
-        document.getElementById("repGeneratedAt").textContent = `தேதி: ${todayISO()}`;
-
-        const strip = document.getElementById("repSummaryStrip");
-        const thead = document.getElementById("repTableHead");
-        const tbody = document.getElementById("repTableBody");
-        const tfoot = document.getElementById("repTableFoot");
-        currentReportCsvRows = [];
-
-        if (isMulti) {
-          document.getElementById("repSubTitle").textContent = "Multi-Loom Summary (அனைத்து லூம்கள்)";
-          thead.innerHTML = `<tr><th>நெசவாளர்</th><th>லூம்</th><th>பாவு சேலை (மீதம்)</th><th>உற்பத்தி சேலை</th><th>நூல் கொடுத்தது (kg)</th><th>நூல் Return (kg)</th><th>ஜரிகை (kg)</th><th>அட்வான்ஸ் பாக்கி</th><th>கூலி (₹)</th><th>-பாக்கி (₹)</th><th>-ரு (₹)</th><th>நிகர கூலி (₹)</th></tr>`;
-
-          let sumSarees = 0, sumYarn = 0, sumRet = 0, sumJar = 0, sumAdv = 0, sumGross = 0, sumDed = 0, sumMid = 0, sumNet = 0;
-          const rowsHtml = [];
-          currentReportCsvRows.push(["Weaver", "Loom", "Warp Bal Sarees", "Prod Sarees", "Given Yarn kg", "Return Yarn kg", "Jarigai kg", "Advance Bal", "Gross Wage", "Deduct Adv", "Mid Cash", "Net Wage"]);
-
-          weavers.forEach(w => w.looms.forEach(l => {
-            const wp = getWarp(l), wt = calcWarpTotals(wp), logs = getAllLogsForLoom(l, monthVal);
-            const pSarees = logs.reduce((s, x) => s + (+x.sarees || 0), 0);
-            const pYarn = logs.reduce((s, x) => s + (+x.givenYarnKg || 0), 0);
-            const pRet = logs.reduce((s, x) => s + (+x.returnYarnKg || 0), 0);
-            const pJar = logs.reduce((s, x) => s + (+x.givenJarigaiKg || 0), 0);
-            const pGross = logs.reduce((s, x) => s + (+x.grossWage || 0), 0);
-            const pDed = logs.reduce((s, x) => s + (+x.deductAdv || 0), 0);
-            const pMid = logs.reduce((s, x) => s + (+x.midCash || 0), 0);
-            const pNet = logs.reduce((s, x) => s + (+(x.netWage ?? ((x.grossWage || 0) - (x.deductAdv || 0) - (x.midCash || 0)))), 0);
-            const adv = +l.advanceBalance || 0;
-
-            sumSarees += pSarees; sumYarn += pYarn; sumRet += pRet; sumJar += pJar; sumAdv += adv; sumGross += pGross; sumDed += pDed; sumMid += pMid; sumNet += pNet;
-
-            rowsHtml.push(`<tr><td><strong>${w.name}</strong></td><td>${l.loomNo}</td><td>${wt.balSarees}</td><td>${pSarees}</td><td>${pYarn.toFixed(3)}</td><td>${pRet.toFixed(3)}</td><td>${pJar.toFixed(3)}</td><td>₹${adv.toFixed(2)}</td><td>₹${pGross.toFixed(2)}</td><td>₹${pDed.toFixed(2)}</td><td>₹${pMid.toFixed(2)}</td><td><strong>₹${pNet.toFixed(2)}</strong></td></tr>`);
-            currentReportCsvRows.push([w.name, l.loomNo, wt.balSarees, pSarees, pYarn.toFixed(3), pRet.toFixed(3), pJar.toFixed(3), adv.toFixed(2), pGross.toFixed(2), pDed.toFixed(2), pMid.toFixed(2), pNet.toFixed(2)]);
-          }));
-
-          strip.innerHTML = `
-            <div class="sum-box"><div class="sum-box-label">மொத்த சேலைகள்</div><div class="sum-box-val">${sumSarees}</div></div>
-            <div class="sum-box"><div class="sum-box-label">நூல் கொடுத்தது (kg)</div><div class="sum-box-val">${sumYarn.toFixed(3)}</div></div>
-            <div class="sum-box"><div class="sum-box-label">மொத்த அட்வான்ஸ் பாக்கி</div><div class="sum-box-val">₹${sumAdv.toFixed(2)}</div></div>
-            <div class="sum-box"><div class="sum-box-label">மொத்த நிகர கூலி</div><div class="sum-box-val">₹${sumNet.toFixed(2)}</div></div>
-          `;
-          tbody.innerHTML = rowsHtml.length ? rowsHtml.join("") : `<tr><td colspan="12">லூம் பதிவுகள் இல்லை.</td></tr>`;
-          tfoot.innerHTML = `<tr><td colspan="3">மொத்தம்</td><td>${sumSarees}</td><td>${sumYarn.toFixed(3)}</td><td>${sumRet.toFixed(3)}</td><td>${sumJar.toFixed(3)}</td><td>₹${sumAdv.toFixed(2)}</td><td>₹${sumGross.toFixed(2)}</td><td>₹${sumDed.toFixed(2)}</td><td>₹${sumMid.toFixed(2)}</td><td>₹${sumNet.toFixed(2)}</td></tr>`;
-        } else if (isLoom) {
-          const val = document.getElementById("repLoomSelect").value || "";
-          const [widStr, lidStr] = val.split("::");
-          const w = weavers.find(x => String(x.id) === widStr);
-          const l = w ? w.looms.find(x => String(x.id) === lidStr) : null;
-          document.getElementById("repSubTitle").textContent = l ? `Loom Statement — ${w.name} (${l.loomNo})` : "Loom Statement";
-          thead.innerHTML = `<tr><th>தேதி</th><th>பாவு</th><th>சேலை</th><th>கொடுத்த நூல் (kg)</th><th>Return நூல் (kg)</th><th>ஜரிகை (kg)</th><th>கூலி (₹)</th><th>-பாக்கி (₹)</th><th>-ரு (₹)</th><th>நிகர கூலி (₹)</th></tr>`;
-
-          if (!l) {
-            strip.innerHTML = ""; tbody.innerHTML = `<tr><td colspan="10">லூம் தேர்ந்தெடுக்கப்படவில்லை.</td></tr>`; tfoot.innerHTML = "";
-            return;
-          }
-          const logs = getAllLogsForLoom(l, monthVal);
-          let sumS = 0, sumY = 0, sumR = 0, sumJ = 0, sumG = 0, sumD = 0, sumM = 0, sumN = 0;
-          currentReportCsvRows.push(["Date", "Warp", "Sarees", "Given Yarn kg", "Return Yarn kg", "Jarigai kg", "Gross Wage", "Deduct Adv", "Mid Cash", "Net Wage"]);
-
-          tbody.innerHTML = logs.length ? logs.map(x => {
-            const net = +(x.netWage ?? ((x.grossWage || 0) - (x.deductAdv || 0) - (x.midCash || 0)));
-            sumS += +x.sarees || 0; sumY += +x.givenYarnKg || 0; sumR += +x.returnYarnKg || 0; sumJ += +x.givenJarigaiKg || 0;
-            sumG += +x.grossWage || 0; sumD += +x.deductAdv || 0; sumM += +x.midCash || 0; sumN += net;
-            currentReportCsvRows.push([x.date, `W-${x.warpNo}`, x.sarees, (+x.givenYarnKg || 0).toFixed(3), (+x.returnYarnKg || 0).toFixed(3), (+x.givenJarigaiKg || 0).toFixed(3), (+x.grossWage || 0).toFixed(2), (+x.deductAdv || 0).toFixed(2), (+x.midCash || 0).toFixed(2), net.toFixed(2)]);
-            return `<tr><td>${x.date}</td><td>W-${x.warpNo}</td><td>${x.sarees}</td><td>${(+x.givenYarnKg || 0).toFixed(3)}</td><td>${(+x.returnYarnKg || 0).toFixed(3)}</td><td>${(+x.givenJarigaiKg || 0).toFixed(3)}</td><td>₹${(+x.grossWage || 0).toFixed(2)}</td><td>₹${(+x.deductAdv || 0).toFixed(2)}</td><td>₹${(+x.midCash || 0).toFixed(2)}</td><td><strong>₹${net.toFixed(2)}</strong></td></tr>`;
-          }).join("") : `<tr><td colspan="10">இந்தக் கால அளவில் பதிவுகள் இல்லை.</td></tr>`;
-
-          strip.innerHTML = `
-            <div class="sum-box"><div class="sum-box-label">உற்பத்தி சேலைகள்</div><div class="sum-box-val">${sumS}</div></div>
-            <div class="sum-box"><div class="sum-box-label">நூல் மீதம் (Return கழித்து)</div><div class="sum-box-val">${(sumY - sumR).toFixed(3)} kg</div></div>
-            <div class="sum-box"><div class="sum-box-label">அட்வான்ஸ் பாக்கி</div><div class="sum-box-val">₹${(+l.advanceBalance || 0).toFixed(2)}</div></div>
-            <div class="sum-box"><div class="sum-box-label">நிகர கூலி</div><div class="sum-box-val">₹${sumN.toFixed(2)}</div></div>
-          `;
-          tfoot.innerHTML = `<tr><td colspan="2">மொத்தம்</td><td>${sumS}</td><td>${sumY.toFixed(3)}</td><td>${sumR.toFixed(3)}</td><td>${sumJ.toFixed(3)}</td><td>₹${sumG.toFixed(2)}</td><td>₹${sumD.toFixed(2)}</td><td>₹${sumM.toFixed(2)}</td><td>₹${sumN.toFixed(2)}</td></tr>`;
-        } else if (isWeaver) {
-          const widStr = document.getElementById("repWeaverSelect").value || "";
-          const w = weavers.find(x => String(x.id) === widStr);
-          document.getElementById("repSubTitle").textContent = w ? `Weaver Statement — ${w.name} (${w.looms.length} லூம்கள்)` : "Weaver Statement";
-          thead.innerHTML = `<tr><th>லூம்</th><th>தேதி</th><th>சேலை</th><th>கொடுத்த நூல் (kg)</th><th>Return நூல் (kg)</th><th>ஜரிகை (kg)</th><th>கூலி (₹)</th><th>-பாக்கி (₹)</th><th>-ரு (₹)</th><th>நிகர கூலி (₹)</th></tr>`;
-
-          if (!w) {
-            strip.innerHTML = ""; tbody.innerHTML = `<tr><td colspan="10">நெசவாளர் தேர்ந்தெடுக்கப்படவில்லை.</td></tr>`; tfoot.innerHTML = "";
-            return;
-          }
-          const combined = [];
-          let totalAdv = 0;
-          w.looms.forEach(l => {
-            totalAdv += +l.advanceBalance || 0;
-            getAllLogsForLoom(l, monthVal).forEach(log => combined.push({ ...log, loomNo: l.loomNo }));
-          });
-          combined.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-
-          let sumS = 0, sumY = 0, sumR = 0, sumJ = 0, sumG = 0, sumD = 0, sumM = 0, sumN = 0;
-          currentReportCsvRows.push(["Loom", "Date", "Sarees", "Given Yarn kg", "Return Yarn kg", "Jarigai kg", "Gross Wage", "Deduct Adv", "Mid Cash", "Net Wage"]);
-
-          tbody.innerHTML = combined.length ? combined.map(x => {
-            const net = +(x.netWage ?? ((x.grossWage || 0) - (x.deductAdv || 0) - (x.midCash || 0)));
-            sumS += +x.sarees || 0; sumY += +x.givenYarnKg || 0; sumR += +x.returnYarnKg || 0; sumJ += +x.givenJarigaiKg || 0;
-            sumG += +x.grossWage || 0; sumD += +x.deductAdv || 0; sumM += +x.midCash || 0; sumN += net;
-            currentReportCsvRows.push([x.loomNo, x.date, x.sarees, (+x.givenYarnKg || 0).toFixed(3), (+x.returnYarnKg || 0).toFixed(3), (+x.givenJarigaiKg || 0).toFixed(3), (+x.grossWage || 0).toFixed(2), (+x.deductAdv || 0).toFixed(2), (+x.midCash || 0).toFixed(2), net.toFixed(2)]);
-            return `<tr><td><strong>${x.loomNo}</strong></td><td>${x.date}</td><td>${x.sarees}</td><td>${(+x.givenYarnKg || 0).toFixed(3)}</td><td>${(+x.returnYarnKg || 0).toFixed(3)}</td><td>${(+x.givenJarigaiKg || 0).toFixed(3)}</td><td>₹${(+x.grossWage || 0).toFixed(2)}</td><td>₹${(+x.deductAdv || 0).toFixed(2)}</td><td>₹${(+x.midCash || 0).toFixed(2)}</td><td><strong>₹${net.toFixed(2)}</strong></td></tr>`;
-          }).join("") : `<tr><td colspan="10">இந்தக் கால அளவில் பதிவுகள் இல்லை.</td></tr>`;
-
-          strip.innerHTML = `
-            <div class="sum-box"><div class="sum-box-label">மொத்த சேலைகள்</div><div class="sum-box-val">${sumS}</div></div>
-            <div class="sum-box"><div class="sum-box-label">அட்வான்ஸ் பாக்கி</div><div class="sum-box-val">₹${totalAdv.toFixed(2)}</div></div>
-            <div class="sum-box"><div class="sum-box-label">மொத்த கழிப்பு (-பாக்கி & -ரு)</div><div class="sum-box-val">₹${(sumD + sumM).toFixed(2)}</div></div>
-            <div class="sum-box"><div class="sum-box-label">மொத்த நிகர கூலி</div><div class="sum-box-val">₹${sumN.toFixed(2)}</div></div>
-          `;
-          tfoot.innerHTML = `<tr><td colspan="2">மொத்தம்</td><td>${sumS}</td><td>${sumY.toFixed(3)}</td><td>${sumR.toFixed(3)}</td><td>${sumJ.toFixed(3)}</td><td>₹${sumG.toFixed(2)}</td><td>₹${sumD.toFixed(2)}</td><td>₹${sumM.toFixed(2)}</td><td>₹${sumN.toFixed(2)}</td></tr>`;
+      /* Duplicate Ledger Prevention */
+      function upsertLedgerEntry(list, entry, keyFn) {
+        const idx = list.findIndex(keyFn);
+        if (idx >= 0) {
+          list[idx] = Object.assign({}, list[idx], { date: entry.date, invoiceAmount: entry.invoiceAmount, buyerGstin: entry.buyerGstin || list[idx].buyerGstin, payments: list[idx].payments || [] });
+          return false;
         }
-      }
-
-      document.getElementById("homeOpenReports").addEventListener("click", () => { activeReportTab = "multi"; renderReports(); });
-      document.getElementById("tabRepMulti").addEventListener("click", () => { activeReportTab = "multi"; renderReports(); });
-      document.getElementById("tabRepLoom").addEventListener("click", () => { activeReportTab = "loom"; renderReports(); });
-      document.getElementById("tabRepWeaver").addEventListener("click", () => { activeReportTab = "weaver"; renderReports(); });
-      document.getElementById("repMonthFilter").addEventListener("change", renderReports);
-      document.getElementById("repWeaverSelect").addEventListener("change", renderReports);
-      document.getElementById("repLoomSelect").addEventListener("change", renderReports);
-      document.getElementById("btnClearRepMonth").addEventListener("click", () => { document.getElementById("repMonthFilter").value = ""; renderReports(); });
-      document.getElementById("btnExportReportCsv").addEventListener("click", () => {
-        if (!currentReportCsvRows.length) return;
-        const csv = currentReportCsvRows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-        a.download = `${activeReportTab}_statement_${todayISO()}.csv`;
-        a.click();
-      });
-      document.getElementById("btnPrintReportView").addEventListener("click", () => {
-        openDedicatedPrintPreview("reportPrintArea", document.getElementById("repSubTitle").textContent, `${activeReportTab}_statement_${todayISO()}.pdf`, "reportStatusBox", true);
-      });
-
-      /* ========== LEDGER & EXISTING MODULES ========== */
-      function upsertLedgerEntry(list, entry, matchKeyFn) {
-        const idx = list.findIndex(matchKeyFn);
-        if (idx >= 0) list[idx] = Object.assign({}, list[idx], entry, { payments: list[idx].payments || [] });
-        else list.push(Object.assign({ payments: [] }, entry));
+        list.push(Object.assign({ payments: [] }, entry));
+        return true;
       }
       function recordGstLedgerEntry() {
         recalcInvoice();
-        const inv = document.getElementById("invoiceNoDisplay").innerText.trim() || "1", dc = document.getElementById("dcNoDisplay").innerText.trim() || "1";
-        const cust = document.getElementById("billToName").innerText.trim(), totText = document.getElementById("grandTotalDisplay").innerText.trim();
-        const dt = document.getElementById("invoiceDateDisplay").innerText.trim() || todayISO(), buyerGstin = document.getElementById("billToGSTIN").innerText.trim();
-        const numericTotal = parseFloat(totText.replace(/[^0-9.]/g, "")) || 0;
-        localStorage.setItem(LAST_GST_KEY, JSON.stringify({ invNo: inv, dcNo: dc, customer: cust, total: totText, date: dt }));
-        upsertLedgerEntry(gstLedger, { id: Date.now(), invoiceNo: inv, date: dt, invoiceAmount: numericTotal, buyerGstin }, x => String(x.invoiceNo) === String(inv) && String(x.buyerGstin || "").trim() === buyerGstin);
+        const inv = document.getElementById("invoiceNoDisplay").innerText.trim() || "1";
+        const gstin = document.getElementById("billToGSTIN").innerText.trim();
+        const total = parseFloat((document.getElementById("grandTotalDisplay").innerText || "0").replace(/[^0-9.]/g, "")) || 0;
+        const dt = document.getElementById("invoiceDateDisplay").innerText.trim() || todayISO();
+        localStorage.setItem(LAST_GST_KEY, JSON.stringify({ invNo: inv, customer: document.getElementById("billToName").innerText.trim(), total: document.getElementById("grandTotalDisplay").innerText.trim(), date: dt }));
+        const isNew = upsertLedgerEntry(gstLedger, { id: Date.now(), invoiceNo: inv, date: dt, invoiceAmount: total, buyerGstin: gstin }, x => String(x.invoiceNo) === String(inv) && String(x.buyerGstin || "").trim() === gstin && Math.abs((+x.invoiceAmount||0) - total) < 0.01);
         saveAll();
+        return isNew;
       }
       function recordWeaverLedgerEntry() {
         const w = getWeaver(); if (!w) return;
-        const activeLooms = w.looms.filter(l => selectedInvoiceLoomIds.includes(l.id)), looms = activeLooms.length ? activeLooms : [getLoom(w)].filter(Boolean);
+        const looms = w.looms.filter(l => selectedInvoiceLoomIds.includes(l.id));
         const mode = document.getElementById("invPrintMode").value, dateVal = document.getElementById("invDateSelect").value || todayISO();
-        let totalNetWage = 0;
-        looms.forEach(l => (getWarp(l).logs || []).filter(log => mode === "all" || log.date === dateVal).forEach(log => { totalNetWage += +(log.netWage ?? ((log.grossWage || 0) - (log.deductAdv || 0) - (log.midCash || 0))); }));
-        const invNo = `${w.name} (${looms.map(l => l.loomNo).join(", ")}) #${mode === "all" ? "ALL" : dateVal}`;
-        upsertLedgerEntry(weaverLedger, { id: Date.now(), invoiceNo: invNo, date: mode === "all" ? todayISO() : dateVal, invoiceAmount: Math.max(0, totalNetWage) }, x => x.invoiceNo === invNo);
+        let net = 0;
+        (looms.length ? looms : w.looms).forEach(l => (getWarp(l).logs||[]).filter(x => mode === "all" || x.date === dateVal).forEach(x => { net += +(x.netWage ?? ((x.grossWage||0)-(x.deductAdv||0)-(x.midCash||0))); }));
+        const invNo = `${w.name} (${(looms.length?looms:w.looms).map(l=>l.loomNo).join(",")}) #${mode==="all"?"ALL":dateVal}`;
+        upsertLedgerEntry(weaverLedger, { id: Date.now(), invoiceNo: invNo, date: mode==="all"?todayISO():dateVal, invoiceAmount: Math.max(0, net) }, x => x.invoiceNo === invNo);
         saveAll();
       }
 
-      function openDedicatedPrintPreview(sourceElId, titleText, fileName, statusBoxId, landscape) {
-        const src = document.getElementById(sourceElId); if (!src) return;
-        const target = document.getElementById("printSheetTarget");
-        target.classList.toggle("landscape", !!landscape);
-        target.innerHTML = src.innerHTML;
-        pendingPrintJob = { fileName, statusBoxId, landscape: !!landscape };
-        document.getElementById("printPreviewTitle").textContent = titleText;
-        document.getElementById("printPreviewOverlay").classList.add("open");
+      /* DC Register */
+      function renderDcRegister() {
+        showScreen("dcScreen");
+        document.getElementById("dcNoInput").value = localStorage.getItem(DC_NO_KEY) || "1";
+        document.getElementById("dcDateInput").value = todayISO();
+        document.getElementById("dcShopTitle").textContent = shop.name || "GK Textiles";
+        document.getElementById("dcGeneratedAt").textContent = `தேதி: ${todayISO()}`;
+        const tb = document.getElementById("dcTableBody");
+        tb.innerHTML = dcRegister.length ? dcRegister.map(d => `<tr><td><strong>${d.dcNo}</strong></td><td>${d.date}</td><td>${d.party}</td><td>${d.type}</td><td>${d.item}</td><td>${(+d.qty||0).toFixed(3)}</td><td>${d.note||""}</td><td><span class="status-badge ${d.status==="Received"?"status-ok":"status-pending"}">${d.status}</span></td><td><button type="button" class="btn-teal owner-only" style="padding:4px 7px;font-size:11px;" data-toggle-dc="${d.id}">Toggle</button> <button type="button" class="btn-red owner-only" data-del-dc="${d.id}">✕</button></td></tr>`).join("") : `<tr><td colspan="9">DC பதிவுகள் இல்லை.</td></tr>`;
+        tb.querySelectorAll("[data-toggle-dc]").forEach(b => b.addEventListener("click", () => { if (!requireOwner("DC நிலை மாற்றம்")) return; const item = dcRegister.find(x => String(x.id) === b.dataset.toggleDc); if (!item) return; item.status = item.status === "Pending" ? "Received" : "Pending"; saveAll(); renderDcRegister(); }));
+        tb.querySelectorAll("[data-del-dc]").forEach(b => b.addEventListener("click", () => { if (!requireOwner("DC நீக்கம்")) return; dcRegister = dcRegister.filter(x => String(x.id) !== b.dataset.delDc); saveAll(); renderDcRegister(); }));
+        applyRolePermissions();
       }
-      document.getElementById("btnClosePrintPreview").addEventListener("click", () => document.getElementById("printPreviewOverlay").classList.remove("open"));
-      document.getElementById("btnConfirmPrintNow").addEventListener("click", () => {
-        window.print();
-        const box = document.getElementById(pendingPrintJob.statusBoxId);
-        if (box) { box.textContent = `A4 Print completed: ${pendingPrintJob.fileName}`; box.className = "sync-status sync-ok no-print"; box.classList.remove("hidden"); }
+      document.getElementById("dcForm").addEventListener("submit", e => {
+        e.preventDefault();
+        if (!requireOwner("புதிய DC பதிவு")) return;
+        const dcNo = document.getElementById("dcNoInput").value.trim();
+        dcRegister.unshift({ id: Date.now(), dcNo, date: document.getElementById("dcDateInput").value, party: document.getElementById("dcPartyInput").value.trim(), type: document.getElementById("dcTypeInput").value, item: document.getElementById("dcItemInput").value.trim(), qty: +document.getElementById("dcQtyInput").value||0, note: document.getElementById("dcNoteInput").value.trim(), status: document.getElementById("dcStatusInput").value });
+        localStorage.setItem(DC_NO_KEY, String((parseInt(dcNo,10)||1)+1));
+        saveAll(); renderDcRegister();
       });
-      document.getElementById("btnConfirmDownloadPdf").addEventListener("click", async () => {
-        const sheet = document.getElementById("printSheetTarget"), box = document.getElementById(pendingPrintJob.statusBoxId);
-        if (typeof window.html2pdf !== "function") { window.print(); return; }
-        const opt = { margin: 6, filename: pendingPrintJob.fileName, image: { type: "jpeg", quality: 0.9 }, html2canvas: { scale: 1.6, useCORS: true, logging: false }, jsPDF: { unit: "mm", format: "a4", orientation: pendingPrintJob.landscape ? "landscape" : "portrait" } };
-        const pdfDoc = await html2pdf().set(opt).from(sheet).toPdf().get("pdf");
-        const a = document.createElement("a"); a.href = URL.createObjectURL(pdfDoc.output("blob")); a.download = pendingPrintJob.fileName; document.body.appendChild(a); a.click(); a.remove();
-        if (box) { box.textContent = `PDF பதிவிறக்கப்பட்டது: ${pendingPrintJob.fileName}`; box.className = "sync-status sync-ok no-print"; box.classList.remove("hidden"); }
+      document.getElementById("btnPrintDcRegister").addEventListener("click", () => openDedicatedPrintPreview("dcPrintArea", "Job Work DC Register", `DC_Register_${todayISO()}.pdf`, "dcGeneratedAt", "dc"));
+      document.getElementById("btnExportDcCsv").addEventListener("click", () => {
+        const rows = [["DC No","Date","Party","Type","Item","Qty","Note","Status"]].concat(dcRegister.map(d => [d.dcNo,d.date,d.party,d.type,d.item,d.qty,d.note,d.status]));
+        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>`"${String(v||"").replace(/"/g,'""')}"`).join(",")).join("\n")], {type:"text/csv"})); a.download = `DC_Register_${todayISO()}.csv`; a.click();
       });
 
-      function getCreditedSum(row) { return (Array.isArray(row.payments) ? row.payments : []).reduce((s, p) => s + (+p.amount || 0), 0); }
+      /* Reports */
+      function populateReportSelectors() {
+        const wSel = document.getElementById("repWeaverSelect"); wSel.innerHTML = weavers.map(w => `<option value="${w.id}">${w.name}</option>`).join("");
+        const lSel = document.getElementById("repLoomSelect"), opts = []; weavers.forEach(w => w.looms.forEach(l => opts.push({id:`${w.id}::${l.id}`, label:`${w.name} — ${l.loomNo}`})));
+        lSel.innerHTML = opts.map(o => `<option value="${o.id}">${o.label}</option>`).join("");
+      }
+      function renderReports() {
+        showScreen("reportsScreen"); populateReportSelectors();
+        const m = document.getElementById("repMonthFilter").value || "";
+        document.getElementById("repShopName").textContent = shop.name || "GK Textiles";
+        document.getElementById("repPeriodLabel").textContent = m ? `மாதம்: ${m}` : "அனைத்து தேதிகளும்";
+        document.getElementById("repGeneratedAt").textContent = `தேதி: ${todayISO()}`;
+        const thead = document.getElementById("repTableHead"), tbody = document.getElementById("repTableBody"), tfoot = document.getElementById("repTableFoot"), strip = document.getElementById("repSummaryStrip");
+        currentReportCsvRows = [];
+        document.getElementById("repSubTitle").textContent = "Multi-Loom Summary";
+        thead.innerHTML = `<tr><th>நெசவாளர்</th><th>லூம்</th><th>பாவு மீதம்</th><th>சேலை</th><th>நூல்</th><th>பாக்கி ₹</th><th>நிகர கூலி</th></tr>`;
+        let sS=0, sA=0, sN=0; const html = [];
+        weavers.forEach(w => w.looms.forEach(l => {
+          const wt = calcWarpTotals(getWarp(l)), logs = (getWarp(l).logs||[]).filter(x => !m || (x.date||"").startsWith(m));
+          const pS = logs.reduce((s,x)=>s+(+x.sarees||0),0), pN = logs.reduce((s,x)=>s+(+(x.netWage??((x.grossWage||0)-(x.deductAdv||0)-(x.midCash||0)))),0), adv = +l.advanceBalance||0;
+          sS+=pS; sA+=adv; sN+=pN;
+          html.push(`<tr><td>${w.name}</td><td>${l.loomNo}</td><td>${wt.balSarees}</td><td>${pS}</td><td>${wt.balYarn.toFixed(3)}</td><td>₹${adv.toFixed(2)}</td><td><strong>₹${pN.toFixed(2)}</strong></td></tr>`);
+          currentReportCsvRows.push([w.name,l.loomNo,wt.balSarees,pS,wt.balYarn.toFixed(3),adv.toFixed(2),pN.toFixed(2)]);
+        }));
+        strip.innerHTML = `<div class="sum-box"><div class="sum-box-label">சேலை</div><div class="sum-box-val">${sS}</div></div><div class="sum-box"><div class="sum-box-label">பாக்கி</div><div class="sum-box-val">₹${sA.toFixed(2)}</div></div><div class="sum-box"><div class="sum-box-label">நிகர கூலி</div><div class="sum-box-val">₹${sN.toFixed(2)}</div></div><div class="sum-box"><div class="sum-box-label">லூம்கள்</div><div class="sum-box-val">${html.length}</div></div>`;
+        tbody.innerHTML = html.join("") || `<tr><td colspan="7">பதிவுகள் இல்லை.</td></tr>`;
+        tfoot.innerHTML = `<tr><td colspan="3">மொத்தம்</td><td>${sS}</td><td>-</td><td>₹${sA.toFixed(2)}</td><td>₹${sN.toFixed(2)}</td></tr>`;
+      }
+
+      /* Ledger */
+      function getCreditedSum(r) { return (r.payments||[]).reduce((s,p)=>s+(+p.amount||0),0); }
       function computeCarryForwardRows(rows, type) {
-        let carryIn = 0;
+        let cf = 0;
         return rows.map(r => {
-          const invAmt = +r.invoiceAmount || 0, paid = getCreditedSum(r), effectiveCredited = paid + carryIn, diff = effectiveCredited - invAmt;
-          let balance = 0, statusText = "", isOk = false;
-          if (diff >= 0) { balance = 0; carryIn = diff; statusText = type === "gst" ? "Credited" : "Paid"; isOk = true; }
-          else { balance = Math.abs(diff); carryIn = 0; statusText = "Pending"; }
-          return { row: r, invAmt, paid, effectiveCredited, balance, statusText, isOk };
+          const inv = +r.invoiceAmount||0, paid = getCreditedSum(r), eff = paid + cf, diff = eff - inv;
+          let bal = 0, st = "Pending", ok = false;
+          if (diff >= 0) { bal = 0; cf = diff; st = type==="gst"?"Credited":"Paid"; ok = true; } else { bal = Math.abs(diff); cf = 0; }
+          return { row:r, inv, paid, eff, bal, st, ok };
         });
       }
       function renderLedger() {
@@ -952,232 +940,150 @@
         document.getElementById("tabWeaverLedger").classList.toggle("active", !isGst);
         document.getElementById("gstLedgerFilterRow").classList.toggle("hidden", !isGst);
         const sel = document.getElementById("gstFilterSelect"), cur = sel.value || "ALL";
-        const gstins = Array.from(new Set(gstLedger.map(x => (x.buyerGstin || "").trim()).filter(Boolean)));
-        sel.innerHTML = `<option value="ALL">அனைத்து Buyer GST Numbers</option>` + gstins.map(g => `<option value="${g}" ${g === cur ? "selected" : ""}>${g}</option>`).join("");
-        const src = isGst ? (cur === "ALL" ? gstLedger : gstLedger.filter(x => (x.buyerGstin || "").trim() === cur)) : weaverLedger;
-        const rows = computeCarryForwardRows(src, isGst ? "gst" : "weaver");
-        document.getElementById("ledgerTableBody").innerHTML = rows.length ? rows.map(item => {
-          const r = item.row, logs = (r.payments || []).map(p => `${p.date}: ₹${(+p.amount || 0).toFixed(2)} ${p.note || ""}`).join("<br>");
-          return `<tr><td><strong>${r.invoiceNo}</strong></td><td>${r.date || "-"}</td><td>₹${item.invAmt.toFixed(2)}</td><td>₹${item.paid.toFixed(2)}${item.effectiveCredited !== item.paid ? `<div style="font-size:10px;color:#0f766e;">(CF சேர்த்து: ₹${item.effectiveCredited.toFixed(2)})</div>` : ""}${logs ? `<div class="pay-log-box">${logs}</div>` : ""}</td><td><strong>₹${item.balance.toFixed(2)}</strong></td><td><span class="status-badge ${item.isOk ? "status-ok" : "status-pending"}">${item.statusText}</span></td><td><button type="button" class="btn-blue" style="padding:5px 8px;font-size:11px;" data-pay="${r.id}">+ Payment</button></td><td><button type="button" class="btn-red" data-del-ledger="${r.id}">நீக்கு</button></td></tr>`;
-        }).join("") : `<tr><td colspan="8">PDF / Print செய்தவுடன் இங்கே தானாகச் சேரும்.</td></tr>`;
-
-        document.querySelectorAll("[data-pay]").forEach(btn => btn.addEventListener("click", () => {
-          const amt = parseFloat(prompt("Credited Amount (₹):") || "0"); if (!amt || amt <= 0) return;
-          const note = prompt("குறிப்பு (NEFT/UPI/Cash - optional):") || "";
-          const list = isGst ? gstLedger : weaverLedger, found = list.find(x => String(x.id) === String(btn.dataset.pay));
-          if (!found) return; found.payments = found.payments || []; found.payments.push({ date: todayISO(), amount: amt, note }); saveAll(); renderLedger();
-        }));
-        document.querySelectorAll("[data-del-ledger]").forEach(btn => btn.addEventListener("click", () => {
-          if (isGst) gstLedger = gstLedger.filter(x => String(x.id) !== String(btn.dataset.delLedger));
-          else weaverLedger = weaverLedger.filter(x => String(x.id) !== String(btn.dataset.delLedger));
-          saveAll(); renderLedger();
-        }));
+        const gstins = Array.from(new Set(gstLedger.map(x=>(x.buyerGstin||"").trim()).filter(Boolean)));
+        sel.innerHTML = `<option value="ALL">அனைத்து Buyer GST Numbers</option>` + gstins.map(g=>`<option value="${g}" ${g===cur?"selected":""}>${g}</option>`).join("");
+        const src = isGst ? (cur==="ALL"?gstLedger:gstLedger.filter(x=>(x.buyerGstin||"").trim()===cur)) : weaverLedger;
+        const rows = computeCarryForwardRows(src, isGst?"gst":"weaver");
+        document.getElementById("ledgerTableBody").innerHTML = rows.length ? rows.map(i => {
+          const r = i.row, logs = (r.payments||[]).map(p=>`${p.date}: ₹${(+p.amount||0).toFixed(2)} ${p.note||""}`).join("<br>");
+          return `<tr><td><strong>${r.invoiceNo}</strong></td><td>${r.date||"-"}</td><td>₹${i.inv.toFixed(2)}</td><td>₹${i.paid.toFixed(2)}${logs?`<div class="pay-log-box">${logs}</div>`:""}</td><td><strong>₹${i.bal.toFixed(2)}</strong></td><td><span class="status-badge ${i.ok?"status-ok":"status-pending"}">${i.st}</span></td><td><button type="button" class="btn-blue owner-only" style="padding:5px 8px;font-size:11px;" data-pay="${r.id}">+ Pay</button></td><td><button type="button" class="btn-red owner-only" data-del-ledger="${r.id}">நீக்கு</button></td></tr>`;
+        }).join("") : `<tr><td colspan="8">பதிவுகள் இல்லை.</td></tr>`;
+        document.querySelectorAll("[data-pay]").forEach(b => b.addEventListener("click", () => { if (!requireOwner("Payment பதிவு")) return; const amt = parseFloat(prompt("Amount (₹):")||"0"); if (!amt) return; const note = prompt("Note:")||""; const list = isGst?gstLedger:weaverLedger, found = list.find(x=>String(x.id)===b.dataset.pay); if (!found) return; found.payments = found.payments||[]; found.payments.push({date:todayISO(),amount:amt,note}); saveAll(); renderLedger(); }));
+        document.querySelectorAll("[data-del-ledger]").forEach(b => b.addEventListener("click", () => { if (!requireOwner("Ledger நீக்கம்")) return; if (isGst) gstLedger = gstLedger.filter(x=>String(x.id)!==b.dataset.del-ledger); else weaverLedger = weaverLedger.filter(x=>String(x.id)!==b.dataset.del-ledger); saveAll(); renderLedger(); }));
+        applyRolePermissions();
       }
 
-      function updateCalcPreviews() {
-        [["inWarpSarees","inYarnPerSaree","inJarigaiPerSaree","addWeaverCalcPreview"],["newLoomSarees","newLoomYarnPerSaree","newLoomJarigaiPerSaree","addLoomCalcPreview"],["nextWarpSarees","nextWarpYarnPerSaree","nextWarpJarigaiPerSaree","nextWarpCalcPreview"]].forEach(([s,y,j,out]) => {
-          const sv = +document.getElementById(s).value || 0, yv = +document.getElementById(y).value || 0, jv = +document.getElementById(j).value || 0;
-          document.getElementById(out).textContent = `மொத்த நூல் தேவை: ${(sv*yv).toFixed(3)} kg | மொத்த ஜரிகை தேவை: ${(sv*jv).toFixed(3)} kg`;
-        });
-      }
-      ["inWarpSarees","inYarnPerSaree","inJarigaiPerSaree","newLoomSarees","newLoomYarnPerSaree","newLoomJarigaiPerSaree","nextWarpSarees","nextWarpYarnPerSaree","nextWarpJarigaiPerSaree"].forEach(id => document.getElementById(id).addEventListener("input", updateCalcPreviews));
-
-      function renderHomeSearch() {
-        const q = (document.getElementById("homeSearchInput").value || "").trim().toLowerCase(), matches = [];
-        weavers.forEach(w => w.looms.forEach(l => { if (!q || w.name.toLowerCase().includes(q) || l.loomNo.toLowerCase().includes(q)) matches.push({ w, l, bal: calcWarpTotals(getWarp(l)).balSarees }); }));
-        document.getElementById("homeSearchResults").innerHTML = matches.slice(0,8).map(m => `<div class="search-item" data-w="${m.w.id}" data-l="${m.l.id}"><span><strong>${m.w.name}</strong> • ${m.l.loomNo}</span><span>மீதம்: ${m.bal}</span></div>`).join("") || `<div style="font-size:12px;color:#64748b;">பதிவுகள் இல்லை.</div>`;
-        document.querySelectorAll(".search-item").forEach(el => el.addEventListener("click", () => { activeWeaverId = +el.dataset.w; const w = getWeaver(); if (w) w.activeLoomId = +el.dataset.l; saveAll(); renderDetail(); }));
-      }
-      function renderLowWarpAlerts() {
-        const alerts = []; weavers.forEach(w => w.looms.forEach(l => { const bal = calcWarpTotals(getWarp(l)).balSarees; if (bal <= 5) alerts.push({ w, l, bal }); }));
-        document.getElementById("lowWarpAlertBox").innerHTML = alerts.length ? alerts.map(a => `<div class="alert-item" data-w="${a.w.id}" data-l="${a.l.id}"><span><strong>${a.w.name}</strong> (${a.l.loomNo})</span><strong>${a.bal<=0?"பாவு முடிந்தது!":`மீதம்: ${a.bal} சேலை`}</strong></div>`).join("") : `<div class="alert-ok">எச்சரிக்கை இல்லை.</div>`;
-        document.querySelectorAll(".alert-item").forEach(el => el.addEventListener("click", () => { activeWeaverId = +el.dataset.w; const w = getWeaver(); if (w) w.activeLoomId = +el.dataset.l; saveAll(); renderDetail(); }));
-      }
-      function renderLastGst() {
-        const info = JSON.parse(localStorage.getItem(LAST_GST_KEY) || "null");
-        document.getElementById("lastGstInvBox").innerHTML = info ? `<div><strong>இன்வாய்ஸ்:</strong> #${info.invNo} (DC: ${info.dcNo})</div><div><strong>வாடிக்கையாளர்:</strong> ${info.customer}</div><div><strong>தொகை:</strong> ${info.total}</div><div><strong>தேதி:</strong> ${info.date}</div>` : "இன்னும் GST இன்வாய்ஸ் பிரிண்ட் செய்யப்படவில்லை.";
-      }
+      /* Home, Weavers, Detail, GST */
       function renderHome() {
         showScreen("homeScreen");
-        let loomCount = 0; weavers.forEach(w => loomCount += w.looms.length);
-        document.getElementById("homeShopName").textContent = shop.name || "Invoice Manager";
-        document.getElementById("dashWeavers").textContent = weavers.length; document.getElementById("dashLooms").textContent = loomCount;
+        let looms = 0; weavers.forEach(w=>looms+=w.looms.length);
+        document.getElementById("homeShopName").textContent = shop.name || "GK Textiles";
+        document.getElementById("dashWeavers").textContent = weavers.length;
+        document.getElementById("dashLooms").textContent = looms;
+        document.getElementById("dashPendingDc").textContent = dcRegister.filter(d=>d.status==="Pending").length;
         document.getElementById("dashNextInvNo").textContent = localStorage.getItem(INV_NO_KEY) || "1";
-        document.getElementById("homeShopNameInput").value = shop.name || ""; document.getElementById("backupEmailInput").value = backupEmail || "";
-        renderHomeSearch(); renderLowWarpAlerts(); renderLastGst();
+        document.getElementById("homeShopNameInput").value = shop.name || "";
+        document.getElementById("backupEmailInput").value = backupEmail || "";
+        const last = JSON.parse(localStorage.getItem(LAST_GST_KEY)||"null");
+        document.getElementById("lastGstInvBox").innerHTML = last ? `#${last.invNo} • ${last.customer} • <strong>${last.total}</strong> (${last.date})` : "இன்னும் GST இன்வாய்ஸ் பிரிண்ட் செய்யப்படவில்லை.";
+        const alerts = []; weavers.forEach(w=>w.looms.forEach(l=>{ const bal = calcWarpTotals(getWarp(l)).balSarees; if (bal<=5) alerts.push({w,l,bal}); }));
+        document.getElementById("lowWarpAlertBox").innerHTML = alerts.length ? alerts.map(a=>`<div class="alert-item"><span>${a.w.name} (${a.l.loomNo})</span><strong>மீதம்: ${a.bal}</strong></div>`).join("") : `<div class="alert-ok">எச்சரிக்கை இல்லை.</div>`;
+        updateQueueBadge(); applyRolePermissions();
       }
       function renderList() {
         showScreen("listScreen");
-        const q = (document.getElementById("listSearchInput").value || "").trim().toLowerCase(), box = document.getElementById("weaverListContainer");
+        const q = (document.getElementById("listSearchInput").value||"").toLowerCase(), box = document.getElementById("weaverListContainer");
         box.innerHTML = "";
-        weavers.filter(w => !q || w.name.toLowerCase().includes(q) || w.looms.some(l => l.loomNo.toLowerCase().includes(q))).forEach(w => {
-          const meta = w.looms.map(l => `${l.loomNo} (${(+getWarp(l).warpMeter||0).toFixed(2)}m) • பாக்கி: ₹${(+l.advanceBalance||0).toFixed(0)}`).join("<br>");
+        weavers.filter(w=>!q||w.name.toLowerCase().includes(q)).forEach(w => {
           const card = document.createElement("div"); card.className = "weaver-card";
-          card.innerHTML = `<div class="weaver-card-top"><span class="weaver-name">${w.name}</span><button type="button" class="btn-red" data-del="${w.id}">நீக்கு</button></div><div class="weaver-meta">${meta}</div>`;
+          card.innerHTML = `<div class="weaver-card-top"><span class="weaver-name">${w.name}</span><button type="button" class="btn-red owner-only" data-del="${w.id}">நீக்கு</button></div><div class="weaver-meta">${w.looms.map(l=>`${l.loomNo} • பாக்கி ₹${(+l.advanceBalance||0).toFixed(0)}`).join("<br>")}</div>`;
           card.addEventListener("click", e => { if (e.target.hasAttribute("data-del")) return; activeWeaverId = w.id; renderDetail(); });
-          card.querySelector("[data-del]").addEventListener("click", e => { e.stopPropagation(); weavers = weavers.filter(x => x.id !== w.id); saveAll(); renderList(); });
+          card.querySelector("[data-del]").addEventListener("click", e => { e.stopPropagation(); if (!requireOwner("நெசவாளர் நீக்கம்")) return; weavers = weavers.filter(x=>x.id!==w.id); saveAll(); renderList(); });
           box.appendChild(card);
         });
-        updateCalcPreviews();
-      }
-      function updateLiveWage() {
-        const s = +document.getElementById("prodSarees").value || 0, r = +document.getElementById("prodRate").value || 0, d = +document.getElementById("prodDeductAdv").value || 0, m = +document.getElementById("prodMidCash").value || 0, g = s * r;
-        document.getElementById("liveGrossWage").textContent = g.toFixed(2); document.getElementById("liveDeductAdv").textContent = d.toFixed(2); document.getElementById("liveMidCash").textContent = m.toFixed(2); document.getElementById("liveNetWage").textContent = (g - d - m).toFixed(2);
+        applyRolePermissions();
       }
       function renderDetail() {
         const w = getWeaver(); if (!w) { renderList(); return; }
-        showScreen("detailScreen"); const l = getLoom(w); if (!l) return; w.activeLoomId = l.id; const wp = getWarp(l), t = calcWarpTotals(wp);
+        showScreen("detailScreen"); const l = getLoom(w), wp = getWarp(l), t = calcWarpTotals(wp);
         document.getElementById("lblWeaverName").textContent = w.name;
-        document.getElementById("selectLoom").innerHTML = w.looms.map(x => `<option value="${x.id}" ${x.id===l.id?"selected":""}>${x.loomNo}</option>`).join("");
-        document.getElementById("selectWarp").innerHTML = l.warps.map(x => `<option value="${x.warpNo}" ${x.warpNo===wp.warpNo?"selected":""}>Warp-${x.warpNo} (${(+x.warpMeter||0).toFixed(2)}m)</option>`).join("");
+        document.getElementById("selectLoom").innerHTML = w.looms.map(x=>`<option value="${x.id}" ${x.id===l.id?"selected":""}>${x.loomNo}</option>`).join("");
+        document.getElementById("selectWarp").innerHTML = l.warps.map(x=>`<option value="${x.warpNo}" ${x.warpNo===wp.warpNo?"selected":""}>Warp-${x.warpNo}</option>`).join("");
         document.getElementById("lblActiveWarpTitle").textContent = `${l.loomNo} - Warp-${wp.warpNo}`;
-        const cf = document.getElementById("carryForwardBanner");
-        if (t.cfYarn > 0 || t.cfJarigai > 0) { cf.classList.remove("hidden"); cf.textContent = `முந்தைய பாவிலிருந்து கழிக்கப்பட்ட கூடுதல் இருப்பு: நூல் ${t.cfYarn.toFixed(3)} kg | ஜரிகை ${t.cfJarigai.toFixed(3)} kg`; } else cf.classList.add("hidden");
-        document.getElementById("statSarees").textContent = `${t.recSarees} / ${t.balSarees} மீதம்`; document.getElementById("statMeterSub").textContent = `பாவு: ${(+wp.warpMeter||0).toFixed(2)}m`;
-        document.getElementById("statYarnBal").textContent = `${t.balYarn.toFixed(3)} kg`; document.getElementById("statYarnReqSub").textContent = `தேவை: ${t.reqYarn.toFixed(3)} kg`;
-        document.getElementById("statJarigaiBal").textContent = `${t.balJarigai.toFixed(3)} kg`; document.getElementById("statJarigaiReqSub").textContent = `தேவை: ${t.reqJarigai.toFixed(3)} kg`;
-        document.getElementById("statAdvBal").textContent = `₹${(+l.advanceBalance||0).toFixed(2)}`; document.getElementById("statWage").textContent = `₹${t.totalNetWage.toFixed(2)}`; document.getElementById("statMidCashSub").textContent = `ரு: ₹${t.totalMidCash.toFixed(2)}`;
+        document.getElementById("statSarees").textContent = `${t.recSarees} / ${t.balSarees}`;
+        document.getElementById("statYarnBal").textContent = `${t.balYarn.toFixed(3)} kg`;
+        document.getElementById("statJarigaiBal").textContent = `${t.balJarigai.toFixed(3)} kg`;
+        document.getElementById("statAdvBal").textContent = `₹${(+l.advanceBalance||0).toFixed(2)}`;
+        document.getElementById("statWage").textContent = `₹${t.totalNetWage.toFixed(2)}`;
         document.getElementById("prodDate").value = todayISO(); document.getElementById("prodRate").value = wp.wagePerSaree ?? 0;
-        updateLiveWage(); updateCalcPreviews();
-        const body = document.getElementById("historyBody");
-        body.innerHTML = t.logs.length ? t.logs.map((x,i) => `<tr><td>${x.date}</td><td>${x.sarees}</td><td>${(+x.givenYarnKg||0).toFixed(3)}</td><td>${(+x.returnYarnKg||0).toFixed(3)}</td><td>${(+x.givenJarigaiKg||0).toFixed(3)}</td><td>₹${(+x.grossWage||0).toFixed(2)}</td><td>-₹${(+x.deductAdv||0).toFixed(2)}</td><td>-₹${(+x.midCash||0).toFixed(2)}</td><td><strong>₹${(+(x.netWage ?? ((x.grossWage||0)-(x.deductAdv||0)-(x.midCash||0)))).toFixed(2)}</strong></td><td><button type="button" class="btn-red" data-i="${i}">நீக்கு</button></td></tr>`).join("") : `<tr><td colspan="10">பதிவுகள் இல்லை</td></tr>`;
-        body.querySelectorAll("[data-i]").forEach(b => b.addEventListener("click", () => { const rm = wp.logs[+b.dataset.i]; if (!rm) return; l.advanceBalance = (+l.advanceBalance||0) + (+rm.deductAdv||0); wp.logs.splice(+b.dataset.i,1); saveAll(); renderDetail(); }));
+        document.getElementById("historyBody").innerHTML = t.logs.map((x,i)=>`<tr><td>${x.date}</td><td>${x.sarees}</td><td>${(+x.givenYarnKg||0).toFixed(3)}</td><td>${(+x.returnYarnKg||0).toFixed(3)}</td><td>${(+x.givenJarigaiKg||0).toFixed(3)}</td><td>₹${(+x.grossWage||0).toFixed(2)}</td><td>₹${(+x.deductAdv||0).toFixed(2)}</td><td>₹${(+x.midCash||0).toFixed(2)}</td><td><strong>₹${(+(x.netWage??0)).toFixed(2)}</strong></td><td><button type="button" class="btn-red owner-only" data-i="${i}">✕</button></td></tr>`).join("") || `<tr><td colspan="10">பதிவுகள் இல்லை</td></tr>`;
+        applyRolePermissions();
       }
       function renderWeaverInvoice() {
         const w = getWeaver(); if (!w) return;
-        const activeLooms = w.looms.filter(l => selectedInvoiceLoomIds.includes(l.id)), looms = activeLooms.length ? activeLooms : [getLoom(w)].filter(Boolean);
-        const mode = document.getElementById("invPrintMode").value, dateVal = document.getElementById("invDateSelect").value || todayISO();
-        document.getElementById("invDateSelect").classList.toggle("hidden", mode === "all");
-        document.getElementById("invModeLabel").textContent = mode === "all" ? "அனைத்து தேதிகளும்" : `தேதி: ${dateVal}`;
-        document.getElementById("invShopName").textContent = shop.name || ""; document.getElementById("invName").textContent = w.name; document.getElementById("invLoom").textContent = looms.map(l => l.loomNo).join(", ");
-        document.getElementById("invAdvBalanceTop").textContent = `₹${looms.reduce((s,l)=>s+(+l.advanceBalance||0),0).toFixed(2)}`;
-        const entries = []; looms.forEach(l => (getWarp(l).logs||[]).filter(log => mode === "all" || log.date === dateVal).forEach(log => entries.push({ l, log })));
-        document.getElementById("invMainRows").innerHTML = entries.length ? entries.map(({ l, log }) => `<tr><td>${l.loomNo}</td><td>${log.date}</td><td>${log.sarees}</td><td>${(+log.givenYarnKg||0).toFixed(3)}</td><td>${(+log.givenJarigaiKg||0).toFixed(3)}</td><td>₹${(+log.grossWage||0).toFixed(2)}</td><td>-₹${(+log.deductAdv||0).toFixed(2)}</td><td>-₹${(+log.midCash||0).toFixed(2)}</td><td><strong>₹${(+(log.netWage ?? ((log.grossWage||0)-(log.deductAdv||0)-(log.midCash||0)))).toFixed(2)}</strong></td></tr>`).join("") : `<tr><td colspan="9">பதிவுகள் இல்லை</td></tr>`;
-        document.getElementById("invPerLoomSummaryRows").innerHTML = looms.map(l => { const wp = getWarp(l), t = calcWarpTotals(wp); return `<tr><td><strong>${l.loomNo}</strong></td><td>₹${(+l.advanceBalance||0).toFixed(2)}</td><td>${t.reqYarn.toFixed(3)} kg</td><td>${t.netGivenYarn.toFixed(3)} kg</td><td><strong>${t.balYarn.toFixed(3)} kg</strong></td><td>${wp.totalSarees||0}</td><td>${t.recSarees}</td><td><strong>${t.balSarees}</strong></td><td>${t.reqJarigai.toFixed(3)} kg</td><td>${t.netGivenJarigai.toFixed(3)} kg</td><td><strong>${t.balJarigai.toFixed(3)} kg</strong></td></tr>`; }).join("");
+        const looms = w.looms.filter(l=>selectedInvoiceLoomIds.includes(l.id)), active = looms.length?looms:w.looms;
+        const mode = document.getElementById("invPrintMode").value, dt = document.getElementById("invDateSelect").value||todayISO();
+        document.getElementById("invShopName").textContent = shop.name || ""; document.getElementById("invName").textContent = w.name;
+        document.getElementById("invLoom").textContent = active.map(l=>l.loomNo).join(", ");
+        document.getElementById("invAdvBalanceTop").textContent = `₹${active.reduce((s,l)=>s+(+l.advanceBalance||0),0).toFixed(2)}`;
+        const entries = []; active.forEach(l=>(getWarp(l).logs||[]).filter(x=>mode==="all"||x.date===dt).forEach(x=>entries.push({l,x})));
+        document.getElementById("invMainRows").innerHTML = entries.map(({l,x})=>`<tr><td>${l.loomNo}</td><td>${x.date}</td><td>${x.sarees}</td><td>${(+x.givenYarnKg||0).toFixed(3)}</td><td>${(+x.givenJarigaiKg||0).toFixed(3)}</td><td>₹${(+x.grossWage||0).toFixed(2)}</td><td>₹${(+x.deductAdv||0).toFixed(2)}</td><td>₹${(+x.midCash||0).toFixed(2)}</td><td><strong>₹${(+(x.netWage??0)).toFixed(2)}</strong></td></tr>`).join("") || `<tr><td colspan="9">பதிவுகள் இல்லை</td></tr>`;
+        document.getElementById("invPerLoomSummaryRows").innerHTML = active.map(l=>{ const wp=getWarp(l),t=calcWarpTotals(wp); return `<tr><td>${l.loomNo}</td><td>₹${(+l.advanceBalance||0).toFixed(2)}</td><td>${t.reqYarn.toFixed(3)}</td><td>${t.netGivenYarn.toFixed(3)}</td><td>${t.balYarn.toFixed(3)}</td><td>${wp.totalSarees||0}</td><td>${t.recSarees}</td><td>${t.balSarees}</td><td>${t.balJarigai.toFixed(3)}</td></tr>`; }).join("");
       }
 
-      document.querySelectorAll("#mobileBottomNav .bottom-nav-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const target = btn.dataset.nav;
-          if (target === "home") renderHome();
-          else if (target === "gst") document.getElementById("homeOpenGstInvoice").click();
-          else if (target === "weavers") renderList();
-          else if (target === "reports") { activeReportTab = "multi"; renderReports(); }
-          else if (target === "ledger") { activeLedgerTab = "gst"; renderLedger(); }
-        });
-      });
-
-      document.querySelectorAll(".btnGoHome").forEach(b => b.addEventListener("click", renderHome));
-      document.getElementById("homeOpenLedger").addEventListener("click", () => { activeLedgerTab = "gst"; renderLedger(); });
-      document.getElementById("tabGstLedger").addEventListener("click", () => { activeLedgerTab = "gst"; renderLedger(); });
-      document.getElementById("tabWeaverLedger").addEventListener("click", () => { activeLedgerTab = "weaver"; renderLedger(); });
-      document.getElementById("gstFilterSelect").addEventListener("change", renderLedger);
-      document.getElementById("btnExportLedgerCsv").addEventListener("click", () => {
-        const isGst = activeLedgerTab === "gst", src = isGst ? gstLedger : weaverLedger, rows = computeCarryForwardRows(src, isGst ? "gst" : "weaver");
-        const csv = ["Invoice No,Date,Invoice Amount,Credited Amount,Balance,Status"].concat(rows.map(i => `"${i.row.invoiceNo}","${i.row.date}",${i.invAmt},${i.paid},${i.balance},"${i.statusText}"`)).join("\n");
-        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = `${activeLedgerTab}_ledger_${todayISO()}.csv`; a.click();
-      });
-
-      document.getElementById("homeGoWeavers").addEventListener("click", renderList);
-      document.getElementById("homeAddWeaver").addEventListener("click", () => { renderList(); document.getElementById("addWeaverForm").classList.remove("hidden"); });
-      document.getElementById("homeToggleSettings").addEventListener("click", () => document.getElementById("homeSettingsCard").classList.toggle("hidden"));
-      document.getElementById("btnSaveHomeSettings").addEventListener("click", () => { shop.name = document.getElementById("homeShopNameInput").value.trim(); saveAll(); renderHome(); });
-      document.getElementById("btnLogout").addEventListener("click", () => { if (typeof window.gkLogout === "function") window.gkLogout(); });
-      document.getElementById("backupEmailInput").addEventListener("input", e => { backupEmail = e.target.value.trim(); localStorage.setItem(BACKUP_EMAIL_KEY, backupEmail); });
-      document.getElementById("btnResetDemo").addEventListener("click", () => { weavers = []; activeWeaverId = null; saveAll(); renderList(); });
-      document.getElementById("btnToggleAdd").addEventListener("click", () => document.getElementById("addWeaverForm").classList.toggle("hidden"));
-      document.getElementById("btnBackList").addEventListener("click", renderList);
-      document.getElementById("btnToggleAddLoom").addEventListener("click", () => document.getElementById("addLoomForm").classList.toggle("hidden"));
-      document.getElementById("homeSearchInput").addEventListener("input", renderHomeSearch);
-      document.getElementById("listSearchInput").addEventListener("input", renderList);
-      ["prodSarees","prodRate","prodDeductAdv","prodMidCash"].forEach(id => document.getElementById(id).addEventListener("input", updateLiveWage));
-      document.getElementById("selectLoom").addEventListener("change", e => { const w = getWeaver(); if (w) w.activeLoomId = +e.target.value; saveAll(); renderDetail(); });
-      document.getElementById("selectWarp").addEventListener("change", e => { const l = getLoom(getWeaver()); if (l) l.activeWarpNo = +e.target.value; saveAll(); renderDetail(); });
-
-      document.getElementById("addWeaverForm").addEventListener("submit", e => {
-        e.preventDefault(); const wid = Date.now(), lid = wid + 1;
-        weavers.push({ id: wid, name: document.getElementById("inWeaverName").value.trim()||"Weaver", activeLoomId: lid, looms: [{ id: lid, loomNo: document.getElementById("inLoomNo").value.trim()||"Loom-1", advanceBalance: +document.getElementById("inAdvance").value||0, activeWarpNo: 1, warps: [{ warpNo: 1, warpMeter: +document.getElementById("inWarpMeter").value||0, totalSarees: +document.getElementById("inWarpSarees").value||1, yarnPerSaree: +document.getElementById("inYarnPerSaree").value||0, jarigaiPerSaree: +document.getElementById("inJarigaiPerSaree").value||0, carryForwardYarnKg:0, carryForwardJarigaiKg:0, wagePerSaree: +document.getElementById("inWage").value||0, logs: [] }] }] });
-        activeWeaverId = wid; saveAll(); document.getElementById("addWeaverForm").classList.add("hidden"); renderList();
-      });
-      document.getElementById("addLoomForm").addEventListener("submit", e => {
-        e.preventDefault(); const w = getWeaver(); if (!w) return; const nid = Date.now();
-        w.looms.push({ id: nid, loomNo: document.getElementById("newLoomNo").value.trim()||`Loom-${w.looms.length+1}`, advanceBalance: +document.getElementById("newLoomAdvance").value||0, activeWarpNo: 1, warps: [{ warpNo: 1, warpMeter: +document.getElementById("newLoomWarpMeter").value||0, totalSarees: +document.getElementById("newLoomSarees").value||1, yarnPerSaree: +document.getElementById("newLoomYarnPerSaree").value||0, jarigaiPerSaree: +document.getElementById("newLoomJarigaiPerSaree").value||0, carryForwardYarnKg:0, carryForwardJarigaiKg:0, wagePerSaree: +document.getElementById("newLoomWage").value||0, logs: [] }] });
-        w.activeLoomId = nid; saveAll(); document.getElementById("addLoomForm").classList.add("hidden"); renderDetail();
-      });
-      document.getElementById("prodForm").addEventListener("submit", e => {
-        e.preventDefault(); const w = getWeaver(), l = getLoom(w), wp = getWarp(l); if (!w || !l || !wp) return;
-        const sarees = +document.getElementById("prodSarees").value||0, rate = +document.getElementById("prodRate").value||0, givenYarnKg = +document.getElementById("prodGivenYarn").value||0, returnYarnKg = +document.getElementById("prodReturnYarn").value||0, givenJarigaiKg = +document.getElementById("prodGivenJarigai").value||0, deductAdv = +document.getElementById("prodDeductAdv").value||0, midCash = +document.getElementById("prodMidCash").value||0;
-        const grossWage = sarees * rate, netWage = grossWage - deductAdv - midCash;
-        wp.wagePerSaree = rate; l.advanceBalance = Math.max(0, (+l.advanceBalance||0) - deductAdv);
-        wp.logs.unshift({ date: document.getElementById("prodDate").value||todayISO(), sarees, givenYarnKg, returnYarnKg, givenJarigaiKg, grossWage, deductAdv, midCash, netWage });
-        saveAll(); renderDetail();
-      });
-      document.getElementById("btnNextWarp").addEventListener("click", () => {
-        const l = getLoom(getWeaver()); if (!l) return; const prev = l.warps[l.warps.length-1], pt = calcWarpTotals(prev), nextNo = l.warps.length+1;
-        l.warps.push({ warpNo: nextNo, warpMeter: +document.getElementById("nextWarpMeter").value||0, totalSarees: +document.getElementById("nextWarpSarees").value||1, yarnPerSaree: +document.getElementById("nextWarpYarnPerSaree").value||0, jarigaiPerSaree: +document.getElementById("nextWarpJarigaiPerSaree").value||0, carryForwardYarnKg: pt.balYarn<0?Math.abs(pt.balYarn):0, carryForwardJarigaiKg: pt.balJarigai<0?Math.abs(pt.balJarigai):0, wagePerSaree: prev.wagePerSaree||0, logs: [] });
-        l.activeWarpNo = nextNo; saveAll(); renderDetail();
-      });
-
-      document.getElementById("btnOpenWeaverInvoice").addEventListener("click", () => {
-        const w = getWeaver(); if (!w) return; selectedInvoiceLoomIds = w.looms.map(l => l.id);
-        document.getElementById("invoiceLoomChecks").innerHTML = w.looms.map(l => `<label class="loom-check-item"><input type="checkbox" value="${l.id}" checked><span>${l.loomNo}</span></label>`).join("");
-        document.querySelectorAll("#invoiceLoomChecks input").forEach(cb => cb.addEventListener("change", () => { selectedInvoiceLoomIds = Array.from(document.querySelectorAll("#invoiceLoomChecks input:checked")).map(x=>+x.value); renderWeaverInvoice(); }));
-        document.getElementById("invDateSelect").value = document.getElementById("prodDate").value || todayISO();
-        document.getElementById("invPrintMode").value = "single"; document.getElementById("syncStatusBox").classList.add("hidden");
-        renderWeaverInvoice(); showScreen("weaverInvoiceScreen");
-      });
-      document.getElementById("btnSelectAllLooms").addEventListener("click", () => { const w = getWeaver(); if (!w) return; selectedInvoiceLoomIds = w.looms.map(l=>l.id); document.querySelectorAll("#invoiceLoomChecks input").forEach(cb=>cb.checked=true); renderWeaverInvoice(); });
-      document.getElementById("invPrintMode").addEventListener("change", renderWeaverInvoice);
-      document.getElementById("invDateSelect").addEventListener("change", renderWeaverInvoice);
-      document.getElementById("btnCloseWeaverInvoice").addEventListener("click", renderDetail);
-      document.getElementById("btnPrintWeaverInvoice").addEventListener("click", () => { recordWeaverLedgerEntry(); const w = getWeaver(); openDedicatedPrintPreview("weaverInvoiceArea", `Weaver Invoice — ${w ? w.name : ""}`, `Weaver_${w ? w.name : "Invoice"}_${todayISO()}.pdf`, "syncStatusBox", true); });
-      document.getElementById("btnWeaverPdfDrive").addEventListener("click", () => { recordWeaverLedgerEntry(); const w = getWeaver(); openDedicatedPrintPreview("weaverInvoiceArea", `Weaver PDF View — ${w ? w.name : ""}`, `Weaver_${w ? w.name : "Invoice"}_${todayISO()}.pdf`, "syncStatusBox", true); });
-
-      function populateCustomerDropdown() { const sel = document.getElementById("customerSelect"); sel.innerHTML = `<option value="">-- Choose Saved Customer --</option>`; Object.keys(customers).forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = customers[k].name; sel.appendChild(o); }); }
       function recalcInvoice() {
-        let tq = 0, ta = 0;
-        document.querySelectorAll("#itemsTableBody tr").forEach((tr, i) => { tr.querySelector(".row-num").textContent = i+1; const q = parseFloat(tr.querySelector(".item-qty").innerText)||0, p = parseFloat(tr.querySelector(".item-price").innerText)||0, a = q*p; tr.querySelector(".item-amount").textContent = a.toFixed(2); tq += q; ta += a; });
-        const gst = ta*0.05, cg = gst/2, rnd = Math.round(ta+gst);
-        document.getElementById("totalQty").textContent = tq.toFixed(2); document.getElementById("totalAmount").textContent = ta.toFixed(2); document.getElementById("summaryTaxable").textContent = ta.toFixed(2);
-        document.getElementById("cgstTotal").textContent = cg.toFixed(2); document.getElementById("sgstTotal").textContent = cg.toFixed(2); document.getElementById("totalTaxSum").textContent = gst.toFixed(2);
-        document.getElementById("roundOffDisplay").textContent = `₹ ${(rnd-(ta+gst)).toFixed(2)}`; document.getElementById("grandTotalDisplay").textContent = `₹ ${rnd}`;
+        let tq=0, ta=0;
+        document.querySelectorAll("#itemsTableBody tr").forEach((tr,i)=>{ tr.querySelector(".row-num").textContent=i+1; const q=parseFloat(tr.querySelector(".item-qty").innerText)||0, p=parseFloat(tr.querySelector(".item-price").innerText)||0, a=q*p; tr.querySelector(".item-amount").textContent=a.toFixed(2); tq+=q; ta+=a; });
+        const gst=ta*0.05, cg=gst/2, rnd=Math.round(ta+gst);
+        document.getElementById("totalQty").textContent=tq.toFixed(2); document.getElementById("totalAmount").textContent=ta.toFixed(2); document.getElementById("summaryTaxable").textContent=ta.toFixed(2);
+        document.getElementById("cgstTotal").textContent=cg.toFixed(2); document.getElementById("sgstTotal").textContent=cg.toFixed(2); document.getElementById("totalTaxSum").textContent=gst.toFixed(2);
+        document.getElementById("roundOffDisplay").textContent=`₹ ${(rnd-(ta+gst)).toFixed(2)}`; document.getElementById("grandTotalDisplay").textContent=`₹ ${rnd}`;
       }
-      document.getElementById("homeOpenGstInvoice").addEventListener("click", () => { populateCustomerDropdown(); document.getElementById("invoiceNoDisplay").innerText = localStorage.getItem(INV_NO_KEY)||"1"; document.getElementById("dcNoDisplay").innerText = localStorage.getItem(DC_NO_KEY)||"1"; recalcInvoice(); showScreen("gstInvoiceScreen"); });
-      document.getElementById("customerSelect").addEventListener("change", e => { const c = customers[e.target.value]; if (!c) return; document.getElementById("billToName").innerText = c.name || ""; document.getElementById("billToAddress").innerText = c.address || ""; document.getElementById("billToPhone").innerText = c.phone || ""; document.getElementById("billToGSTIN").innerText = c.gstin || ""; document.getElementById("shipToName").innerText = c.shipName || c.name || ""; document.getElementById("shipToAddress").innerText = c.shipAddress || c.address || ""; });
-      document.getElementById("btnOpenModal").addEventListener("click", () => document.getElementById("addCustomerModal").classList.add("open"));
-      document.getElementById("btnCancelModal").addEventListener("click", () => document.getElementById("addCustomerModal").classList.remove("open"));
-      document.getElementById("btnSaveCustomer").addEventListener("click", () => { const name = document.getElementById("newCustName").value.trim(); if (!name) return; const k = "cust_"+Date.now(); customers[k] = { name, gstin: document.getElementById("newCustGSTIN").value.trim(), address: document.getElementById("newCustAddress").value.trim(), phone: document.getElementById("newCustPhone").value.trim(), shipName: document.getElementById("newShipName").value.trim()||name, shipAddress: document.getElementById("newShipAddress").value.trim()||document.getElementById("newCustAddress").value.trim() }; saveAll(); populateCustomerDropdown(); document.getElementById("customerSelect").value = k; document.getElementById("customerSelect").dispatchEvent(new Event("change")); document.getElementById("addCustomerModal").classList.remove("open"); });
-      document.getElementById("btnAddItem").addEventListener("click", () => { const tr = document.createElement("tr"); tr.innerHTML = `<td class="text-center"><span class="row-num"></span><button type="button" class="delete-row-btn">✕</button></td><td class="editable-cell item-name" contenteditable="true"></td><td class="text-right editable-cell item-qty" contenteditable="true">0</td><td class="text-right editable-cell item-price" contenteditable="true">0</td><td class="text-right font-bold item-amount">0.00</td>`; document.getElementById("itemsTableBody").appendChild(tr); recalcInvoice(); });
-      document.getElementById("itemsTableBody").addEventListener("click", e => { if (e.target.classList.contains("delete-row-btn") && document.querySelectorAll("#itemsTableBody tr").length > 1) { e.target.closest("tr").remove(); recalcInvoice(); } });
-      document.getElementById("itemsTableBody").addEventListener("input", recalcInvoice);
-      document.getElementById("btnGstPdfDrive").addEventListener("click", () => { recordGstLedgerEntry(); const inv = document.getElementById("invoiceNoDisplay").innerText.trim(), cust = document.getElementById("billToName").innerText.trim() || "Invoice"; openDedicatedPrintPreview("invoiceArea", `GST PDF View — Inv #${inv}`, `GST_Inv_${inv}_${cust}.pdf`, "gstStatusBox", false); });
-      document.getElementById("btnPrintGst").addEventListener("click", () => {
-        recordGstLedgerEntry(); const inv = document.getElementById("invoiceNoDisplay").innerText.trim(), dc = document.getElementById("dcNoDisplay").innerText.trim(), cust = document.getElementById("billToName").innerText.trim() || "Invoice";
-        openDedicatedPrintPreview("invoiceArea", `GST Print View — Inv #${inv}`, `GST_Inv_${inv}_${cust}.pdf`, "gstStatusBox", false);
-        const next = (parseInt(inv,10)||1)+1, nextDc = (parseInt(dc,10)||1)+1;
-        document.getElementById("invoiceNoDisplay").innerText = next; document.getElementById("dcNoDisplay").innerText = nextDc;
-        localStorage.setItem(INV_NO_KEY, next); localStorage.setItem(DC_NO_KEY, nextDc); saveAll();
+
+      /* Wiring */
+      document.getElementById("btnToggleDark").addEventListener("click", () => { prefs.theme = prefs.theme === "dark" ? "light" : "dark"; persistLocal(); applyThemePrefs(); });
+      document.getElementById("btnToggleContrast").addEventListener("click", () => { prefs.contrast = prefs.contrast === "high" ? "normal" : "high"; persistLocal(); applyThemePrefs(); });
+      document.getElementById("btnFlushQueue").addEventListener("click", flushOfflineQueue);
+      document.querySelectorAll("#mobileBottomNav .bottom-nav-btn").forEach(b => b.addEventListener("click", () => {
+        const k = b.dataset.nav;
+        if (k==="home") renderHome(); else if (k==="gst") document.getElementById("homeOpenGstInvoice").click();
+        else if (k==="dc") renderDcRegister(); else if (k==="reports") renderReports(); else if (k==="ledger") renderLedger();
+      }));
+      document.querySelectorAll(".btnGoHome").forEach(b=>b.addEventListener("click",renderHome));
+      document.getElementById("homeOpenDcRegister").addEventListener("click", renderDcRegister);
+      document.getElementById("homeOpenReports").addEventListener("click", () => { activeReportTab="multi"; renderReports(); });
+      document.getElementById("tabRepMulti").addEventListener("click",()=>{activeReportTab="multi";renderReports();});
+      document.getElementById("tabRepLoom").addEventListener("click",()=>{activeReportTab="loom";renderReports();});
+      document.getElementById("tabRepWeaver").addEventListener("click",()=>{activeReportTab="weaver";renderReports();});
+      ["repMonthFilter","repWeaverSelect","repLoomSelect"].forEach(id=>document.getElementById(id).addEventListener("change",renderReports));
+      document.getElementById("btnPrintReportView").addEventListener("click",()=>openDedicatedPrintPreview("reportPrintArea",document.getElementById("repSubTitle").textContent,`Statement_${todayISO()}.pdf`,"reportStatusBox","statement"));
+      document.getElementById("homeOpenLedger").addEventListener("click",()=>{activeLedgerTab="gst";renderLedger();});
+      document.getElementById("tabGstLedger").addEventListener("click",()=>{activeLedgerTab="gst";renderLedger();});
+      document.getElementById("tabWeaverLedger").addEventListener("click",()=>{activeLedgerTab="weaver";renderLedger();});
+      document.getElementById("gstFilterSelect").addEventListener("change",renderLedger);
+      document.getElementById("homeGoWeavers").addEventListener("click",renderList);
+      document.getElementById("homeToggleSettings").addEventListener("click",()=>{ if (!requireOwner("அமைப்புகள்")) return; document.getElementById("homeSettingsCard").classList.toggle("hidden"); });
+      document.getElementById("btnSaveHomeSettings").addEventListener("click", async () => {
+        if (!requireOwner("கடை & PIN மாற்றம்")) return;
+        shop.name = document.getElementById("homeShopNameInput").value.trim();
+        const newOwnerPin = document.getElementById("ownerPinInput").value.trim();
+        const newOpPin = document.getElementById("operatorPinInput").value.trim();
+        if (newOwnerPin.length >= 4) prefs.ownerPinHash = await sha256Hex(`gk_owner:${newOwnerPin}`);
+        if (newOpPin.length >= 4) prefs.operatorPinHash = await sha256Hex(`gk_op:${newOpPin}`);
+        document.getElementById("ownerPinInput").value = "";
+        document.getElementById("operatorPinInput").value = "";
+        saveAll(); renderHome();
       });
+      document.getElementById("btnLogout").addEventListener("click",()=>{if(typeof window.gkLogout==="function")window.gkLogout();});
+      document.getElementById("btnResetDemo").addEventListener("click",()=>{ if (!requireOwner("Clear Data")) return; if (!confirm("அனைத்து தரவுகளையும் அழிக்க வேண்டுமா?")) return; weavers=[];saveAll();renderList();});
+      document.getElementById("btnToggleAdd").addEventListener("click",()=>{ if (!requireOwner("புதிய நெசவாளர்")) return; document.getElementById("addWeaverForm").classList.toggle("hidden");});
+      document.getElementById("btnBackList").addEventListener("click",renderList);
+      document.getElementById("btnToggleAddLoom").addEventListener("click",()=>{ if (!requireOwner("புதிய லூம்")) return; document.getElementById("addLoomForm").classList.toggle("hidden");});
+      document.getElementById("selectLoom").addEventListener("change",e=>{const w=getWeaver();if(w)w.activeLoomId=+e.target.value;saveAll();renderDetail();});
+      document.getElementById("selectWarp").addEventListener("change",e=>{const l=getLoom(getWeaver());if(l)l.activeWarpNo=+e.target.value;saveAll();renderDetail();});
+      document.getElementById("addWeaverForm").addEventListener("submit",e=>{e.preventDefault(); if (!requireOwner("புதிய நெசவாளர்")) return; const wid=Date.now(),lid=wid+1;weavers.push({id:wid,name:document.getElementById("inWeaverName").value.trim(),activeLoomId:lid,looms:[{id:lid,loomNo:document.getElementById("inLoomNo").value.trim(),advanceBalance:+document.getElementById("inAdvance").value||0,activeWarpNo:1,warps:[{warpNo:1,warpMeter:+document.getElementById("inWarpMeter").value||0,totalSarees:+document.getElementById("inWarpSarees").value||1,yarnPerSaree:+document.getElementById("inYarnPerSaree").value||0,jarigaiPerSaree:+document.getElementById("inJarigaiPerSaree").value||0,wagePerSaree:+document.getElementById("inWage").value||0,logs:[]}]}]});activeWeaverId=wid;saveAll();document.getElementById("addWeaverForm").classList.add("hidden");renderList();});
+      document.getElementById("prodForm").addEventListener("submit",e=>{e.preventDefault(); if (!requireOwner("தினசரி பதிவு")) return; const w=getWeaver(),l=getLoom(w),wp=getWarp(l);if(!w||!l||!wp)return;const s=+document.getElementById("prodSarees").value||0,r=+document.getElementById("prodRate").value||0,gy=+document.getElementById("prodGivenYarn").value||0,ry=+document.getElementById("prodReturnYarn").value||0,gj=+document.getElementById("prodGivenJarigai").value||0,da=+document.getElementById("prodDeductAdv").value||0,mc=+document.getElementById("prodMidCash").value||0;const g=s*r,n=g-da-mc;wp.wagePerSaree=r;l.advanceBalance=Math.max(0,(+l.advanceBalance||0)-da);wp.logs.unshift({date:document.getElementById("prodDate").value||todayISO(),sarees:s,givenYarnKg:gy,returnYarnKg:ry,givenJarigaiKg:gj,grossWage:g,deductAdv:da,midCash:mc,netWage:n});saveAll();renderDetail();});
+      document.getElementById("btnOpenWeaverInvoice").addEventListener("click",()=>{const w=getWeaver();if(!w)return;selectedInvoiceLoomIds=w.looms.map(l=>l.id);document.getElementById("invoiceLoomChecks").innerHTML=w.looms.map(l=>`<label class="loom-check-item"><input type="checkbox" value="${l.id}" checked><span>${l.loomNo}</span></label>`).join("");document.querySelectorAll("#invoiceLoomChecks input").forEach(cb=>cb.addEventListener("change",()=>{selectedInvoiceLoomIds=Array.from(document.querySelectorAll("#invoiceLoomChecks input:checked")).map(x=>+x.value);renderWeaverInvoice();}));document.getElementById("invDateSelect").value=todayISO();renderWeaverInvoice();showScreen("weaverInvoiceScreen");});
+      document.getElementById("btnCloseWeaverInvoice").addEventListener("click",renderDetail);
+      document.getElementById("btnWeaverPdfDrive").addEventListener("click",()=>{recordWeaverLedgerEntry();const w=getWeaver();openDedicatedPrintPreview("weaverInvoiceArea",`Weaver Wage — ${w?w.name:""}`,`Weaver_${todayISO()}.pdf`,"syncStatusBox","weaver");});
+      document.getElementById("homeOpenGstInvoice").addEventListener("click",()=>{const sel=document.getElementById("customerSelect");sel.innerHTML=`<option value="">-- Saved Customer --</option>`+Object.keys(customers).map(k=>`<option value="${k}">${customers[k].name}</option>`).join("");document.getElementById("invoiceNoDisplay").innerText=localStorage.getItem(INV_NO_KEY)||"1";document.getElementById("dcNoDisplay").innerText=localStorage.getItem(DC_NO_KEY)||"1";recalcInvoice();showScreen("gstInvoiceScreen");});
+      document.getElementById("customerSelect").addEventListener("change",e=>{const c=customers[e.target.value];if(!c)return;document.getElementById("billToName").innerText=c.name||"";document.getElementById("billToAddress").innerText=c.address||"";document.getElementById("billToPhone").innerText=c.phone||"";document.getElementById("billToGSTIN").innerText=c.gstin||"";});
+      document.getElementById("btnOpenModal").addEventListener("click",()=>{ if (!requireOwner("Customer சேர்க்க")) return; document.getElementById("addCustomerModal").classList.add("open");});
+      document.getElementById("btnCancelModal").addEventListener("click",()=>document.getElementById("addCustomerModal").classList.remove("open"));
+      document.getElementById("btnSaveCustomer").addEventListener("click",()=>{ if (!requireOwner("Customer சேமிப்பு")) return; const name=document.getElementById("newCustName").value.trim();if(!name)return;const k="c_"+Date.now();customers[k]={name,gstin:document.getElementById("newCustGSTIN").value.trim(),address:document.getElementById("newCustAddress").value.trim(),phone:document.getElementById("newCustPhone").value.trim()};saveAll();document.getElementById("addCustomerModal").classList.remove("open");});
+      document.getElementById("btnAddItem").addEventListener("click",()=>{ if (!requireOwner("Item சேர்க்க")) return; const tr=document.createElement("tr");tr.innerHTML=`<td class="text-center"><span class="row-num"></span><button type="button" class="delete-row-btn owner-only">✕</button></td><td class="editable-cell item-name" contenteditable="true"></td><td class="text-right editable-cell item-qty" contenteditable="true">0</td><td class="text-right editable-cell item-price" contenteditable="true">0</td><td class="text-right font-bold item-amount">0.00</td>`;document.getElementById("itemsTableBody").appendChild(tr);recalcInvoice();applyRolePermissions();});
+      document.getElementById("itemsTableBody").addEventListener("input",recalcInvoice);
+      document.getElementById("btnGstPdfDrive").addEventListener("click",()=>{const isNew=isOwner()?recordGstLedgerEntry():false;const inv=document.getElementById("invoiceNoDisplay").innerText.trim();openDedicatedPrintPreview("invoiceArea",`GST Inv #${inv}`,`GST_${inv}.pdf`,"gstStatusBox","gst");const b=document.getElementById("gstStatusBox");b.textContent=!isOwner()?"Read-Only View (Ledger மாற்றப்படவில்லை).":(isNew?"Ledger-இல் சேர்க்கப்பட்டது.":"Duplicate தடுக்கப்பட்டது.");b.className="sync-status sync-ok no-print";b.classList.remove("hidden");});
+      document.getElementById("btnPrintGst").addEventListener("click",()=>{ if (!requireOwner("Print & Next")) return; recordGstLedgerEntry();const inv=document.getElementById("invoiceNoDisplay").innerText.trim();openDedicatedPrintPreview("invoiceArea",`GST Inv #${inv}`,`GST_${inv}.pdf`,"gstStatusBox","gst");const next=(parseInt(inv,10)||1)+1;document.getElementById("invoiceNoDisplay").innerText=next;localStorage.setItem(INV_NO_KEY,String(next));saveAll();});
+      document.getElementById("btnBackupJson").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(buildDbSnapshot(),null,2)],{type:"application/json"}));a.download=`GK_BACKUP_${todayISO()}.json`;a.click();});
+      document.getElementById("btnEmailBackup").addEventListener("click",()=>{const em=document.getElementById("backupEmailInput").value.trim();if(!em)return;backupEmail=em;saveAll();window.location.href=`mailto:${encodeURIComponent(em)}?subject=GK%20Backup`;});
+      document.getElementById("btnOpenDriveBackup").addEventListener("click",()=>window.open("https://drive.google.com/drive/my-drive","_blank","noopener,noreferrer"));
+      document.getElementById("btnRestoreJsonTrigger").addEventListener("click",()=>{ if (!requireOwner("Backup Restore")) return; document.getElementById("restoreFileInput").click();});
+      document.getElementById("restoreFileInput").addEventListener("change",e=>{ if (!requireOwner("Backup Restore")) return; const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{applyDbSnapshot(JSON.parse(ev.target.result));saveAll();renderHome();};r.readAsText(f);});
 
-      document.getElementById("btnBackupJson").addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(buildDbSnapshot(), null, 2)], { type: "application/json" })); a.download = `BACKUP_${todayISO()}.json`; a.click(); });
-      document.getElementById("btnEmailBackup").addEventListener("click", () => { const email = document.getElementById("backupEmailInput").value.trim(); if (!email) return; backupEmail = email; localStorage.setItem(BACKUP_EMAIL_KEY, backupEmail); window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`JSON Backup (${todayISO()})`)}`; });
-      document.getElementById("btnOpenDriveBackup").addEventListener("click", () => { window.open("https://drive.google.com/drive/my-drive", "_blank", "noopener,noreferrer"); });
-      document.getElementById("btnRestoreJsonTrigger").addEventListener("click", () => document.getElementById("restoreFileInput").click());
-      document.getElementById("restoreFileInput").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { applyDbSnapshot(JSON.parse(ev.target.result)); saveAll(); renderHome(); }; r.readAsText(f); });
-
-      window.gkApplyCloudSnapshot = (db) => { applyDbSnapshot(db); loadAll(); renderHome(); };
-      loadAll(); renderHome();
-    })();
-  </script>
-
-  <script>
-    (function () {
-      let deferredPrompt = null;
-      const installBtn = document.getElementById("btnInstallApp");
-      if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-      window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; if (installBtn) installBtn.classList.remove("hidden"); });
-      if (installBtn) installBtn.addEventListener("click", async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; installBtn.classList.add("hidden"); });
-      window.addEventListener("appinstalled", () => { deferredPrompt = null; if (installBtn) installBtn.classList.add("hidden"); });
+      window.gkApplyCloudSnapshot = (db) => { applyDbSnapshot(db); renderHome(); };
+      loadAll();
+      ensureDefaultPinHashes().then(() => { applyThemePrefs(); renderHome(); });
     })();
   </script>
 
@@ -1195,30 +1101,21 @@
       appId: "1:360313540618:web:da22f521f1f94fed2e4ff3",
       measurementId: "G-0YDJ3Q91XK"
     };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const authGate = document.getElementById("authGate"), authEmail = document.getElementById("authEmail"), authPassword = document.getElementById("authPassword"), authMsg = document.getElementById("authMsg"), statusPill = document.getElementById("cloudStatusText");
-
-    document.getElementById("btnSignIn").addEventListener("click", async () => { authMsg.textContent = ""; try { await signInWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value); } catch (e) { authMsg.textContent = e.message; } });
-    document.getElementById("btnSignUp").addEventListener("click", async () => { authMsg.textContent = ""; try { await createUserWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value); } catch (e) { authMsg.textContent = e.message; } });
-
+    const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+    const authGate = document.getElementById("authGate"), authMsg = document.getElementById("authMsg"), statusPill = document.getElementById("cloudStatusText");
+    document.getElementById("btnSignIn").addEventListener("click", async () => { authMsg.textContent = ""; try { await signInWithEmailAndPassword(auth, document.getElementById("authEmail").value.trim(), document.getElementById("authPassword").value); } catch (e) { authMsg.textContent = e.message; } });
+    document.getElementById("btnSignUp").addEventListener("click", async () => { authMsg.textContent = ""; try { await createUserWithEmailAndPassword(auth, document.getElementById("authEmail").value.trim(), document.getElementById("authPassword").value); } catch (e) { authMsg.textContent = e.message; } });
     window.gkCloudSave = async function (snapshot) {
-      const user = auth.currentUser; if (!user) return;
-      try { await setDoc(doc(db, "users", user.uid, "appData", "state"), { ...snapshot, updatedAt: new Date().toISOString() }, { merge: true }); if (statusPill) statusPill.textContent = "Cloud Synced"; }
-      catch (_) { if (statusPill) statusPill.textContent = "Sync Error"; }
+      const user = auth.currentUser; if (!user) return false;
+      try { await setDoc(doc(db, "users", user.uid, "appData", "state"), { ...snapshot, updatedAt: new Date().toISOString() }, { merge: true }); if (statusPill) statusPill.textContent = "Cloud Synced"; return true; }
+      catch (_) { if (statusPill) statusPill.textContent = "Queued Offline"; return false; }
     };
     window.gkLogout = () => signOut(auth);
-
     onAuthStateChanged(auth, async (user) => {
       if (!user) { authGate.classList.remove("hidden"); if (statusPill) statusPill.textContent = "Signed Out"; return; }
       authGate.classList.add("hidden");
       if (statusPill) statusPill.textContent = `Cloud: ${user.email}`;
-      try {
-        const snap = await getDoc(doc(db, "users", user.uid, "appData", "state"));
-        if (snap.exists() && typeof window.gkApplyCloudSnapshot === "function") window.gkApplyCloudSnapshot(snap.data());
-      } catch (_) { if (statusPill) statusPill.textContent = "Cloud Read Error"; }
+      try { const snap = await getDoc(doc(db, "users", user.uid, "appData", "state")); if (snap.exists() && typeof window.gkApplyCloudSnapshot === "function") window.gkApplyCloudSnapshot(snap.data()); } catch (_) {}
     });
   </script>
 </body>
