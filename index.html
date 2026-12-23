@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>பவர் லூம் & GST INVOICE</title>
+  <title>பவர் லூம் & GST INVOICE (Cloud)</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#14532d">
   <meta name="mobile-web-app-capable" content="yes">
@@ -31,7 +31,7 @@
     .btn-teal { background: #0f766e; color: #fff; }
     .btn-red { background: #dc2626; color: #fff; padding: 6px 10px; font-size: 12px; }
 
-    /* Auth Gate Modal */
+    /* Auth Gate */
     .auth-gate { position: fixed; inset: 0; background: #0f172a; display: flex; align-items: center; justify-content: center; z-index: 10000; padding: 16px; }
     .auth-card { background: #fff; border-radius: 12px; padding: 24px; width: 100%; max-width: 380px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
     .auth-msg { margin-top: 10px; font-size: 12px; color: #b91c1c; min-height: 18px; }
@@ -57,19 +57,18 @@
     .widget-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
     .search-results { display: flex; flex-direction: column; gap: 6px; max-height: 160px; overflow-y: auto; margin-top: 8px; }
     .search-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; font-size: 13px; cursor: pointer; display: flex; justify-content: space-between; }
-    .search-item:hover { background: #f0fdf4; border-color: #86efac; }
     .alert-item { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; border-radius: 6px; padding: 8px 10px; font-size: 13px; margin-bottom: 6px; display: flex; justify-content: space-between; cursor: pointer; }
     .alert-ok { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; border-radius: 6px; padding: 10px; font-size: 13px; }
     .last-inv-info { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 12px; font-size: 13px; line-height: 1.7; color: #1e3a8a; }
 
-    /* Ledger Tabs */
+    /* Ledger & Accounting */
     .tab-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .tab-btn { background: #e2e8f0; color: #0f172a; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; }
     .tab-btn.active { background: #0d47a1; color: #fff; }
     .status-badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: bold; }
     .status-ok { background: #dcfce7; color: #166534; }
     .status-pending { background: #fef3c7; color: #92400e; }
-    .ledger-input { width: 115px; padding: 5px 6px; font-size: 12px; }
+    .pay-log-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 8px; margin-top: 6px; font-size: 11px; text-align: left; }
 
     /* Loom & Tables */
     .weaver-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
@@ -88,7 +87,7 @@
     .cf-note { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; padding: 8px 12px; border-radius: 6px; font-size: 13px; margin-bottom: 12px; }
     .history-card { text-align: center; }
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 14px; }
-    .loom-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px; margin: 0 auto; }
+    .loom-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 780px; margin: 0 auto; }
     .loom-table th, .loom-table td { border: 1px solid #cbd5e1; padding: 8px; text-align: center; white-space: nowrap; }
     .loom-table th { background: #14532d; color: #fff; }
     .loom-picker-box { background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 12px; margin-bottom: 14px; }
@@ -102,6 +101,11 @@
     .sync-status { font-size: 13px; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; }
     .sync-ok { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
     .sync-err { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+
+    .pdf-export { width: 100% !important; max-width: none !important; }
+    .pdf-export .table-wrap { overflow: visible !important; }
+    .pdf-export .loom-table { min-width: 0 !important; width: 100% !important; table-layout: fixed !important; font-size: 8.5px !important; }
+    .pdf-export .loom-table th, .pdf-export .loom-table td { white-space: normal !important; word-break: break-word !important; padding: 3px 2px !important; }
 
     /* GST Invoice */
     .gst-wrap { max-width: 900px; margin: 0 auto; }
@@ -130,7 +134,7 @@
     @media (max-width: 700px) { .grid-2, .grid-3, .dash-stats, .stats-grid, .home-extra-grid { grid-template-columns: 1fr; } .hero-title { font-size: 24px; } }
     @media print {
       body { background: #fff; padding: 0; }
-      .no-print, #authGate, #homeScreen, #listScreen, #detailScreen, #ledgerScreen, .control-panel, .modal-overlay, .btn-add-item, .delete-row-btn { display: none !important; }
+      .no-print, #authGate, #homeScreen, #ledgerScreen, #listScreen, #detailScreen, .control-panel, .modal-overlay, .btn-add-item, .delete-row-btn { display: none !important; }
       .print-weaver-invoice #weaverInvoiceScreen { display: block !important; }
       .print-gst-invoice #gstInvoiceScreen { display: block !important; }
       .gst-wrap { max-width: 100%; }
@@ -140,7 +144,7 @@
   </style>
 </head>
 <body>
-  <!-- Full Login Modal HTML -->
+  <!-- Cloud Login Modal -->
   <div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <div class="auth-card">
       <h3 id="authTitle">Cloud Login</h3>
@@ -166,7 +170,7 @@
       <div class="hero-card">
         <p class="hero-title" id="homeShopName"></p>
         <div class="cloud-bar">
-          <span class="cloud-pill" id="cloudStatusText">Local DB (Blank)</span>
+          <span class="cloud-pill" id="cloudStatusText">Signed Out</span>
           <button type="button" id="btnInstallApp" class="btn-green hidden" style="padding:4px 10px; font-size:12px;">Install App</button>
           <button type="button" id="btnLogout" class="btn-gray" style="padding:4px 10px; font-size:12px;">Logout</button>
         </div>
@@ -179,8 +183,8 @@
       </div>
 
       <div class="menu-grid" style="margin-bottom:16px;">
-        <div class="menu-tile menu-tile-gst" id="homeOpenGstInvoice"><div class="menu-tile-title">🧾 GST INVOICE</div><div class="menu-tile-desc">கடை GST Tax Invoice உருவாக்க, PDF/Print செய்தவுடன் தானாக Ledger-இல் சேமிக்க.</div></div>
-        <div class="menu-tile menu-tile-gst" id="homeOpenLedger"><div class="menu-tile-title">📊 Invoice Amount Details</div><div class="menu-tile-desc">தானாகப் பதிவாகும் GST & Weaver இன்வாய்ஸ் தொகை, Credited, Carry Forward மற்றும் Status.</div></div>
+        <div class="menu-tile menu-tile-gst" id="homeOpenGstInvoice"><div class="menu-tile-title">🧾 GST INVOICE</div><div class="menu-tile-desc">GST Tax Invoice உருவாக்க, PDF/Print செய்தவுடன் தானாக Ledger-இல் சேமிக்க.</div></div>
+        <div class="menu-tile menu-tile-gst" id="homeOpenLedger"><div class="menu-tile-title">📊 Ledger & Accounting</div><div class="menu-tile-desc">Partial Payment Log, Carry Forward, Buyer GSTIN Filter & CSV Export.</div></div>
         <div class="menu-tile" id="homeGoWeavers"><div class="menu-tile-title">👥 நெசவாளர் பட்டியல்</div><div class="menu-tile-desc">பவர் லூம் நெசவாளர்கள், பாவு இருப்பு மற்றும் தினசரி கூலிப் பதிவுகளைப் பார்க்க.</div></div>
         <div class="menu-tile" id="homeAddWeaver"><div class="menu-tile-title">➕ புதிய நெசவாளர்</div><div class="menu-tile-desc">புதிய நெசவாளர், முதல் லூம், பாவு மீட்டர் மற்றும் அட்வான்ஸ் விவரங்களைச் சேர்க்க.</div></div>
         <div class="menu-tile" id="homeToggleSettings"><div class="menu-tile-title">⚙️ கடை அமைப்பு</div><div class="menu-tile-desc">கடைப் பெயர் அமைப்புகள்.</div></div>
@@ -210,7 +214,7 @@
         </div>
         <div class="widget-card">
           <h3>💾 தரவு Backup / Restore (JSON)</h3>
-          <div style="font-size:12px; color:#475569; margin-bottom:8px;">அனைத்து நெசவாளர், லூம், பாவு மற்றும் வாடிக்கையாளர் தரவுகளை JSON-ஆகச் சேமிக்கலாம்.</div>
+          <div style="font-size:12px; color:#475569; margin-bottom:8px;">அனைத்து நெசவாளர், லூம், பாவு, வாடிக்கையாளர் மற்றும் Ledger தரவுகளை JSON-ஆகச் சேமிக்கலாம்.</div>
           <div style="margin-bottom:8px;">
             <label for="backupEmailInput">Backup Email Address</label>
             <input type="email" id="backupEmailInput" placeholder="" />
@@ -227,13 +231,14 @@
       </div>
     </div>
 
-    <!-- INVOICE AMOUNT DETAILS TAB (AUTO-POPULATED ON PDF / PRINT) -->
+    <!-- LEDGER & ACCOUNTING -->
     <div id="ledgerScreen" class="hidden">
       <div class="top-bar">
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <button type="button" class="btn-gray btnGoHome">🏠 முகப்பு</button>
-          <h1 style="margin:0;">Invoice Amount Details</h1>
+          <h1 style="margin:0;">Ledger & Accounting</h1>
         </div>
+        <button type="button" id="btnExportLedgerCsv" class="btn-teal">📥 Export CSV</button>
       </div>
 
       <div class="card">
@@ -250,7 +255,7 @@
             </select>
           </div>
           <div style="display:flex; align-items:flex-end;">
-            <div style="font-size:12px; color:#0f766e; font-weight:bold;">PDF பதிவிறக்கம் அல்லது Print செய்தவுடன் இன்வாய்ஸ் விவரங்கள் இங்கே தானாகச் சேரும். Credited Amount மட்டும் கைமுறையாக உள்ளிடலாம்.</div>
+            <div style="font-size:12px; color:#0f766e; font-weight:bold;">PDF / Print செய்தவுடன் தானாகச் சேரும். Partial payment சேர்த்தால் Carry Forward தானாகக் கணக்கிடப்படும்.</div>
           </div>
         </div>
 
@@ -261,9 +266,10 @@
                 <th>Invoice No</th>
                 <th>Date</th>
                 <th>Invoice Amount</th>
-                <th>Credited Amount</th>
-                <th>Balance Amount</th>
+                <th>Credited Amount & Log</th>
+                <th>Balance</th>
                 <th>Status</th>
+                <th>Add Payment</th>
                 <th>நீக்கு</th>
               </tr>
             </thead>
@@ -650,9 +656,9 @@
       function upsertLedgerEntry(list, entry, matchKeyFn) {
         const idx = list.findIndex(matchKeyFn);
         if (idx >= 0) {
-          list[idx] = Object.assign({}, list[idx], entry, { creditedAmount: list[idx].creditedAmount ?? 0 });
+          list[idx] = Object.assign({}, list[idx], entry, { payments: list[idx].payments || [] });
         } else {
-          list.push(Object.assign({ creditedAmount: 0 }, entry));
+          list.push(Object.assign({ payments: [] }, entry));
         }
       }
 
@@ -701,12 +707,17 @@
         saveAll();
       }
 
+      function getCreditedSum(row) {
+        const logs = Array.isArray(row.payments) ? row.payments : [];
+        return logs.reduce((s, p) => s + (+p.amount || 0), 0);
+      }
+
       function computeCarryForwardRows(rows, type) {
         let carryIn = 0;
         return rows.map(r => {
           const invAmt = +r.invoiceAmount || 0;
-          const manualCredited = +r.creditedAmount || 0;
-          const effectiveCredited = manualCredited + carryIn;
+          const paid = getCreditedSum(r);
+          const effectiveCredited = paid + carryIn;
           const diff = effectiveCredited - invAmt;
           let balance = 0, statusText = "", isOk = false;
           if (diff >= 0) {
@@ -720,7 +731,7 @@
             statusText = "Pending";
             isOk = false;
           }
-          return { row: r, invAmt, manualCredited, effectiveCredited, balance, statusText, isOk };
+          return { row: r, invAmt, paid, effectiveCredited, balance, statusText, isOk };
         });
       }
 
@@ -746,28 +757,35 @@
 
         tbody.innerHTML = computed.length ? computed.map(item => {
           const r = item.row;
+          const logs = (r.payments || []).map(p => `${p.date}: ₹${(+p.amount || 0).toFixed(2)} ${p.note || ""}`).join("<br>");
           return `
             <tr>
               <td><strong>${r.invoiceNo}</strong></td>
               <td>${r.date || "-"}</td>
               <td>₹${item.invAmt.toFixed(2)}</td>
               <td>
-                <input type="number" class="ledger-input" step="0.01" min="0" data-id="${r.id}" value="${item.manualCredited.toFixed(2)}" />
-                ${item.effectiveCredited !== item.manualCredited ? `<div style="font-size:10px;color:#0f766e;">(CF சேர்த்து: ₹${item.effectiveCredited.toFixed(2)})</div>` : ""}
+                ₹${item.paid.toFixed(2)}
+                ${item.effectiveCredited !== item.paid ? `<div style="font-size:10px;color:#0f766e;">(CF சேர்த்து: ₹${item.effectiveCredited.toFixed(2)})</div>` : ""}
+                ${logs ? `<div class="pay-log-box">${logs}</div>` : ""}
               </td>
               <td><strong>₹${item.balance.toFixed(2)}</strong></td>
               <td><span class="status-badge ${item.isOk ? "status-ok" : "status-pending"}">${item.statusText}</span></td>
+              <td><button type="button" class="btn-blue" style="padding:5px 8px;font-size:11px;" data-pay="${r.id}">+ Payment</button></td>
               <td><button type="button" class="btn-red" data-del-ledger="${r.id}">நீக்கு</button></td>
             </tr>
           `;
-        }).join("") : `<tr><td colspan="7">PDF பதிவிறக்கம் அல்லது Print செய்தவுடன் இன்வாய்ஸ் விவரங்கள் இங்கே தானாகத் தோன்றும்.</td></tr>`;
+        }).join("") : `<tr><td colspan="8">PDF / Print செய்தவுடன் இன்வாய்ஸ் விவரங்கள் இங்கே தானாகத் தோன்றும்.</td></tr>`;
 
-        tbody.querySelectorAll(".ledger-input").forEach(inp => {
-          inp.addEventListener("change", () => {
+        tbody.querySelectorAll("[data-pay]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const amt = parseFloat(prompt("Credited Amount (₹):") || "0");
+            if (!amt || amt <= 0) return;
+            const note = prompt("குறிப்பு (NEFT/UPI/Cash - optional):") || "";
             const targetList = isGst ? gstLedger : weaverLedger;
-            const found = targetList.find(x => String(x.id) === String(inp.dataset.id));
+            const found = targetList.find(x => String(x.id) === String(btn.dataset.pay));
             if (!found) return;
-            found.creditedAmount = Math.max(0, parseFloat(inp.value) || 0);
+            found.payments = found.payments || [];
+            found.payments.push({ date: todayISO(), amount: amt, note });
             saveAll();
             renderLedger();
           });
@@ -787,6 +805,18 @@
       document.getElementById("tabGstLedger").addEventListener("click", () => { activeLedgerTab = "gst"; renderLedger(); });
       document.getElementById("tabWeaverLedger").addEventListener("click", () => { activeLedgerTab = "weaver"; renderLedger(); });
       document.getElementById("gstFilterSelect").addEventListener("change", renderLedger);
+      document.getElementById("btnExportLedgerCsv").addEventListener("click", () => {
+        const isGst = activeLedgerTab === "gst";
+        const src = isGst ? gstLedger : weaverLedger;
+        const rows = computeCarryForwardRows(src, isGst ? "gst" : "weaver");
+        const csv = ["Invoice No,Date,Invoice Amount,Credited Amount,Balance,Status"]
+          .concat(rows.map(i => `"${i.row.invoiceNo}","${i.row.date}",${i.invAmt},${i.paid},${i.balance},"${i.statusText}"`))
+          .join("\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+        a.download = `${activeLedgerTab}_ledger_${todayISO()}.csv`;
+        a.click();
+      });
 
       function downloadJsonBackup() {
         const fileName = `BACKUP_${todayISO()}.json`;
@@ -928,6 +958,7 @@
         }
         const isLandscape = invoiceType === "weaver";
         const opt = { margin: isLandscape ? 5 : 8, filename: fileName, image: { type: "jpeg", quality: 0.85 }, html2canvas: { scale: 1.5, useCORS: true, logging: false }, jsPDF: { unit: "mm", format: "a4", orientation: isLandscape ? "landscape" : "portrait" } };
+        el.classList.add("pdf-export");
         try {
           const pdfDoc = await html2pdf().set(opt).from(el).toPdf().get("pdf");
           const pdfBlob = pdfDoc.output("blob"), blobUrl = URL.createObjectURL(pdfBlob), link = document.createElement("a");
@@ -937,7 +968,7 @@
         } catch (_) {
           document.body.classList.add(printClass); window.print(); document.body.classList.remove(printClass);
           if (box) { box.textContent = "Print வழியில் திறக்கப்பட்டது; Ledger-இல் பதிவாகியது."; box.className = "sync-status sync-ok no-print"; box.classList.remove("hidden"); }
-        }
+        } finally { el.classList.remove("pdf-export"); }
       }
 
       document.querySelectorAll(".btnGoHome").forEach(b => b.addEventListener("click", renderHome));
