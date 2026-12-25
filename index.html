@@ -187,15 +187,17 @@
     .editable-cell { outline: none; min-height: 16px; }
     .editable-cell:focus { background: #e8f0fe; outline: 1px dashed var(--primary-color); }
     .items-table th, .tax-table th { background: #f2f2f2; color: #000; text-align: center; }
+    .inv-footer-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; margin-top: 10px; font-size: 11px; }
+    .inv-footer-box { border: 1px solid #000; padding: 8px; min-height: 60px; display: flex; flex-direction: column; justify-content: space-between; }
 
-    /* 2. Separate Print / PDF Template Overlay (Auto-Fit A4) */
+    /* Separate Print / PDF Template Overlay (Auto-Fit A4) */
     .print-preview-overlay { position: fixed; inset: 0; background: rgba(2,6,23,0.9); z-index: 10050; display: none; flex-direction: column; }
     .print-preview-overlay.open { display: flex; }
     .print-preview-toolbar { background: #0f172a; color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .print-preview-scroll { flex: 1; overflow: auto; padding: 14px; display: flex; justify-content: center; align-items: flex-start; }
     .print-sheet { background: #fff; color: #000; width: 194mm; min-height: 277mm; padding: 6mm; box-shadow: 0 12px 32px rgba(0,0,0,0.5); overflow: hidden; transform-origin: top center; }
     .print-sheet.tpl-landscape { width: 281mm; min-height: 194mm; }
-    .print-sheet.tpl-dc { border: 2px solid #000; }
+    .print-sheet.tpl-dc, .print-sheet.tpl-quick { border: 2px solid #000; }
     .print-sheet table { width: 100% !important; max-width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; }
     .print-sheet th, .print-sheet td { word-wrap: break-word !important; overflow-wrap: anywhere !important; white-space: normal !important; color: #000 !important; border-color: #000 !important; }
     .print-sheet .btn-add-item, .print-sheet .delete-row-btn { display: none !important; }
@@ -213,7 +215,7 @@
     .bottom-nav-btn.active { background: rgba(21,128,61,0.14); color: var(--brand-green); }
 
     @media (max-width: 900px) { .mobile-bottom-nav { display: grid; } .dash-stats, .summary-strip { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 720px) { .grid-2, .grid-3, .grid-4, .stats-grid, .home-extra-grid, .dash-stats, .summary-strip { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .grid-2, .grid-3, .grid-4, .stats-grid, .home-extra-grid, .dash-stats, .summary-strip, .inv-footer-grid { grid-template-columns: 1fr; } }
 
     @page { size: A4 portrait; margin: 8mm; }
     @media print {
@@ -241,7 +243,7 @@
     </div>
   </div>
 
-  <!-- 7. Role PIN Lock Modal (Opens after Login) -->
+  <!-- Role PIN Lock Modal (Opens after Login) -->
   <div id="pinLockModal" class="auth-gate hidden" role="dialog" aria-modal="true">
     <div class="auth-card">
       <h3>🔐 Role PIN Lock</h3>
@@ -259,6 +261,7 @@
         <strong id="printPreviewTitle">PDF / Print View</strong>
         <select id="printTemplateSelect" style="width:auto; padding:5px 8px; font-size:12px;">
           <option value="gst">Template: GST Tax Invoice (A4)</option>
+          <option value="quick">Template: Clean Single-Page Invoice</option>
           <option value="weaver">Template: Weaver Wage (Landscape)</option>
           <option value="statement">Template: Multi/Loom Statement (Landscape)</option>
           <option value="dc">Template: Delivery Challan (DC)</option>
@@ -338,7 +341,7 @@
       </div>
     </div>
 
-    <!-- 4. JOB WORK DELIVERY CHALLAN REGISTER -->
+    <!-- JOB WORK DELIVERY CHALLAN REGISTER -->
     <div id="dcScreen" class="hidden">
       <div class="top-bar">
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -571,9 +574,9 @@
           <table class="header-table">
             <colgroup><col style="width:22%;"><col style="width:50%;"><col style="width:28%;"></colgroup>
             <tr>
-              <td><div class="editable-cell" contenteditable="true" style="font-weight:900;"></div></td>
-              <td class="text-center"><div style="font-weight:bold;">Tax Invoice</div><div class="company-title editable-cell" contenteditable="true"></div></td>
-              <td class="text-right" style="font-size:10px;"><div class="font-bold">ORIGINAL</div><br><div>GSTIN: <span class="editable-cell" contenteditable="true"></span></div></td>
+              <td><div class="editable-cell" contenteditable="true" style="font-weight:900;">Power Loom Sarees & Job Work • Tamil Nadu</div></td>
+              <td class="text-center"><div style="font-weight:bold;">Tax Invoice</div><div class="company-title editable-cell" id="gstCompanyTitle" contenteditable="true">GK TEXTILES</div></td>
+              <td class="text-right" style="font-size:10px;"><div class="font-bold">ORIGINAL</div><br><div>GSTIN: <span class="editable-cell" contenteditable="true">33AAAAA0000A1Z5</span></div></td>
             </tr>
           </table>
           <table class="invoice-table">
@@ -581,51 +584,61 @@
             <tr>
               <td rowspan="2">
                 <div class="font-bold" style="text-decoration:underline;">Bill To:</div>
-                <div class="font-bold editable-cell" id="billToName" contenteditable="true"></div>
-                <div class="editable-cell" id="billToAddress" contenteditable="true"></div>
-                <div>Phone: <span class="editable-cell" id="billToPhone" contenteditable="true"></span></div>
-                <div>GSTIN: <span class="font-bold editable-cell" id="billToGSTIN" contenteditable="true"></span></div>
+                <div class="font-bold editable-cell" id="billToName" contenteditable="true">Raja Silks, Salem</div>
+                <div class="editable-cell" id="billToAddress" contenteditable="true">Salem, Tamil Nadu</div>
+                <div>Phone: <span class="editable-cell" id="billToPhone" contenteditable="true">98420-00000</span></div>
+                <div>GSTIN: <span class="font-bold editable-cell" id="billToGSTIN" contenteditable="true">33BBBBB0000B1Z5</span></div>
               </td>
               <td><div>Inv #: <span class="font-bold editable-cell" id="invoiceNoDisplay" contenteditable="true">1</span></div><div>Date: <span class="editable-cell" id="invoiceDateDisplay" contenteditable="true"></span></div></td>
-              <td><div>DC #: <span class="font-bold editable-cell" id="dcNoDisplay" contenteditable="true">1</span></div><div>Supply: <span class="editable-cell" contenteditable="true"></span></div></td>
+              <td><div>DC #: <span class="font-bold editable-cell" id="dcNoDisplay" contenteditable="true">1</span></div><div>Supply: <span class="editable-cell" contenteditable="true">Tamil Nadu</span></div></td>
             </tr>
             <tr>
-              <td colspan="2"><div class="font-bold">Ship To:</div><div class="editable-cell" id="shipToName" contenteditable="true"></div><div class="editable-cell" id="shipToAddress" contenteditable="true"></div></td>
+              <td colspan="2"><div class="font-bold">Ship To:</div><div class="editable-cell" id="shipToName" contenteditable="true">Raja Silks Showroom</div><div class="editable-cell" id="shipToAddress" contenteditable="true">Salem, Tamil Nadu</div></td>
             </tr>
           </table>
           <table class="invoice-table items-table" id="itemsTable">
             <colgroup><col style="width:9%;"><col style="width:41%;"><col style="width:13%;"><col style="width:18%;"><col style="width:19%;"></colgroup>
             <thead><tr><th>S.no</th><th>ITEM NAME</th><th>QUT</th><th>RATE</th><th>AMOUNT</th></tr></thead>
             <tbody id="itemsTableBody">
-              <tr><td class="text-center"><span class="row-num">1</span><button type="button" class="delete-row-btn">✕</button></td><td class="editable-cell item-name" contenteditable="true"></td><td class="text-right editable-cell item-qty" contenteditable="true">0</td><td class="text-right editable-cell item-price" contenteditable="true">0</td><td class="text-right font-bold item-amount">0.00</td></tr>
+              <tr><td class="text-center"><span class="row-num">1</span><button type="button" class="delete-row-btn">✕</button></td><td class="editable-cell item-name" contenteditable="true">Soft Silk Saree (HSN 5007)</td><td class="text-right editable-cell item-qty" contenteditable="true">10</td><td class="text-right editable-cell item-price" contenteditable="true">2400</td><td class="text-right font-bold item-amount">24000.00</td></tr>
             </tbody>
-            <tfoot><tr><td colspan="2" class="font-bold">Total<button type="button" class="btn-add-item" id="btnAddItem">+ Add</button></td><td class="text-right font-bold" id="totalQty">0.00</td><td></td><td class="text-right font-bold" id="totalAmount">0.00</td></tr></tfoot>
+            <tfoot><tr><td colspan="2" class="font-bold">Total<button type="button" class="btn-add-item" id="btnAddItem">+ Add</button></td><td class="text-right font-bold" id="totalQty">10.00</td><td></td><td class="text-right font-bold" id="totalAmount">24000.00</td></tr></tfoot>
           </table>
           <table class="invoice-table tax-table">
             <colgroup><col style="width:15%;"><col style="width:8%;"><col style="width:12%;"><col style="width:8%;"><col style="width:12%;"><col style="width:13%;"><col style="width:15%;"><col style="width:20%;"></colgroup>
             <thead><tr><th rowspan="2">Taxable</th><th colspan="2">CGST</th><th colspan="2">SGST</th><th rowspan="2">Tax</th><th colspan="2">Summary</th></tr><tr><th>Rate</th><th>Amt</th><th>Rate</th><th>Amt</th><th>Label</th><th>Value</th></tr></thead>
             <tbody>
               <tr>
-                <td class="text-right" id="summaryTaxable">0.00</td>
+                <td class="text-right" id="summaryTaxable">24000.00</td>
                 <td class="text-center" id="cgstRateLabel">2.5%</td>
-                <td class="text-right" id="cgstTotal">0.00</td>
+                <td class="text-right" id="cgstTotal">600.00</td>
                 <td class="text-center" id="sgstRateLabel">2.5%</td>
-                <td class="text-right" id="sgstTotal">0.00</td>
-                <td class="text-right font-bold" id="totalTaxSum">0.00</td>
+                <td class="text-right" id="sgstTotal">600.00</td>
+                <td class="text-right font-bold" id="totalTaxSum">1200.00</td>
                 <td>Round Off</td>
                 <td class="text-right" id="roundOffDisplay">₹ 0.00</td>
               </tr>
               <tr>
                 <td colspan="6">
-                  <div class="font-bold">Amount in Words: <span id="invAmountWords">Zero Rupees Only</span></div>
+                  <div class="font-bold">Amount in Words: <span id="invAmountWords">25,200 Rupees Only</span></div>
                   <div class="font-bold" style="margin-top:4px;">Terms:</div>
-                  <div class="editable-cell" contenteditable="true"></div>
+                  <div class="editable-cell" contenteditable="true">Goods once sold will not be taken back.</div>
                 </td>
                 <td class="font-bold">Total</td>
-                <td class="text-right font-bold" id="grandTotalDisplay">₹ 0</td>
+                <td class="text-right font-bold" id="grandTotalDisplay">₹ 25200</td>
               </tr>
             </tbody>
           </table>
+          <div class="inv-footer-grid">
+            <div class="inv-footer-box">
+              <strong>Bank / UPI Details:</strong>
+              <span class="editable-cell" contenteditable="true">A/C Name • Bank • IFSC • UPI</span>
+            </div>
+            <div class="inv-footer-box">
+              <strong id="signatoryShopLabel">For GK Textiles:</strong>
+              <span>Authorized Signatory</span>
+            </div>
+          </div>
         </div>
         <div id="gstStatusBox" class="sync-status hidden no-print" style="margin-top:8px;"></div>
       </div>
@@ -666,7 +679,6 @@
 
       function todayISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
 
-      /* 4. Change date format to dd/mm/yyyy */
       function formatDateDMY(val) {
         if (!val) return "-";
         const s = String(val).trim();
@@ -683,7 +695,6 @@
         return n ? `${n.toLocaleString("en-IN")} Rupees Only` : "Zero Rupees Only";
       }
 
-      /* 3. Order-wise Loom No sorting (1, 2, 3 ... 10) */
       function loomSortKey(loomNo) {
         const str = String(loomNo || "");
         const match = str.match(/(\d+)/);
@@ -702,7 +713,6 @@
       let pendingPrintJob = { fileName: "Document.pdf", statusBoxId: "", template: "gst" };
       let currentReportCsvRows = [], autoSaveTimer = null, pinUnlockedForSession = false;
 
-      /* Backend Role Guard */
       function isOwner() { return prefs.role === "OWNER"; }
       function requireOwner(msg) {
         if (isOwner()) return true;
@@ -753,7 +763,6 @@
         localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
       }
 
-      /* 5. Auto-Save Debounce + Offline Queue */
       function getQueue() { try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]"); } catch (_) { return []; } }
       function setQueue(q) { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); updateQueueBadge(); }
       function updateQueueBadge() { const el = document.getElementById("queueBadgeText"); if (el) el.textContent = `Queue: ${getQueue().length}`; }
@@ -783,14 +792,12 @@
 
       window.addEventListener("online", flushOfflineQueue);
 
-      /* 3. Dark Mode & High Contrast */
       function applyThemePrefs() {
         document.documentElement.setAttribute("data-theme", prefs.theme);
         document.documentElement.setAttribute("data-contrast", prefs.contrast);
         applyRolePermissions();
       }
 
-      /* 7. Role PIN Lock (opens after Login) */
       function applyRolePermissions() {
         const owner = isOwner();
         document.getElementById("roleBadgeText").textContent = `Role: ${prefs.role}`;
@@ -817,13 +824,8 @@
           document.getElementById("pinMsg").textContent = "தவறான PIN!";
         }
       });
-      window.gkOnUserSignedIn = () => {
-        if (!pinUnlockedForSession) openPinModal();
-      };
-      window.gkOnUserSignedOut = () => {
-        pinUnlockedForSession = false;
-        document.getElementById("pinLockModal").classList.add("hidden");
-      };
+      window.gkOnUserSignedIn = () => { if (!pinUnlockedForSession) openPinModal(); };
+      window.gkOnUserSignedOut = () => { pinUnlockedForSession = false; document.getElementById("pinLockModal").classList.add("hidden"); };
 
       function syncBottomNav(k) { document.querySelectorAll("#mobileBottomNav .bottom-nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === k)); }
       function showScreen(id) {
@@ -848,12 +850,13 @@
         return { logs, cfYarn, cfJarigai, recSarees, balSarees:(+warp.totalSarees||0)-recSarees, reqYarn, netGivenYarn, balYarn:reqYarn-netGivenYarn, reqJarigai, netGivenJarigai, balJarigai:reqJarigai-netGivenJarigai, totalMidCash, totalNetWage };
       }
 
-      /* 2. Separate Print / PDF Template + Auto-Fit A4 */
+      /* Separate Print / PDF Template + Auto-Fit A4 */
       function applyPrintTemplateClass(tpl) {
         const sheet = document.getElementById("printSheetTarget");
-        sheet.classList.remove("tpl-landscape", "tpl-dc");
+        sheet.classList.remove("tpl-landscape", "tpl-dc", "tpl-quick");
         if (tpl === "weaver" || tpl === "statement") sheet.classList.add("tpl-landscape");
         if (tpl === "dc") sheet.classList.add("tpl-dc");
+        if (tpl === "quick") sheet.classList.add("tpl-quick");
       }
       function autoFitPrintSheet() {
         const scroll = document.getElementById("printPreviewScroll"), sheet = document.getElementById("printSheetTarget");
@@ -862,10 +865,49 @@
         sheet.style.transform = `scale(${scale})`;
         sheet.style.marginBottom = `${Math.max(0, (sheet.offsetHeight || 0) * scale - (sheet.offsetHeight || 0))}px`;
       }
+      function buildQuickInvoiceHtml() {
+        const shopName = (document.getElementById("gstCompanyTitle")?.innerText || shop.name || "GK TEXTILES").trim();
+        const invNo = (document.getElementById("invoiceNoDisplay")?.innerText || "1").trim();
+        const dt = (document.getElementById("invoiceDateDisplay")?.innerText || formatDateDMY(todayISO())).trim();
+        const dcNo = (document.getElementById("dcNoDisplay")?.innerText || "1").trim();
+        const billTo = (document.getElementById("billToName")?.innerText || "").trim();
+        const phone = (document.getElementById("billToPhone")?.innerText || "").trim();
+        const gstin = (document.getElementById("billToGSTIN")?.innerText || "").trim();
+        const total = (document.getElementById("grandTotalDisplay")?.innerText || "₹ 0").trim();
+        const words = (document.getElementById("invAmountWords")?.innerText || "").trim();
+        const rows = Array.from(document.querySelectorAll("#itemsTableBody tr")).map((tr, idx) => {
+          const name = tr.querySelector(".item-name")?.innerText || "";
+          const qty = tr.querySelector(".item-qty")?.innerText || "0";
+          const rate = tr.querySelector(".item-price")?.innerText || "0";
+          const amt = tr.querySelector(".item-amount")?.innerText || "0.00";
+          return `<tr><td>${idx+1}</td><td>${name}</td><td class="text-right">${qty}</td><td class="text-right">₹${rate}</td><td class="text-right">₹${amt}</td></tr>`;
+        }).join("");
+        return `
+          <div style="border-bottom:2.5px solid #14532d; padding-bottom:8px; margin-bottom:10px; display:flex; justify-content:space-between;">
+            <div><div style="font-size:20px;font-weight:900;color:#14532d;">${shopName}</div><div style="font-size:11px;">Power Loom Sarees & Job Work • Tamil Nadu</div></div>
+            <div style="text-align:right;font-size:11px;"><strong>TAX INVOICE • ORIGINAL</strong><br>Inv #: ${invNo} | DC #: ${dcNo} | Date: ${dt}</div>
+          </div>
+          <div style="border:1px solid #000; padding:8px; margin-bottom:10px; font-size:11px;">
+            <strong>Bill To:</strong> ${billTo} &nbsp;|&nbsp; <strong>Phone:</strong> ${phone} &nbsp;|&nbsp; <strong>GSTIN:</strong> ${gstin}
+          </div>
+          <table class="invoice-table">
+            <thead><tr><th style="width:8%;">S.No</th><th>Item Name</th><th style="width:12%;">Qty</th><th style="width:16%;">Rate</th><th style="width:18%;">Amount</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <div style="margin-top:10px; border:1px solid #000; padding:8px; display:flex; justify-content:space-between; font-size:12px;">
+            <div><strong>Amount in Words:</strong> ${words}</div>
+            <div><strong>GRAND TOTAL: ${total}</strong></div>
+          </div>
+        `;
+      }
       function openDedicatedPrintPreview(sourceId, title, fileName, statusBoxId, template) {
-        const src = document.getElementById(sourceId); if (!src) return;
         const target = document.getElementById("printSheetTarget");
-        target.innerHTML = src.innerHTML;
+        if (template === "quick") {
+          target.innerHTML = buildQuickInvoiceHtml();
+        } else {
+          const src = document.getElementById(sourceId); if (!src) return;
+          target.innerHTML = src.innerHTML;
+        }
         document.getElementById("printTemplateSelect").value = template;
         applyPrintTemplateClass(template);
         pendingPrintJob = { fileName, statusBoxId, template };
@@ -873,7 +915,12 @@
         document.getElementById("printPreviewOverlay").classList.add("open");
         requestAnimationFrame(() => { autoFitPrintSheet(); setTimeout(autoFitPrintSheet, 60); });
       }
-      document.getElementById("printTemplateSelect").addEventListener("change", e => { applyPrintTemplateClass(e.target.value); autoFitPrintSheet(); });
+      document.getElementById("printTemplateSelect").addEventListener("change", e => {
+        const tpl = e.target.value;
+        if (tpl === "quick") document.getElementById("printSheetTarget").innerHTML = buildQuickInvoiceHtml();
+        applyPrintTemplateClass(tpl);
+        autoFitPrintSheet();
+      });
       document.getElementById("btnClosePrintPreview").addEventListener("click", () => document.getElementById("printPreviewOverlay").classList.remove("open"));
       document.getElementById("btnConfirmPrintNow").addEventListener("click", () => { window.print(); const b = document.getElementById(pendingPrintJob.statusBoxId); if (b) { b.textContent = `Print done: ${pendingPrintJob.fileName}`; b.className = "sync-status sync-ok no-print"; b.classList.remove("hidden"); } });
       document.getElementById("btnConfirmDownloadPdf").addEventListener("click", async () => {
@@ -886,7 +933,7 @@
         const a = document.createElement("a"); a.href = URL.createObjectURL(pdfDoc.output("blob")); a.download = pendingPrintJob.fileName; a.click();
       });
 
-      /* 6. Duplicate Ledger Prevention */
+      /* Duplicate Ledger Prevention */
       function upsertLedgerEntry(list, entry, keyFn) {
         const idx = list.findIndex(keyFn);
         if (idx >= 0) {
@@ -919,7 +966,7 @@
         saveAll();
       }
 
-      /* 4. DC Register */
+      /* DC Register */
       function renderDcRegister() {
         showScreen("dcScreen");
         document.getElementById("dcNoInput").value = localStorage.getItem(DC_NO_KEY) || "1";
@@ -945,7 +992,7 @@
         const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>`"${String(v||"").replace(/"/g,'""')}"`).join(",")).join("\n")], {type:"text/csv"})); a.download = `DC_Register_${todayISO()}.csv`; a.click();
       });
 
-      /* 2. Reports & Statements (Loom Dropdown + All Data Dropdown for all 3 tabs) */
+      /* Reports & Statements */
       function populateReportSelectors() {
         const wSel = document.getElementById("repWeaverSelect");
         const prevW = wSel.value;
@@ -1076,7 +1123,9 @@
       function renderHome() {
         showScreen("homeScreen");
         let looms = 0; weavers.forEach(w=>looms+=w.looms.length);
-        document.getElementById("homeShopName").textContent = shop.name || "GK Textiles";
+        const shopLabel = shop.name || "GK Textiles";
+        document.getElementById("homeShopName").textContent = shopLabel;
+        document.getElementById("signatoryShopLabel").textContent = `For ${shopLabel}:`;
         document.getElementById("dashWeavers").textContent = weavers.length;
         document.getElementById("dashLooms").textContent = looms;
         document.getElementById("dashPendingDc").textContent = dcRegister.filter(d=>d.status==="Pending").length;
@@ -1143,7 +1192,6 @@
         document.getElementById("invPerLoomSummaryRows").innerHTML = active.map(l=>{ const wp=getWarp(l),t=calcWarpTotals(wp); return `<tr><td>${l.loomNo}</td><td>₹${(+l.advanceBalance||0).toFixed(2)}</td><td>${t.reqYarn.toFixed(3)}</td><td>${t.netGivenYarn.toFixed(3)}</td><td>${t.balYarn.toFixed(3)}</td><td>${wp.totalSarees||0}</td><td>${t.recSarees}</td><td>${t.balSarees}</td><td>${t.balJarigai.toFixed(3)}</td></tr>`; }).join("");
       }
 
-      /* Updated recalcInvoice with dynamic GST % (0/5/12/18/28%) + Amount in Words */
       function recalcInvoice() {
         let tq=0, ta=0;
         document.querySelectorAll("#itemsTableBody tr").forEach((tr,i)=>{
@@ -1249,13 +1297,12 @@
       document.getElementById("btnRestoreJsonTrigger").addEventListener("click",()=>{ if(!requireOwner("Restore செய்ய Owner PIN தேவை.")) return; document.getElementById("restoreFileInput").click();});
       document.getElementById("restoreFileInput").addEventListener("change",e=>{ if(!requireOwner("Restore செய்ய Owner PIN தேவை.")) return; const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{applyDbSnapshot(JSON.parse(ev.target.result));saveAll();renderHome();};r.readAsText(f);});
 
-      /* PDF Statement Share Only via WhatsApp */
       async function sharePdfStatementOnly(sourceId, fileName, template) {
         const src = document.getElementById(sourceId);
         if (!src || typeof window.html2pdf !== "function") return;
         const sheet = document.getElementById("printSheetTarget");
         if (sourceId !== "printSheetTarget") {
-          sheet.innerHTML = src.innerHTML;
+          sheet.innerHTML = template === "quick" ? buildQuickInvoiceHtml() : src.innerHTML;
           applyPrintTemplateClass(template);
         }
         const prevT = sheet.style.transform, prevM = sheet.style.marginBottom;
