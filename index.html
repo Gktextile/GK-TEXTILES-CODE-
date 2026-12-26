@@ -147,6 +147,11 @@
     .status-badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
     .status-ok { background: #dcfce7; color: #166534; }
     .status-pending { background: #fef3c7; color: #92400e; }
+    .status-excess { background: #dbeafe; color: #1e40af; }
+    .excess-row td { background: rgba(37, 99, 235, 0.08); font-weight: 700; }
+    .pool-banner { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .pool-warn { color: var(--danger); font-weight: 800; }
+    .pool-ok { color: var(--brand-green); font-weight: 800; }
     .pay-log-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; margin-top: 6px; font-size: 11px; text-align: left; }
     .sync-status { font-size: 13px; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; font-weight: 600; }
     .sync-ok { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
@@ -169,6 +174,8 @@
     .live-box { background: var(--surface-soft); border: 1px dashed var(--border); padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; font-weight: 700; }
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 12px; }
     .loom-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 760px; margin: 0 auto; }
+    .loom-table thead { display: table-header-group; }
+    .loom-table tr { break-inside: avoid; page-break-inside: avoid; }
     .loom-table th, .loom-table td { border: 1px solid var(--border); padding: 8px; text-align: center; white-space: nowrap; }
     .loom-table th { background: var(--table-head-bg); color: var(--table-head-text); font-size: 14px; font-weight: 900; }
     .shop-banner { border-bottom: 2px solid var(--brand-green); padding-bottom: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
@@ -200,18 +207,22 @@
     .inv-footer-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; margin-top: 10px; font-size: 11px; }
     .inv-footer-box { border: 1px solid #000; padding: 8px; min-height: 60px; display: flex; flex-direction: column; justify-content: space-between; }
 
-    .stmt-page { background: #fff; color: #000; width: 100%; page-break-after: always; break-after: page; }
+    .stmt-page { background: #fff; color: #000; width: 100%; break-inside: avoid; page-break-inside: avoid; page-break-after: always; break-after: page; }
     .stmt-page:last-child { page-break-after: auto; break-after: auto; }
-    .stmt-page-footer { margin-top: 8px; padding: 6px 10px; border: 1.5px solid #000; background: #f1f5f9; font-size: 11px; font-weight: 800; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .stmt-summary-page { break-before: page; page-break-before: always; margin-top: 10px; }
+    .stmt-page-footer-cell { padding: 6px 10px !important; border: 1.5px solid #000 !important; background: #f1f5f9 !important; font-size: 11px !important; font-weight: 800 !important; text-align: left !important; }
+    .stmt-page-footer-flex { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
     .print-preview-overlay { position: fixed; inset: 0; background: rgba(2,6,23,0.9); z-index: 10050; display: none; flex-direction: column; }
     .print-preview-overlay.open { display: flex; }
     .print-preview-toolbar { background: #0f172a; color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .print-preview-scroll { flex: 1; overflow: auto; padding: 14px; display: flex; flex-direction: column; align-items: center; }
-    .print-sheet { background: #fff; color: #000; width: 194mm; min-height: 277mm; padding: 6mm; box-shadow: 0 12px 32px rgba(0,0,0,0.5); overflow: hidden; transform-origin: top center; }
-    .print-sheet.tpl-landscape { width: 281mm; min-height: 194mm; }
+    .print-sheet { background: #fff; color: #000; width: 194mm; min-height: auto; padding: 6mm; box-shadow: 0 12px 32px rgba(0,0,0,0.5); overflow: visible; transform-origin: top center; }
+    .print-sheet.tpl-landscape { width: 281mm; min-height: auto; }
     .print-sheet.tpl-dc, .print-sheet.tpl-quick { border: 2px solid #000; }
     .print-sheet table { width: 100% !important; max-width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; }
+    .print-sheet thead { display: table-header-group !important; }
+    .print-sheet tr { break-inside: avoid !important; page-break-inside: avoid !important; }
     .print-sheet th, .print-sheet td { word-wrap: break-word !important; overflow-wrap: anywhere !important; white-space: normal !important; color: #000 !important; border-color: #000 !important; }
     .print-sheet th { font-weight: 900 !important; }
     .print-sheet .btn-add-item, .print-sheet .delete-row-btn, .print-sheet .no-pdf { display: none !important; }
@@ -236,10 +247,10 @@
     @media print {
       body { background: #fff; padding: 0; margin: 0; }
       .no-print, .mobile-bottom-nav, #authGate, #pinLockModal, .container { display: none !important; }
-      .print-preview-overlay, .print-preview-overlay.open { position: static; display: block !important; background: #fff; }
+      .print-preview-overlay, .print-preview-overlay.open { position: static; display: block !important; background: #fff; overflow: visible !important; }
       .print-preview-toolbar { display: none !important; }
-      .print-preview-scroll { padding: 0; overflow: visible; display: block; }
-      .print-sheet, .print-sheet.tpl-landscape { width: 100% !important; min-height: auto !important; box-shadow: none !important; padding: 0 !important; transform: none !important; }
+      .print-preview-scroll { padding: 0; overflow: visible !important; display: block; }
+      .print-sheet, .print-sheet.tpl-landscape { width: 100% !important; min-height: auto !important; box-shadow: none !important; padding: 0 !important; transform: none !important; margin-bottom: 0 !important; }
       .print-sheet .no-pdf { display: none !important; }
     }
   </style>
@@ -327,6 +338,7 @@
             <div class="menu-tile menu-tile-dc" id="homeOpenDcRegister"><div class="menu-tile-title">🚚 DC Register</div><div class="menu-tile-desc">Job Work Delivery Challan, Invoice Link & PDF.</div></div>
             <div class="menu-tile menu-tile-rep" id="homeOpenReports"><div class="menu-tile-title">📑 Reports & Tax Exports</div><div class="menu-tile-desc">GSTR-1, Tally CSV, FY Summary & Statements.</div></div>
             <div class="menu-tile menu-tile-gst" id="homeOpenLedger"><div class="menu-tile-title">📊 Ledger & Accounting</div><div class="menu-tile-desc">Partial Payment, Carry Forward, GSTIN Filter.</div></div>
+            <div class="menu-tile" id="homeOpenAmountEntry"><div class="menu-tile-title">💰 Amount Entry & Auto Split</div><div class="menu-tile-desc">Page 1: Receipt Log • Page 2: Loom-wise Split & Excess Row.</div></div>
             <div class="menu-tile" id="homeGoWeavers"><div class="menu-tile-title">👥 Weaver Directory</div><div class="menu-tile-desc">Factory / Loom & Simple Weaver (2 Forms) + Edit.</div></div>
             <div class="menu-tile menu-tile-rep" id="homeOpenInventory"><div class="menu-tile-title">🧶 Inventory & Statement</div><div class="menu-tile-desc">Yarn/Zari Balance, Saree Calc & CSV/Print.</div></div>
             <div class="menu-tile" id="homeToggleSettings"><div class="menu-tile-title">🗑️ Recycle Bin, Audit & PIN</div><div class="menu-tile-desc">Restore deleted data (30 days), Log & Settings.</div></div>
@@ -356,11 +368,18 @@
           </div>
 
           <div id="homeSettingsCard" class="card" style="margin-bottom:12px;">
-            <h4>Shop & Role PIN Settings</h4>
-            <div class="grid-3">
+            <h4>Shop, Table Date Option & Role PIN Settings</h4>
+            <div class="grid-4">
               <div><label>Shop Name</label><input type="text" id="homeShopNameInput" /></div>
               <div><label>Owner PIN</label><input type="text" id="ownerPinInput" inputmode="numeric" maxlength="6" /></div>
               <div><label>Operator PIN</label><input type="text" id="operatorPinInput" inputmode="numeric" maxlength="6" /></div>
+              <div>
+                <label>Tables First Column</label>
+                <select id="dateFirstTablesSelect">
+                  <option value="on">Date First (All Tables)</option>
+                  <option value="off">Default Order</option>
+                </select>
+              </div>
             </div>
             <button type="button" id="btnSaveHomeSettings" class="btn-green">Save Settings</button>
           </div>
@@ -407,6 +426,107 @@
                 <tbody id="auditLogBody"></tbody>
               </table>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AMOUNT ENTRY & AUTO SPLIT SCREEN (PAGE 1 & PAGE 2) -->
+    <div id="amountEntryScreen" class="hidden">
+      <div class="top-bar">
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="btn-gray btnGoHome">🏠 Home</button>
+          <h1 style="margin:0;">💰 Amount Entry</h1>
+        </div>
+        <div class="tab-row" style="margin:0;">
+          <button type="button" id="tabAmtPage1" class="tab-btn active">Page 1: Receipt Entry</button>
+          <button type="button" id="tabAmtPage2" class="tab-btn">Page 2: Loom-Wise & Excess</button>
+        </div>
+      </div>
+
+      <div id="amtPage1Panel">
+        <form id="receiptEntryForm" class="card">
+          <h3>Page 1 — Master Weaver Receipt Log</h3>
+          <div class="grid-3">
+            <div><label>Date</label><input type="date" id="rcptDate" required /></div>
+            <div>
+              <label>Payment Method</label>
+              <select id="rcptMethod">
+                <option value="UPI">UPI</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cash">Cash</option>
+                <option value="Cheque">Cheque</option>
+              </select>
+            </div>
+            <div><label>Amount (₹)</label><input type="number" id="rcptAmount" step="0.01" min="0" required /></div>
+          </div>
+          <button type="submit" class="btn-green">+ Add Receipt</button>
+        </form>
+
+        <div class="card">
+          <h3>Receipts Table</h3>
+          <div class="table-wrap">
+            <table class="loom-table" style="min-width:560px;">
+              <thead><tr><th>Date</th><th>Payment Method</th><th>Amount</th><th>Allocated</th><th>Unallocated</th><th>Action</th></tr></thead>
+              <tbody id="receiptsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="amtPage2Panel" class="hidden">
+        <div class="card">
+          <h3>Page 2 — Loom-Wise Amount Entry, Auto Split & Manual Override</h3>
+          <div class="grid-4">
+            <div><label>Weaver</label><select id="allocWeaverSelect"></select></div>
+            <div><label>Source Receipt (Page 1)</label><select id="allocReceiptSelect"></select></div>
+            <div>
+              <label>Auto Split Rule</label>
+              <select id="autoSplitMode">
+                <option value="fifo">FIFO (Oldest / Loom Order)</option>
+                <option value="proportional">Proportional (By Invoice %)</option>
+                <option value="equal">Equal Split Across Looms</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:flex-end; gap:6px;">
+              <button type="button" id="btnRunAutoSplit" class="btn-blue" style="flex:1;">⚡ Auto Split</button>
+              <button type="button" id="btnClearOverrides" class="btn-outline">Reset</button>
+            </div>
+          </div>
+
+          <div class="pool-banner" id="poolSummaryBanner"></div>
+
+          <div class="table-wrap">
+            <table class="loom-table" style="min-width:860px;">
+              <thead>
+                <tr>
+                  <th>Loom No</th>
+                  <th>Invoice Amt</th>
+                  <th>Credited Amt (Override)</th>
+                  <th>Pending Bal</th>
+                  <th>Excess → Next Cycle</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="loomAllocTableBody"></tbody>
+            </table>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div style="font-size:12px; color:var(--muted);">
+              Editing <strong>Credited Amt</strong> locks that loom as a <strong>Manual Override</strong>; remaining receipt pool auto-adjusts other looms. Excess rows carry forward into next cycle's advance.
+            </div>
+            <button type="button" id="btnSaveAllocations" class="btn-green">💾 Save Allocation & Carry Excess</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Saved Allocations & Next-Cycle Excess Rows</h3>
+          <div class="table-wrap">
+            <table class="loom-table" style="min-width:820px;">
+              <thead><tr><th>Date</th><th>Weaver</th><th>Loom / Row Type</th><th>Invoice</th><th>Credited</th><th>Balance / Advance</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="savedAllocTableBody"></tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -530,22 +650,31 @@
           </div>
           <div style="display:flex; align-items:flex-end; font-size:12px; color:var(--teal); font-weight:800;">Deleted rows go to Recycle Bin.</div>
         </div>
-        <div id="weaverLedgerFilterRow" class="grid-2 hidden" style="margin-bottom:10px;">
+        <div id="weaverLedgerFilterRow" class="grid-3 hidden" style="margin-bottom:10px;">
           <div>
-            <label>Choose Loom No (Multi-Select)</label>
+            <label>Choose Weaver (Dropdown)</label>
+            <select id="weaverLedgerSelect"><option value="ALL">All Weavers</option></select>
+          </div>
+          <div>
+            <label>Choose Loom No (ALL / Single / Multi)</label>
             <div class="multi-loom-dd" id="weaverLedgerLoomMultiDd">
               <button type="button" class="multi-loom-btn" id="weaverLedgerLoomMultiBtn"><span id="weaverLedgerLoomMultiLabel">All Looms</span><span>▾</span></button>
               <div class="multi-loom-menu hidden" id="weaverLedgerLoomMultiMenu"></div>
             </div>
           </div>
-          <div style="display:flex; align-items:flex-end; font-size:12px; color:var(--teal); font-weight:800;">Deleted rows go to Recycle Bin.</div>
+          <div style="display:flex; align-items:flex-end; font-size:12px; color:var(--teal); font-weight:800;">All Looms = Invoice Total | 1 Loom = Loom Net Wage</div>
         </div>
         <div id="ledgerPrintArea">
           <div class="shop-banner">
             <div><p class="shop-title" id="ledgerShopTitle">GK Textiles</p><div id="ledgerSubTitle" style="font-size:12px; color:var(--muted); font-weight:700;">Ledger & Accounting — GST Invoices</div></div>
             <div style="font-size:12px; font-weight:700;" id="ledgerGeneratedAt"></div>
           </div>
-          <div class="table-wrap"><table class="loom-table"><thead><tr><th>Invoice No</th><th>Date</th><th>Amount</th><th>Credited & Log</th><th>Balance</th><th>Status</th><th>Payment</th><th class="no-pdf">Edit</th><th class="no-pdf">Delete</th></tr></thead><tbody id="ledgerTableBody"></tbody></table></div>
+          <div class="table-wrap">
+            <table class="loom-table">
+              <thead id="ledgerTableHead"><tr><th>Invoice No</th><th>Date</th><th>Amount</th><th>Credited & Log</th><th>Balance</th><th>Status</th><th>Payment</th><th class="no-pdf">Edit</th><th class="no-pdf">Delete</th></tr></thead>
+              <tbody id="ledgerTableBody"></tbody>
+            </table>
+          </div>
         </div>
         <div id="ledgerStatusBox" class="sync-status hidden no-print"></div>
       </div>
@@ -750,7 +879,9 @@
     <div id="weaverInvoiceScreen" class="card hidden">
       <div class="top-bar no-print">
         <button type="button" id="btnCloseWeaverInvoice" class="btn-gray">← Detail</button>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <label style="margin:0; font-size:12px;">Inv #</label>
+          <input type="text" id="weaverInvNoInput" style="width:110px;" placeholder="W-INV-1" />
           <select id="invPrintMode" style="width:auto;"><option value="single">Specific Date</option><option value="all">All Dates</option></select>
           <input type="date" id="invDateSelect" style="width:auto;" />
           <input type="number" id="invRowsPerPage" min="3" max="40" value="10" style="width:74px;" title="Rows Per Page" />
@@ -767,10 +898,17 @@
       </div>
       <div id="syncStatusBox" class="sync-status hidden no-print"></div>
       <div id="weaverInvoiceArea">
-        <div class="shop-banner"><div><p class="shop-title" id="invShopName"></p></div><div style="text-align:right; font-size:13px;"><strong>WEAVER WAGE INVOICE</strong><div id="invModeLabel">-</div></div></div>
+        <div class="shop-banner">
+          <div><p class="shop-title" id="invShopName"></p></div>
+          <div style="text-align:right; font-size:13px;">
+            <strong>WEAVER WAGE INVOICE</strong>
+            <div>Invoice No: <strong id="invNumberDisplay">W-INV-1</strong></div>
+            <div id="invModeLabel">-</div>
+          </div>
+        </div>
         <div class="weaver-inv-box"><div>Weaver: <strong id="invName"></strong></div><div>Looms: <strong id="invLoom"></strong></div><div>Advance Balance: <strong id="invAdvBalanceTop">₹0.00</strong></div></div>
         <div id="weaverInvPagesContainer"></div>
-        <div class="table-wrap"><table class="loom-table"><thead><tr><th>Loom</th><th>Advance</th><th>Yarn Req</th><th>Given</th><th>Balance</th><th>Sarees</th><th>Received</th><th>Pending</th><th>Jarigai Bal</th></tr></thead><tbody id="invPerLoomSummaryRows"></tbody></table></div>
+        <div class="stmt-summary-page table-wrap"><table class="loom-table"><thead><tr><th>Loom</th><th>Advance</th><th>Yarn Req</th><th>Given</th><th>Balance</th><th>Sarees</th><th>Received</th><th>Pending</th><th>Jarigai Bal</th></tr></thead><tbody id="invPerLoomSummaryRows"></tbody></table></div>
       </div>
     </div>
 
@@ -924,11 +1062,12 @@
     (function () {
       const SHOP_KEY = "gk_shop_info_v7", BACKUP_EMAIL_KEY = "gk_backup_email_v7",
             WEAVERS_KEY = "gk_weavers_v7", CUST_KEY = "gk_customers_v7", DC_KEY = "gk_dc_reg_v7",
-            INV_NO_KEY = "gk_inv_no_v7", DC_NO_KEY = "gk_dc_no_v7", LAST_GST_KEY = "gk_last_gst_v7",
+            INV_NO_KEY = "gk_inv_no_v7", WEAVER_INV_NO_KEY = "gk_weaver_inv_no_v7", DC_NO_KEY = "gk_dc_no_v7", LAST_GST_KEY = "gk_last_gst_v7",
             GST_LEDGER_KEY = "gk_gst_ledger_v7", WEAVER_LEDGER_KEY = "gk_weaver_ledger_v7",
             YARN_LEDGER_KEY = "gk_yarn_ledger_v7", QUEUE_KEY = "gk_offline_queue_v7", PREFS_KEY = "gk_prefs_v7",
             LAST_JSON_BACKUP_KEY = "gk_last_json_backup_v7", AUDIT_LOG_KEY = "gk_audit_log_v7",
-            RECYCLE_BIN_KEY = "gk_recycle_bin_v7";
+            RECYCLE_BIN_KEY = "gk_recycle_bin_v7",
+            AMT_RECEIPTS_KEY = "gk_amt_receipts_v7", AMT_ALLOC_KEY = "gk_amt_alloc_v7";
 
       function todayISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
       function parseToISO(val) {
@@ -957,21 +1096,39 @@
       function getSortedLooms(w) { return [...(w?.looms || [])].sort((a, b) => { const diff = loomSortKey(a.loomNo) - loomSortKey(b.loomNo); return diff !== 0 ? diff : String(a.loomNo || "").localeCompare(String(b.loomNo || "")); }); }
 
       let shop = { name: "" }, backupEmail = "", weavers = [], customers = {}, dcRegister = [], gstLedger = [], weaverLedger = [], yarnLedger = [], auditLog = [], recycleBin = [];
-      let prefs = { theme: "light", contrast: "normal", ownerPin: "1234", operatorPin: "0000", role: "OWNER" };
+      let amtReceipts = [], amtAllocations = [], draftCredits = {}, manualOverrides = {};
+      let prefs = { theme: "light", contrast: "normal", ownerPin: "1234", operatorPin: "0000", role: "OWNER", dateFirstInTables: "on" };
       let activeWeaverId = null, selectedInvWeaverId = null, editingRowIndex = null, editingLedgerId = null;
       let activeLedgerTab = "gst", activeReportTab = "multi";
       let pendingPrintJob = { fileName: "Document.pdf", statusBoxId: "", template: "gst" };
-      let currentReportCsvRows = [], autoSaveTimer = null, pinUnlockedForSession = false;
+      let currentReportCsvRows = [], autoSaveTimer = null, isCloudSaving = false, pinUnlockedForSession = false;
 
-      const multiLoomState = {
-        rep: [],
-        ledgerGst: [],
-        ledgerWeaver: [],
-        bulk: [],
-        inv: []
-      };
+      function moveDateFirstInTable(table) {
+        if (!table || prefs.dateFirstInTables !== "on") return;
+        const headerRow = table.querySelector("thead tr");
+        if (!headerRow) return;
+        const headers = Array.from(headerRow.children);
+        if (headers.length < 2) return;
+        const dateIdx = headers.findIndex(th => /\bdate\b|\bdeleted at\b|\btime\b/i.test((th.textContent || "").trim()));
+        if (dateIdx <= 0) return;
 
-      function renderMultiLoomDropdown({ btnId, menuId, labelId, options, selected, onChange }) {
+        const reorderRow = (tr) => {
+          const cells = Array.from(tr.children);
+          if (cells.length <= dateIdx) return;
+          const target = cells[dateIdx];
+          tr.insertBefore(target, cells[0]);
+        };
+
+        table.querySelectorAll("thead tr, tbody tr").forEach(reorderRow);
+      }
+      function applyDateFirstToAllTables() {
+        if (prefs.dateFirstInTables !== "on") return;
+        document.querySelectorAll("table").forEach(moveDateFirstInTable);
+      }
+
+      const multiLoomState = { rep: [], ledgerGst: [], ledgerWeaver: [], bulk: [], inv: [] };
+
+      function renderMultiLoomDropdown({ menuId, labelId, options, selected, onChange }) {
         const menu = document.getElementById(menuId), label = document.getElementById(labelId);
         if (!menu || !label) return;
         const set = new Set(selected || []);
@@ -998,14 +1155,8 @@
             onChange();
           });
         });
-        menu.querySelector("[data-ml-all]")?.addEventListener("click", () => {
-          selected.length = 0; options.forEach(o => selected.push(o.value));
-          onChange();
-        });
-        menu.querySelector("[data-ml-clear]")?.addEventListener("click", () => {
-          selected.length = 0;
-          onChange();
-        });
+        menu.querySelector("[data-ml-all]")?.addEventListener("click", () => { selected.length = 0; options.forEach(o => selected.push(o.value)); onChange(); });
+        menu.querySelector("[data-ml-clear]")?.addEventListener("click", () => { selected.length = 0; onChange(); });
       }
 
       document.querySelectorAll(".multi-loom-btn").forEach(btn => {
@@ -1017,9 +1168,7 @@
           if (wasHidden) menu.classList.remove("hidden");
         });
       });
-      document.addEventListener("click", e => {
-        if (!e.target.closest(".multi-loom-dd")) document.querySelectorAll(".multi-loom-menu").forEach(m => m.classList.add("hidden"));
-      });
+      document.addEventListener("click", e => { if (!e.target.closest(".multi-loom-dd")) document.querySelectorAll(".multi-loom-menu").forEach(m => m.classList.add("hidden")); });
 
       function isOwner() { return prefs.role === "OWNER"; }
       function isSimpleWeaver(w) { return w?.weaverType === "simple"; }
@@ -1027,8 +1176,7 @@
 
       function recordAudit(moduleName, action, details) {
         auditLog.unshift({ id: Date.now() + "_" + Math.random().toString(36).slice(2, 6), at: new Date().toISOString(), role: prefs.role || "OWNER", module: moduleName, action, details: String(details || "") });
-        if (auditLog.length > 300) auditLog = auditLog.slice(0, 300);
-        renderAuditLog();
+        if (auditLog.length > 200) auditLog = auditLog.slice(0, 200);
       }
 
       function purgeExpiredRecycleItems() {
@@ -1039,7 +1187,7 @@
       function moveToRecycleBin(type, label, payload, meta) {
         purgeExpiredRecycleItems();
         recycleBin.unshift({ binId: "rb_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), deletedAt: new Date().toISOString(), type, label: String(label || type), payload: JSON.parse(JSON.stringify(payload)), meta: meta || {} });
-        updateRecycleBadges(); renderRecycleBin();
+        updateRecycleBadges();
       }
 
       function updateRecycleBadges() {
@@ -1062,7 +1210,7 @@
           recordAudit("Recycle Bin", "Permanent Delete", target?.label || btn.dataset.purgeBin);
           saveAll(); renderRecycleBin();
         }));
-        applyRolePermissions();
+        applyRolePermissions(); moveDateFirstInTable(tb.closest("table"));
       }
 
       function restoreRecycleItem(binId) {
@@ -1083,6 +1231,7 @@
           const dt = new Date(item.at), stamp = isNaN(dt.getTime()) ? item.at : `${formatDateDMY(item.at)} ${dt.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}`;
           return `<tr><td>${stamp}</td><td><strong>${item.role}</strong></td><td>${item.module}</td><td>${item.action}</td><td style="text-align:left; white-space:normal;">${item.details}</td></tr>`;
         }).join("") : `<tr><td colspan="5">No audit entries yet.</td></tr>`;
+        moveDateFirstInTable(tb.closest("table"));
       }
 
       function toggleHomeDrawer(drawerId, btnId) {
@@ -1106,12 +1255,14 @@
           yarnLedger = JSON.parse(localStorage.getItem(YARN_LEDGER_KEY) || "[]") || [];
           auditLog = JSON.parse(localStorage.getItem(AUDIT_LOG_KEY) || "[]") || [];
           recycleBin = JSON.parse(localStorage.getItem(RECYCLE_BIN_KEY) || "[]") || [];
+          amtReceipts = JSON.parse(localStorage.getItem(AMT_RECEIPTS_KEY) || "[]") || [];
+          amtAllocations = JSON.parse(localStorage.getItem(AMT_ALLOC_KEY) || "[]") || [];
           prefs = Object.assign(prefs, JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"));
           purgeExpiredRecycleItems();
         } catch (_) {}
       }
 
-      function buildDbSnapshot() { return { shop, backupEmail, weavers, customers, dcRegister, gstLedger, weaverLedger, yarnLedger, auditLog, recycleBin, invNo: localStorage.getItem(INV_NO_KEY) || "1", dcNo: localStorage.getItem(DC_NO_KEY) || "1", lastGst: JSON.parse(localStorage.getItem(LAST_GST_KEY) || "null"), lastJsonBackup: localStorage.getItem(LAST_JSON_BACKUP_KEY) || "" }; }
+      function buildDbSnapshot() { return { shop, backupEmail, weavers, customers, dcRegister, gstLedger, weaverLedger, yarnLedger, auditLog, recycleBin, amtReceipts, amtAllocations, invNo: localStorage.getItem(INV_NO_KEY) || "1", weaverInvNo: localStorage.getItem(WEAVER_INV_NO_KEY) || "W-INV-1", dcNo: localStorage.getItem(DC_NO_KEY) || "1", lastGst: JSON.parse(localStorage.getItem(LAST_GST_KEY) || "null"), lastJsonBackup: localStorage.getItem(LAST_JSON_BACKUP_KEY) || "" }; }
       function applyDbSnapshot(db) {
         if (!db || typeof db !== "object") return;
         if (db.shop) shop = { name: db.shop.name || "" };
@@ -1124,19 +1275,25 @@
         if (Array.isArray(db.yarnLedger)) yarnLedger = db.yarnLedger;
         if (Array.isArray(db.auditLog)) auditLog = db.auditLog;
         if (Array.isArray(db.recycleBin)) recycleBin = db.recycleBin;
+        if (Array.isArray(db.amtReceipts)) amtReceipts = db.amtReceipts;
+        if (Array.isArray(db.amtAllocations)) amtAllocations = db.amtAllocations;
         if (db.invNo) localStorage.setItem(INV_NO_KEY, String(db.invNo));
+        if (db.weaverInvNo) localStorage.setItem(WEAVER_INV_NO_KEY, String(db.weaverInvNo));
         if (db.dcNo) localStorage.setItem(DC_NO_KEY, String(db.dcNo));
         if (db.lastGst) localStorage.setItem(LAST_GST_KEY, JSON.stringify(db.lastGst));
         if (db.lastJsonBackup) localStorage.setItem(LAST_JSON_BACKUP_KEY, String(db.lastJsonBackup));
         persistLocal();
       }
       function persistLocal() {
-        localStorage.setItem(SHOP_KEY, JSON.stringify(shop)); localStorage.setItem(BACKUP_EMAIL_KEY, backupEmail);
-        localStorage.setItem(WEAVERS_KEY, JSON.stringify(weavers)); localStorage.setItem(CUST_KEY, JSON.stringify(customers));
-        localStorage.setItem(DC_KEY, JSON.stringify(dcRegister)); localStorage.setItem(GST_LEDGER_KEY, JSON.stringify(gstLedger));
-        localStorage.setItem(WEAVER_LEDGER_KEY, JSON.stringify(weaverLedger)); localStorage.setItem(YARN_LEDGER_KEY, JSON.stringify(yarnLedger));
-        localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(auditLog)); localStorage.setItem(RECYCLE_BIN_KEY, JSON.stringify(recycleBin));
-        localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+        try {
+          localStorage.setItem(SHOP_KEY, JSON.stringify(shop)); localStorage.setItem(BACKUP_EMAIL_KEY, backupEmail);
+          localStorage.setItem(WEAVERS_KEY, JSON.stringify(weavers)); localStorage.setItem(CUST_KEY, JSON.stringify(customers));
+          localStorage.setItem(DC_KEY, JSON.stringify(dcRegister)); localStorage.setItem(GST_LEDGER_KEY, JSON.stringify(gstLedger));
+          localStorage.setItem(WEAVER_LEDGER_KEY, JSON.stringify(weaverLedger)); localStorage.setItem(YARN_LEDGER_KEY, JSON.stringify(yarnLedger));
+          localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(auditLog)); localStorage.setItem(RECYCLE_BIN_KEY, JSON.stringify(recycleBin));
+          localStorage.setItem(AMT_RECEIPTS_KEY, JSON.stringify(amtReceipts)); localStorage.setItem(AMT_ALLOC_KEY, JSON.stringify(amtAllocations));
+          localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+        } catch (_) {}
       }
 
       function renderJsonBackupReminder() {
@@ -1151,13 +1308,24 @@
       }
 
       function getQueue() { try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]"); } catch (_) { return []; } }
-      function setQueue(q) { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); updateQueueBadge(); }
+      function setQueue(q) { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q.slice(-1))); } catch (_) {} updateQueueBadge(); }
       function updateQueueBadge() { const el = document.getElementById("queueBadgeText"); if (el) el.textContent = `Queue: ${getQueue().length}`; }
-      async function flushOfflineQueue() { const q = getQueue(); if (!q.length || !navigator.onLine || typeof window.gkCloudSave !== "function") return; const ok = await window.gkCloudSave(q[q.length - 1]); if (ok !== false) setQueue([]); }
-      function saveAll() { persistLocal(); clearTimeout(autoSaveTimer); autoSaveTimer = setTimeout(async () => { const snap = buildDbSnapshot(); if (!navigator.onLine || typeof window.gkCloudSave !== "function") { setQueue([snap]); return; } const ok = await window.gkCloudSave(snap); if (ok === false) setQueue([snap]); else setQueue([]); }, 900); }
+      async function flushOfflineQueue() { const q = getQueue(); if (!q.length || !navigator.onLine || typeof window.gkCloudSave !== "function" || isCloudSaving) return; isCloudSaving = true; try { const ok = await window.gkCloudSave(q[q.length - 1]); if (ok !== false) setQueue([]); } finally { isCloudSaving = false; } }
+      function saveAll() {
+        persistLocal();
+        clearTimeout(autoSaveTimer);
+        autoSaveTimer = setTimeout(async () => {
+          if (isCloudSaving) return;
+          const snap = buildDbSnapshot();
+          if (!navigator.onLine || typeof window.gkCloudSave !== "function") { setQueue([snap]); return; }
+          isCloudSaving = true;
+          try { const ok = await window.gkCloudSave(snap); if (ok === false) setQueue([snap]); else setQueue([]); }
+          finally { isCloudSaving = false; }
+        }, 1400);
+      }
       window.addEventListener("online", flushOfflineQueue);
 
-      function applyThemePrefs() { document.documentElement.setAttribute("data-theme", prefs.theme); document.documentElement.setAttribute("data-contrast", prefs.contrast); applyRolePermissions(); }
+      function applyThemePrefs() { document.documentElement.setAttribute("data-theme", prefs.theme); document.documentElement.setAttribute("data-contrast", prefs.contrast); applyRolePermissions(); applyDateFirstToAllTables(); }
       function applyRolePermissions() { const owner = isOwner(); document.getElementById("roleBadgeText").textContent = `Role: ${prefs.role}`; document.querySelectorAll(".owner-only").forEach(el => el.classList.toggle("hidden", !owner)); }
       function openPinModal() { document.getElementById("pinInput").value = ""; document.getElementById("pinMsg").textContent = ""; document.getElementById("pinLockModal").classList.remove("hidden"); }
       document.getElementById("btnLockPinNow").addEventListener("click", () => { pinUnlockedForSession = false; openPinModal(); });
@@ -1172,9 +1340,116 @@
 
       function syncBottomNav(k) { document.querySelectorAll("#mobileBottomNav .bottom-nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === k)); }
       function showScreen(id) {
-        ["homeScreen","dcScreen","reportsScreen","ledgerScreen","listScreen","detailScreen","yarnInventoryScreen","weaverInvoiceScreen","gstInvoiceScreen"].forEach(s => document.getElementById(s).classList.toggle("hidden", s !== id));
-        const map = { homeScreen:"home", gstInvoiceScreen:"gst", dcScreen:"dc", reportsScreen:"reports", ledgerScreen:"ledger", listScreen:"weavers", detailScreen:"weavers", weaverInvoiceScreen:"weavers", yarnInventoryScreen:"inventory" };
+        ["homeScreen","amountEntryScreen","dcScreen","reportsScreen","ledgerScreen","listScreen","detailScreen","yarnInventoryScreen","weaverInvoiceScreen","gstInvoiceScreen"].forEach(s => document.getElementById(s).classList.toggle("hidden", s !== id));
+        const map = { homeScreen:"home", amountEntryScreen:"home", gstInvoiceScreen:"gst", dcScreen:"dc", reportsScreen:"reports", ledgerScreen:"ledger", listScreen:"weavers", detailScreen:"weavers", weaverInvoiceScreen:"weavers", yarnInventoryScreen:"inventory" };
         syncBottomNav(map[id] || "home");
+      }
+
+      // ===== AMOUNT ENTRY (PAGE 1 & PAGE 2) =====
+      function getAllocatedForReceipt(receiptId) { return amtAllocations.filter(a => a.receiptId === receiptId).reduce((sum, a) => sum + (Number(a.credited) || 0), 0); }
+      function getLoomInvoiceAmount(loom) {
+        if (!loom) return 0;
+        const wp = getWarp(loom), t = calcWarpTotals(wp);
+        if (typeof loom.pendingInvoiceOverride === "number") return Math.max(0, loom.pendingInvoiceOverride);
+        return Math.max(0, Number(t.totalNetWage) || 0);
+      }
+      function openAmountEntry(tab = "page1") {
+        showScreen("amountEntryScreen");
+        document.getElementById("tabAmtPage1").classList.toggle("active", tab === "page1");
+        document.getElementById("tabAmtPage2").classList.toggle("active", tab === "page2");
+        document.getElementById("amtPage1Panel").classList.toggle("hidden", tab !== "page1");
+        document.getElementById("amtPage2Panel").classList.toggle("hidden", tab !== "page2");
+        document.getElementById("rcptDate").value = todayISO();
+        renderReceiptsTable();
+        if (tab === "page2") { populateAllocSelectors(); runAutoSplit(false); renderSavedAllocationsTable(); }
+      }
+      function renderReceiptsTable() {
+        const tb = document.getElementById("receiptsTableBody");
+        if (!amtReceipts.length) { tb.innerHTML = `<tr><td colspan="6">No receipts recorded yet.</td></tr>`; return; }
+        tb.innerHTML = amtReceipts.map(r => {
+          const alloc = getAllocatedForReceipt(r.id), unalloc = (Number(r.amount) || 0) - alloc;
+          return `<tr><td>${formatDateDMY(r.date)}</td><td><span class="badge">${r.method}</span></td><td><strong>${formatINR(r.amount)}</strong></td><td>${formatINR(alloc)}</td><td class="${unalloc < 0 ? "pool-warn" : ""}">${formatINR(unalloc)}</td><td><button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;" data-alloc-rcpt="${r.id}">Allocate</button> <button type="button" class="btn-red owner-only" data-del-rcpt="${r.id}">✕</button></td></tr>`;
+        }).join("");
+        tb.querySelectorAll("[data-alloc-rcpt]").forEach(btn => btn.addEventListener("click", () => { openAmountEntry("page2"); document.getElementById("allocReceiptSelect").value = btn.dataset.allocRcpt; manualOverrides = {}; draftCredits = {}; runAutoSplit(true); }));
+        tb.querySelectorAll("[data-del-rcpt]").forEach(btn => btn.addEventListener("click", () => { if (!requireOwner("Owner PIN is required to delete a receipt.")) return; amtReceipts = amtReceipts.filter(x => x.id !== btn.dataset.delRcpt); recordAudit("Amount Entry", "Delete Receipt", btn.dataset.delRcpt); saveAll(); renderReceiptsTable(); }));
+        applyRolePermissions(); moveDateFirstInTable(tb.closest("table"));
+      }
+      function populateAllocSelectors() {
+        const wSel = document.getElementById("allocWeaverSelect"), prevW = wSel.value;
+        wSel.innerHTML = weavers.map(w => `<option value="${w.id}">${w.name}</option>`).join("");
+        if (prevW && weavers.some(w => String(w.id) === String(prevW))) wSel.value = prevW;
+        const rSel = document.getElementById("allocReceiptSelect"), prevR = rSel.value;
+        rSel.innerHTML = amtReceipts.map(r => { const rem = Math.max(0, (Number(r.amount) || 0) - getAllocatedForReceipt(r.id)); return `<option value="${r.id}">${formatDateDMY(r.date)} • ${r.method} • Total ${formatINR(r.amount)} (Rem: ${formatINR(rem)})</option>`; }).join("");
+        if (prevR && amtReceipts.some(r => r.id === prevR)) rSel.value = prevR;
+      }
+      function getSelectedReceiptPool() { const r = amtReceipts.find(x => x.id === document.getElementById("allocReceiptSelect").value); return r ? Math.max(0, (Number(r.amount) || 0) - getAllocatedForReceipt(r.id)) : 0; }
+      function runAutoSplit(preserveExistingOverrides = true) {
+        const weaver = weavers.find(w => String(w.id) === String(document.getElementById("allocWeaverSelect").value));
+        if (!weaver) { document.getElementById("loomAllocTableBody").innerHTML = `<tr><td colspan="6">Add a weaver first in Weaver Directory.</td></tr>`; return; }
+        if (!preserveExistingOverrides) { manualOverrides = {}; draftCredits = {}; }
+        const pool = getSelectedReceiptPool(), mode = document.getElementById("autoSplitMode").value, looms = getSortedLooms(weaver);
+        let manualSum = 0; const unlocked = [];
+        looms.forEach(l => { if (manualOverrides[l.id]) manualSum += Math.max(0, Number(draftCredits[l.id]) || 0); else unlocked.push(l); });
+        let remainingPool = Math.max(0, pool - manualSum);
+        if (unlocked.length) {
+          if (mode === "fifo") {
+            unlocked.forEach(l => { const inv = getLoomInvoiceAmount(l), take = Math.min(inv, remainingPool); draftCredits[l.id] = Number(take.toFixed(2)); remainingPool = Math.max(0, remainingPool - take); });
+            if (remainingPool > 0 && unlocked.length) draftCredits[unlocked[0].id] = Number(((draftCredits[unlocked[0].id] || 0) + remainingPool).toFixed(2));
+          } else if (mode === "proportional") {
+            const totalWeight = unlocked.reduce((s, l) => s + getLoomInvoiceAmount(l), 0);
+            if (totalWeight > 0) {
+              let distributed = 0;
+              unlocked.forEach((l, idx) => { const inv = getLoomInvoiceAmount(l), share = idx === unlocked.length - 1 ? Math.max(0, remainingPool - distributed) : Number(((remainingPool * inv) / totalWeight).toFixed(2)); draftCredits[l.id] = share; distributed += share; });
+            } else { const eq = Number((remainingPool / unlocked.length).toFixed(2)); unlocked.forEach(l => { draftCredits[l.id] = eq; }); }
+          } else {
+            let distributed = 0;
+            unlocked.forEach((l, idx) => { const share = idx === unlocked.length - 1 ? Math.max(0, remainingPool - distributed) : Number((remainingPool / unlocked.length).toFixed(2)); draftCredits[l.id] = share; distributed += share; });
+          }
+        }
+        renderLoomAllocTable(weaver, pool);
+      }
+      function renderLoomAllocTable(weaver, pool) {
+        const tb = document.getElementById("loomAllocTableBody"), looms = getSortedLooms(weaver);
+        let totalInv = 0, totalCred = 0, totalExcess = 0;
+        const rowsHtml = looms.map(l => {
+          const inv = getLoomInvoiceAmount(l), cred = Math.max(0, Number(draftCredits[l.id]) || 0), pending = Math.max(0, inv - cred), excess = Math.max(0, cred - inv);
+          totalInv += inv; totalCred += cred; totalExcess += excess;
+          const statusBadge = excess > 0 ? `<span class="status-badge status-excess">Excess → Advance</span>` : (cred >= inv && inv > 0 ? `<span class="status-badge status-ok">Paid</span>` : `<span class="status-badge status-pending">Pending</span>`);
+          const mainRow = `<tr><td><strong>${l.loomNo}</strong> ${manualOverrides[l.id] ? `<span class="badge">Manual</span>` : ""}</td><td>${formatINR(inv)}</td><td><input type="number" step="0.01" min="0" data-override-loom="${l.id}" value="${cred}" style="width:130px; display:inline-block;" /></td><td>${formatINR(pending)}</td><td>${excess > 0 ? `<strong style="color:#1e40af;">${formatINR(excess)}</strong>` : formatINR(0)}</td><td>${statusBadge}</td></tr>`;
+          const excessRow = excess > 0 ? `<tr class="excess-row"><td colspan="2" style="text-align:left;">↳ Next Cycle Advance Row (${l.loomNo})</td><td><strong>+${formatINR(excess)}</strong></td><td>Carry-Forward</td><td><strong>${formatINR((Number(l.excessAdvance) || 0) + excess)}</strong></td><td><span class="status-badge status-excess">Queued</span></td></tr>` : "";
+          return mainRow + excessRow;
+        }).join("");
+        tb.innerHTML = rowsHtml || `<tr><td colspan="6">No looms for this weaver.</td></tr>`;
+        const unalloc = pool - totalCred;
+        document.getElementById("poolSummaryBanner").innerHTML = `<div>Receipt Pool: <strong>${formatINR(pool)}</strong></div><div>Total Invoice: <strong>${formatINR(totalInv)}</strong></div><div>Total Credited: <strong>${formatINR(totalCred)}</strong></div><div>Total Next-Cycle Excess: <strong style="color:#1e40af;">${formatINR(totalExcess)}</strong></div><div class="${unalloc < -0.01 ? "pool-warn" : "pool-ok"}">Remaining Pool: ${formatINR(unalloc)}</div>`;
+        tb.querySelectorAll("[data-override-loom]").forEach(inp => inp.addEventListener("change", () => { manualOverrides[inp.dataset.overrideLoom] = true; draftCredits[inp.dataset.overrideLoom] = Math.max(0, Number(inp.value) || 0); runAutoSplit(true); }));
+      }
+      function saveAllocations() {
+        const weaver = weavers.find(w => String(w.id) === String(document.getElementById("allocWeaverSelect").value));
+        const receipt = amtReceipts.find(r => r.id === document.getElementById("allocReceiptSelect").value);
+        if (!weaver || !receipt) return alert("Select both a weaver and a receipt.");
+        const pool = getSelectedReceiptPool(), looms = getSortedLooms(weaver), totalCred = looms.reduce((s, l) => s + Math.max(0, Number(draftCredits[l.id]) || 0), 0);
+        if (totalCred - pool > 0.01) return alert(`Total credited (${formatINR(totalCred)}) exceeds remaining receipt pool (${formatINR(pool)}).`);
+        looms.forEach(l => {
+          const inv = getLoomInvoiceAmount(l), cred = Math.max(0, Number(draftCredits[l.id]) || 0), pending = Math.max(0, inv - cred), excess = Math.max(0, cred - inv);
+          if (cred > 0 || excess > 0) amtAllocations.unshift({ id: "al_" + Date.now() + "_" + l.id, date: receipt.date, receiptId: receipt.id, weaverId: weaver.id, weaverName: weaver.name, loomId: l.id, loomNo: l.loomNo, invoiceAmount: inv, credited: cred, pending, excess, override: !!manualOverrides[l.id] });
+          l.pendingInvoiceOverride = pending; l.excessAdvance = (Number(l.excessAdvance) || 0) + excess;
+        });
+        manualOverrides = {}; draftCredits = {}; recordAudit("Amount Entry", "Save Allocation", `${weaver.name} — ${formatINR(totalCred)}`); saveAll();
+        populateAllocSelectors(); runAutoSplit(false); renderSavedAllocationsTable(); renderReceiptsTable();
+        alert("Allocation saved and excess carried forward to next cycle advance.");
+      }
+      function renderSavedAllocationsTable() {
+        const tb = document.getElementById("savedAllocTableBody");
+        if (!amtAllocations.length) { tb.innerHTML = `<tr><td colspan="8">No saved allocations yet.</td></tr>`; return; }
+        const rows = [];
+        amtAllocations.forEach(a => {
+          rows.push(`<tr><td>${formatDateDMY(a.date)}</td><td>${a.weaverName}</td><td>${a.loomNo} ${a.override ? `<span class="badge">Manual</span>` : `<span class="badge">Auto</span>`}</td><td>${formatINR(a.invoiceAmount)}</td><td>${formatINR(a.credited)}</td><td>${formatINR(a.pending)}</td><td><span class="status-badge ${a.pending === 0 ? "status-ok" : "status-pending"}">${a.pending === 0 ? "Paid" : "Pending"}</span></td><td><button type="button" class="btn-red owner-only" data-del-alloc="${a.id}">✕</button></td></tr>`);
+          if (a.excess > 0) rows.push(`<tr class="excess-row"><td>${formatDateDMY(a.date)}</td><td>${a.weaverName}</td><td>↳ Excess Advance (${a.loomNo})</td><td>-</td><td>+${formatINR(a.excess)}</td><td>Next Cycle Advance</td><td><span class="status-badge status-excess">Carried</span></td><td>-</td></tr>`);
+        });
+        tb.innerHTML = rows.join("");
+        tb.querySelectorAll("[data-del-alloc]").forEach(btn => btn.addEventListener("click", () => { if (!requireOwner("Owner PIN required.")) return; amtAllocations = amtAllocations.filter(x => x.id !== btn.dataset.delAlloc); saveAll(); renderSavedAllocationsTable(); }));
+        applyRolePermissions(); moveDateFirstInTable(tb.closest("table"));
       }
 
       function getWeaver() { return weavers.find(w => w.id === activeWeaverId) || weavers[0] || null; }
@@ -1190,26 +1465,37 @@
         return { logs, cfYarn, cfJarigai, recSarees, balSarees:(+warp.totalSarees||0)-recSarees, reqYarn, netGivenYarn, balYarn:reqYarn-netGivenYarn, reqJarigai, netGivenJarigai, balJarigai:reqJarigai-netGivenJarigai, totalMidCash, totalNetWage };
       }
 
-      function buildPaginatedTableHtml(headers, rows, rowsPerPage, pageFooterBuilder, emptyText) {
+      // Page Total stays inside the SAME page's <tfoot> and is optional (disabled on Summary table)
+      function buildPaginatedTableHtml(headers, rows, rowsPerPage, pageFooterBuilder, emptyText, showPageFooter = true) {
         const size = Math.max(3, parseInt(rowsPerPage, 10) || 8);
         if (!rows.length) return `<div class="table-wrap"><table class="loom-table"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody><tr><td colspan="${headers.length}">${emptyText || "No records found."}</td></tr></tbody></table></div>`;
         const pages = [];
         for (let i = 0; i < rows.length; i += size) {
           const chunk = rows.slice(i, i + size), pageNo = Math.floor(i / size) + 1, totalPages = Math.ceil(rows.length / size);
-          const footerText = typeof pageFooterBuilder === "function" ? pageFooterBuilder(chunk, pageNo, totalPages) : "";
-          pages.push(`<div class="stmt-page"><div class="table-wrap"><table class="loom-table"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${chunk.map(r=>r.html).join("")}</tbody></table></div><div class="stmt-page-footer"><span>Page ${pageNo} / ${totalPages}</span><span>${footerText}</span></div></div>`);
+          const footerText = (showPageFooter && typeof pageFooterBuilder === "function") ? pageFooterBuilder(chunk, pageNo, totalPages) : "";
+          const tfootHtml = showPageFooter
+            ? `<tfoot><tr><td colspan="${headers.length}" class="stmt-page-footer-cell"><div class="stmt-page-footer-flex"><span>Page ${pageNo} / ${totalPages}</span><span>${footerText}</span></div></td></tr></tfoot>`
+            : "";
+          pages.push(`<div class="stmt-page"><div class="table-wrap"><table class="loom-table"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${chunk.map(r=>r.html).join("")}</tbody>${tfootHtml}</table></div></div>`);
         }
         return pages.join("");
       }
 
       function applyPrintTemplateClass(tpl) { const sheet = document.getElementById("printSheetTarget"); sheet.classList.remove("tpl-landscape", "tpl-dc", "tpl-quick"); if (tpl === "weaver" || tpl === "statement") sheet.classList.add("tpl-landscape"); if (tpl === "dc") sheet.classList.add("tpl-dc"); if (tpl === "quick") sheet.classList.add("tpl-quick"); }
-      function autoFitPrintSheet() { const scroll = document.getElementById("printPreviewScroll"), sheet = document.getElementById("printSheetTarget"); sheet.style.transform = "scale(1)"; sheet.style.marginBottom = "0px"; const scale = Math.min(1, Math.max(240, scroll.clientWidth - 28) / (sheet.offsetWidth || 1)); sheet.style.transform = `scale(${scale})`; sheet.style.marginBottom = `${Math.max(0, (sheet.offsetHeight || 0) * scale - (sheet.offsetHeight || 0))}px`; }
+      function autoFitPrintSheet() {
+        const scroll = document.getElementById("printPreviewScroll"), sheet = document.getElementById("printSheetTarget");
+        sheet.style.transform = "scale(1)"; sheet.style.marginBottom = "0px";
+        const scale = Math.min(1, Math.max(240, scroll.clientWidth - 28) / (sheet.offsetWidth || 1));
+        sheet.style.transform = `scale(${scale})`;
+        sheet.style.marginBottom = `${Math.max(0, (sheet.offsetHeight || 0) * scale - (sheet.offsetHeight || 0))}px`;
+      }
       function stripEditDeleteForPdf(container) {
         container.querySelectorAll(".no-pdf, .btn-add-item, .delete-row-btn").forEach(el => el.remove());
         container.querySelectorAll("table").forEach(tbl => {
           const hideIndexes = new Set();
           tbl.querySelectorAll("thead tr").forEach(tr => { Array.from(tr.children).forEach((th, idx) => { const label = (th.textContent || "").trim().toLowerCase(); if (label === "edit" || label === "delete") { hideIndexes.add(idx); th.remove(); } }); });
           tbl.querySelectorAll("tbody tr, tfoot tr").forEach(tr => { Array.from(tr.children).forEach((td, idx) => { if (hideIndexes.has(idx) || td.querySelector("[data-edit-ledger], [data-del-ledger], [data-edit-row], [data-del-row]")) td.remove(); }); });
+          moveDateFirstInTable(tbl);
         });
       }
       function buildCleanPdfHtml(sourceId, template) { const src = document.getElementById(sourceId); if (!src) return ""; const clone = src.cloneNode(true); stripEditDeleteForPdf(clone); return clone.innerHTML; }
@@ -1223,36 +1509,39 @@
         const sheet = document.getElementById("printSheetTarget"); sheet.innerHTML = buildCleanPdfHtml(sourceId, template); applyPrintTemplateClass(template);
         if (typeof window.html2pdf !== "function") { openDedicatedPrintPreview(sourceId, fileName, fileName, statusBoxId, template); return; }
         const prevT = sheet.style.transform, prevM = sheet.style.marginBottom; sheet.style.transform = "scale(1)"; sheet.style.marginBottom = "0px";
-        const pdfDoc = await html2pdf().set({ margin:6, filename:fileName, image:{type:"jpeg",quality:0.92}, html2canvas:{scale:1.7,useCORS:true,logging:false}, jsPDF:{unit:"mm",format:"a4",orientation:(template==="weaver"||template==="statement")?"landscape":"portrait"} }).from(sheet).toPdf().get("pdf");
+        const pdfDoc = await html2pdf().set({ margin:6, filename:fileName, image:{type:"jpeg",quality:0.9}, html2canvas:{scale:1.4,useCORS:true,logging:false}, jsPDF:{unit:"mm",format:"a4",orientation:(template==="weaver"||template==="statement")?"landscape":"portrait"}, pagebreak:{mode:["css","legacy"]} }).from(sheet).toPdf().get("pdf");
         sheet.style.transform = prevT; sheet.style.marginBottom = prevM;
         const a = document.createElement("a"); a.href = URL.createObjectURL(pdfDoc.output("blob")); a.download = fileName; a.click();
       }
       document.getElementById("printTemplateSelect").addEventListener("change", e => { applyPrintTemplateClass(e.target.value); autoFitPrintSheet(); });
-      document.getElementById("btnClosePrintPreview").addEventListener("click", () => document.getElementById("printPreviewOverlay").classList.remove("open"));
+      document.getElementById("btnClosePrintPreview").addEventListener("click", () => { document.getElementById("printPreviewOverlay").classList.remove("open"); document.getElementById("printSheetTarget").innerHTML = ""; });
       document.getElementById("btnConfirmPrintNow").addEventListener("click", () => window.print());
       document.getElementById("btnConfirmDownloadPdf").addEventListener("click", async () => {
         const sheet = document.getElementById("printSheetTarget"), tpl = document.getElementById("printTemplateSelect").value;
         stripEditDeleteForPdf(sheet); if (typeof window.html2pdf !== "function") { window.print(); return; }
         const prevT = sheet.style.transform, prevM = sheet.style.marginBottom; sheet.style.transform = "scale(1)"; sheet.style.marginBottom = "0px";
-        const pdfDoc = await html2pdf().set({ margin:6, filename:pendingPrintJob.fileName, image:{type:"jpeg",quality:0.92}, html2canvas:{scale:1.7,useCORS:true,logging:false}, jsPDF:{unit:"mm",format:"a4",orientation:(tpl==="weaver"||tpl==="statement")?"landscape":"portrait"} }).from(sheet).toPdf().get("pdf");
+        const pdfDoc = await html2pdf().set({ margin:6, filename:pendingPrintJob.fileName, image:{type:"jpeg",quality:0.9}, html2canvas:{scale:1.4,useCORS:true,logging:false}, jsPDF:{unit:"mm",format:"a4",orientation:(tpl==="weaver"||tpl==="statement")?"landscape":"portrait"}, pagebreak:{mode:["css","legacy"]} }).from(sheet).toPdf().get("pdf");
         sheet.style.transform = prevT; sheet.style.marginBottom = prevM;
         const a = document.createElement("a"); a.href = URL.createObjectURL(pdfDoc.output("blob")); a.download = pendingPrintJob.fileName; a.click();
       });
 
-      function upsertLedgerEntry(list, entry, keyFn) { const idx = list.findIndex(keyFn); if (idx >= 0) { list[idx] = Object.assign({}, list[idx], { date: entry.date, invoiceAmount: entry.invoiceAmount, gstRate: entry.gstRate ?? list[idx].gstRate, buyerGstin: entry.buyerGstin || list[idx].buyerGstin, buyerName: entry.buyerName || list[idx].buyerName, loomNo: entry.loomNo || list[idx].loomNo, payments: list[idx].payments || [] }); return false; } list.push(Object.assign({ payments: [] }, entry)); return true; }
+      function upsertLedgerEntry(list, entry, keyFn) { const idx = list.findIndex(keyFn); if (idx >= 0) { list[idx] = Object.assign({}, list[idx], { date: entry.date, invoiceAmount: entry.invoiceAmount, gstRate: entry.gstRate ?? list[idx].gstRate, buyerGstin: entry.buyerGstin || list[idx].buyerGstin, buyerName: entry.buyerName || list[idx].buyerName, loomNo: entry.loomNo || list[idx].loomNo, weaverId: entry.weaverId ?? list[idx].weaverId, weaverName: entry.weaverName || list[idx].weaverName, payments: list[idx].payments || [] }); return false; } list.push(Object.assign({ payments: [] }, entry)); return true; }
       function recordGstLedgerEntry() {
         recalcInvoice();
         const inv = document.getElementById("invoiceNoDisplay").innerText.trim() || "1", gstin = document.getElementById("billToGSTIN").innerText.trim(), buyerName = document.getElementById("billToName").innerText.trim(), gstRate = parseFloat(document.getElementById("gstRateSelect")?.value) || 5, total = parseNumLoose(document.getElementById("grandTotalDisplay").innerText), dt = document.getElementById("invoiceDateDisplay").innerText.trim() || formatDateDMY(todayISO());
         const isNew = upsertLedgerEntry(gstLedger, { id: Date.now(), invoiceNo: inv, date: dt, invoiceAmount: total, gstRate, buyerGstin: gstin, buyerName }, x => String(x.invoiceNo) === String(inv) && String(x.buyerGstin || "").trim() === gstin && Math.abs((+x.invoiceAmount||0) - total) < 0.01);
         recordAudit("GST Ledger", isNew ? "Create" : "Update", `Inv #${inv} (${buyerName}) ₹${total}`); saveAll(); return isNew;
       }
+      function getNextWeaverInvNo(current) { const s = String(current || "W-INV-1"); const m = s.match(/^(.*?)(\d+)$/); return !m ? `${s}-2` : `${m[1]}${parseInt(m[2], 10) + 1}`; }
       function recordWeaverLedgerEntry() {
         const w = getWeaver(); if (!w) return;
         const sortedLooms = getSortedLooms(w), looms = !multiLoomState.inv.length ? sortedLooms : sortedLooms.filter(l => multiLoomState.inv.includes(String(l.id))), mode = document.getElementById("invPrintMode").value, dateVal = document.getElementById("invDateSelect").value || todayISO();
         let net = 0; (looms.length ? looms : sortedLooms).forEach(l => (getWarp(l).logs||[]).filter(x => mode === "all" || x.date === dateVal).forEach(x => { net += +(x.netWage ?? ((x.grossWage||0)-(x.deductAdv||0)-(x.midCash||0))); }));
-        const loomLabel = (looms.length?looms:sortedLooms).map(l=>l.loomNo).join(","), invNo = `${w.name} (${loomLabel}) #${mode==="all"?"ALL":formatDateDMY(dateVal)}`;
-        upsertLedgerEntry(weaverLedger, { id: Date.now(), invoiceNo: invNo, loomNo: loomLabel, date: mode==="all"?todayISO():dateVal, invoiceAmount: Math.max(0, net) }, x => x.invoiceNo === invNo);
-        recordAudit("Weaver Ledger", "Record", `${invNo} ₹${Math.max(0, net).toFixed(2)}`); saveAll();
+        const loomLabel = (looms.length?looms:sortedLooms).map(l=>l.loomNo).join(",");
+        const customInvNo = (document.getElementById("weaverInvNoInput")?.value || "").trim() || localStorage.getItem(WEAVER_INV_NO_KEY) || "W-INV-1";
+        upsertLedgerEntry(weaverLedger, { id: Date.now(), weaverId: w.id, weaverName: w.name, invoiceNo: customInvNo, loomNo: loomLabel, date: mode==="all"?todayISO():dateVal, invoiceAmount: Math.max(0, net) }, x => x.invoiceNo === customInvNo);
+        localStorage.setItem(WEAVER_INV_NO_KEY, getNextWeaverInvNo(customInvNo));
+        recordAudit("Weaver Ledger", "Record", `${customInvNo} (${w.name}) ₹${Math.max(0, net).toFixed(2)}`); saveAll();
       }
 
       function renderDcRegister() {
@@ -1267,7 +1556,7 @@
           dcRegister = dcRegister.filter(x => String(x.id) !== b.dataset.delDc);
           recordAudit("DC Register", "Soft Delete", `DC #${target?.dcNo || b.dataset.delDc}`); saveAll(); renderDcRegister();
         }));
-        applyRolePermissions();
+        applyRolePermissions(); moveDateFirstInTable(tb.closest("table"));
       }
       document.getElementById("dcForm").addEventListener("submit", e => {
         e.preventDefault();
@@ -1285,7 +1574,7 @@
       function populateReportSelectors() {
         const wSel = document.getElementById("repWeaverSelect"), prevW = wSel.value; wSel.innerHTML = weavers.map(w => `<option value="${w.id}">${w.name}</option>`).join(""); if (prevW && weavers.some(w => String(w.id) === prevW)) wSel.value = prevW;
         const opts = []; weavers.forEach(w => getSortedLooms(w).forEach(l => opts.push({ value: `${w.id}::${l.id}`, label: `${w.name} — ${l.loomNo}` })));
-        renderMultiLoomDropdown({ btnId: "repLoomMultiBtn", menuId: "repLoomMultiMenu", labelId: "repLoomMultiLabel", options: opts, selected: multiLoomState.rep, onChange: renderReports });
+        renderMultiLoomDropdown({ menuId: "repLoomMultiMenu", labelId: "repLoomMultiLabel", options: opts, selected: multiLoomState.rep, onChange: renderReports });
       }
       function matchesReportDate(dateStr, mode, monthVal, fyStart) {
         const iso = parseToISO(dateStr);
@@ -1310,17 +1599,19 @@
           const logs = (getWarp(l).logs||[]).filter(x => matchesReportDate(x.date, mode, m, fyStart));
           if (activeReportTab === "multi") {
             const wt = calcWarpTotals(getWarp(l)), pS = logs.reduce((s,x)=>s+(+x.sarees||0),0), pN = logs.reduce((s,x)=>s+(+(x.netWage??0)),0), adv = +l.advanceBalance||0;
-            items.push({ sarees: pS, adv, net: pN, html: `<tr><td>${w.name}</td><td>${l.loomNo}</td><td>${formatNumIN(wt.balSarees)}</td><td>${formatNumIN(pS)}</td><td>${formatNumIN(wt.balYarn, 3)}</td><td>${formatINR(adv)}</td><td><strong>${formatINR(pN)}</strong></td></tr>` });
-            currentReportCsvRows.push([w.name,l.loomNo,wt.balSarees,pS,wt.balYarn.toFixed(3),adv.toFixed(2),pN.toFixed(2)]);
+            const latestDate = logs[0]?.date ? formatDateDMY(logs[0].date) : "-";
+            items.push({ sarees: pS, adv, net: pN, html: `<tr><td>${latestDate}</td><td>${w.name}</td><td>${l.loomNo}</td><td>${formatNumIN(wt.balSarees)}</td><td>${formatNumIN(pS)}</td><td>${formatNumIN(wt.balYarn, 3)}</td><td>${formatINR(adv)}</td><td><strong>${formatINR(pN)}</strong></td></tr>` });
+            currentReportCsvRows.push([latestDate,w.name,l.loomNo,wt.balSarees,pS,wt.balYarn.toFixed(3),adv.toFixed(2),pN.toFixed(2)]);
           } else {
-            logs.forEach(x => { const net = +(x.netWage ?? 0), sarees = +x.sarees||0; items.push({ sarees, net, html: `<tr><td>${w.name}</td><td>${l.loomNo}</td><td>${formatDateDMY(x.date)}</td><td>${formatNumIN(sarees)}</td><td>${formatNumIN(x.givenYarnKg, 3)}</td><td><strong>${formatINR(net)}</strong></td></tr>` }); currentReportCsvRows.push([w.name,l.loomNo,formatDateDMY(x.date),sarees,x.givenYarnKg,net.toFixed(2)]); });
+            logs.forEach(x => { const net = +(x.netWage ?? 0), sarees = +x.sarees||0; items.push({ sarees, net, html: `<tr><td>${formatDateDMY(x.date)}</td><td>${w.name}</td><td>${l.loomNo}</td><td>${formatNumIN(sarees)}</td><td>${formatNumIN(x.givenYarnKg, 3)}</td><td><strong>${formatINR(net)}</strong></td></tr>` }); currentReportCsvRows.push([formatDateDMY(x.date),w.name,l.loomNo,sarees,x.givenYarnKg,net.toFixed(2)]); });
           }
         }));
         const sS = items.reduce((a,b)=>a+b.sarees,0), sN = items.reduce((a,b)=>a+b.net,0);
         strip.innerHTML = `<div class="sum-box"><div class="sum-box-label">Rows</div><div class="sum-box-val">${formatNumIN(items.length)}</div></div><div class="sum-box"><div class="sum-box-label">Sarees</div><div class="sum-box-val">${formatNumIN(sS)}</div></div><div class="sum-box"><div class="sum-box-label">Net Wage</div><div class="sum-box-val">${formatINR(sN)}</div></div><div class="sum-box"><div class="sum-box-label">Range</div><div class="sum-box-val">${mode.toUpperCase()}</div></div>`;
         container.innerHTML = activeReportTab === "multi"
-          ? buildPaginatedTableHtml(["Weaver","Loom","Warp Bal","Sarees","Yarn","Advance ₹","Net Wage"], items, rowsPerPage, chunk => `Page Total → Sarees: ${formatNumIN(chunk.reduce((a,b)=>a+b.sarees,0))} | Net: ${formatINR(chunk.reduce((a,b)=>a+b.net,0))}`)
-          : buildPaginatedTableHtml(["Weaver","Loom","Date","Sarees","Yarn","Net"], items, rowsPerPage, chunk => `Page Total → Sarees: ${formatNumIN(chunk.reduce((a,b)=>a+b.sarees,0))} | Net: ${formatINR(chunk.reduce((a,b)=>a+b.net,0))}`);
+          ? buildPaginatedTableHtml(["Date","Weaver","Loom","Warp Bal","Sarees","Yarn","Advance ₹","Net Wage"], items, rowsPerPage, chunk => `Page Total → Sarees: ${formatNumIN(chunk.reduce((a,b)=>a+b.sarees,0))} | Net: ${formatINR(chunk.reduce((a,b)=>a+b.net,0))}`)
+          : buildPaginatedTableHtml(["Date","Weaver","Loom","Sarees","Yarn","Net"], items, rowsPerPage, chunk => `Page Total → Sarees: ${formatNumIN(chunk.reduce((a,b)=>a+b.sarees,0))} | Net: ${formatINR(chunk.reduce((a,b)=>a+b.net,0))}`);
+        container.querySelectorAll("table").forEach(moveDateFirstInTable);
       }
 
       document.getElementById("btnExportGstr1Csv").addEventListener("click", () => {
@@ -1337,18 +1628,35 @@
 
       function getCreditedSum(r) { return (r.payments||[]).reduce((s,p)=>s+(+p.amount||0),0); }
       function computeCarryForwardRows(rows, type) { let cf = 0; return rows.map(r => { const inv = +r.invoiceAmount||0, paid = getCreditedSum(r), eff = paid + cf, diff = eff - inv; let bal = 0, st = "Pending", ok = false; if (diff >= 0) { bal = 0; cf = diff; st = type==="gst"?"Credited":"Paid"; ok = true; } else { bal = Math.abs(diff); cf = 0; } return { row:r, inv, paid, eff, bal, st, ok }; }); }
-      function populateLedgerLoomDropdowns() {
-        const looms = []; weavers.forEach(w => getSortedLooms(w).forEach(l => { const name = String(l.loomNo || "").trim(); if (name && !looms.includes(name)) looms.push(name); }));
-        looms.sort((a,b) => loomSortKey(a) - loomSortKey(b));
-        const opts = looms.map(l => ({ value: l, label: l }));
-        renderMultiLoomDropdown({ btnId: "ledgerLoomMultiBtn", menuId: "ledgerLoomMultiMenu", labelId: "ledgerLoomMultiLabel", options: opts, selected: multiLoomState.ledgerGst, onChange: renderLedger });
-        renderMultiLoomDropdown({ btnId: "weaverLedgerLoomMultiBtn", menuId: "weaverLedgerLoomMultiMenu", labelId: "weaverLedgerLoomMultiLabel", options: opts, selected: multiLoomState.ledgerWeaver, onChange: renderLedger });
+      function findWeaverForLedgerRow(row) {
+        if (row.weaverId != null) { const byId = weavers.find(w => String(w.id) === String(row.weaverId)); if (byId) return byId; }
+        if (row.weaverName) { const byName = weavers.find(w => String(w.name || "").trim().toLowerCase() === String(row.weaverName || "").trim().toLowerCase()); if (byName) return byName; }
+        const inv = String(row.invoiceNo || "").toLowerCase();
+        return weavers.find(w => w.name && inv.includes(String(w.name).trim().toLowerCase())) || null;
       }
-      function matchesLedgerLoom(row, selectedLooms) {
-        if (!selectedLooms || !selectedLooms.length) return true;
-        const hay = `${row.loomNo || ""} ${row.invoiceNo || ""}`.toLowerCase();
-        return selectedLooms.some(l => hay.includes(String(l).toLowerCase()));
+      function getWeaverLoomNetWage(weaver, loomNo, dateStr) {
+        if (!weaver) return 0;
+        const targetISO = parseToISO(dateStr), looms = getSortedLooms(weaver).filter(l => String(l.loomNo || "").trim().toLowerCase() === String(loomNo || "").trim().toLowerCase());
+        let net = 0;
+        looms.forEach(l => (l.warps || []).forEach(wp => (wp.logs || []).forEach(log => { if (!targetISO || parseToISO(log.date) === targetISO) net += +(log.netWage ?? ((+log.grossWage || 0) - (+log.deductAdv || 0) - (+log.midCash || 0))); })));
+        return Math.max(0, net);
       }
+      function populateLedgerSelectors() {
+        const wSel = document.getElementById("weaverLedgerSelect"), prevWeaver = wSel ? wSel.value : "ALL";
+        if (wSel) {
+          const names = Array.from(new Set([...weavers.map(w => String(w.name || "").trim()).filter(Boolean), ...weaverLedger.map(r => String(r.weaverName || findWeaverForLedgerRow(r)?.name || "").trim()).filter(Boolean)]));
+          wSel.innerHTML = `<option value="ALL">All Weavers</option>` + names.map(n => `<option value="${n}">${n}</option>`).join("");
+          if (prevWeaver && (prevWeaver === "ALL" || names.includes(prevWeaver))) wSel.value = prevWeaver;
+        }
+        const gstLooms = []; weavers.forEach(w => getSortedLooms(w).forEach(l => { const name = String(l.loomNo || "").trim(); if (name && !gstLooms.includes(name)) gstLooms.push(name); }));
+        gstLooms.sort((a,b) => loomSortKey(a) - loomSortKey(b));
+        renderMultiLoomDropdown({ menuId: "ledgerLoomMultiMenu", labelId: "ledgerLoomMultiLabel", options: gstLooms.map(l => ({ value: l, label: l })), selected: multiLoomState.ledgerGst, onChange: renderLedger });
+        const selectedWeaverName = wSel ? wSel.value : "ALL", weaverLooms = [];
+        weavers.forEach(w => { if (selectedWeaverName !== "ALL" && String(w.name || "").trim() !== selectedWeaverName) return; getSortedLooms(w).forEach(l => { const name = String(l.loomNo || "").trim(); if (name && !weaverLooms.includes(name)) weaverLooms.push(name); }); });
+        weaverLooms.sort((a,b) => loomSortKey(a) - loomSortKey(b));
+        renderMultiLoomDropdown({ menuId: "weaverLedgerLoomMultiMenu", labelId: "weaverLedgerLoomMultiLabel", options: weaverLooms.map(l => ({ value: l, label: l })), selected: multiLoomState.ledgerWeaver, onChange: renderLedger });
+      }
+      function matchesLedgerLoom(row, selectedLooms) { if (!selectedLooms || !selectedLooms.length) return true; const hay = `${row.loomNo || ""} ${row.invoiceNo || ""}`.toLowerCase(); return selectedLooms.some(l => hay.includes(String(l).toLowerCase())); }
       function openEditLedgerModal(rowId) {
         const isGst = activeLedgerTab === "gst", list = isGst ? gstLedger : weaverLedger, row = list.find(x => String(x.id) === String(rowId)); if (!row) return;
         editingLedgerId = row.id; document.getElementById("editLedgerInvNo").value = row.invoiceNo || ""; document.getElementById("editLedgerDate").value = row.date || ""; document.getElementById("editLedgerAmount").value = +row.invoiceAmount || 0;
@@ -1364,21 +1672,40 @@
       });
 
       function renderLedger() {
-        showScreen("ledgerScreen"); populateLedgerLoomDropdowns();
+        showScreen("ledgerScreen"); populateLedgerSelectors();
         const isGst = activeLedgerTab === "gst";
         document.getElementById("tabGstLedger").classList.toggle("active", isGst); document.getElementById("tabWeaverLedger").classList.toggle("active", !isGst);
         document.getElementById("gstLedgerFilterRow").classList.toggle("hidden", !isGst); document.getElementById("weaverLedgerFilterRow").classList.toggle("hidden", isGst);
         document.getElementById("ledgerShopTitle").textContent = shop.name || "GK Textiles"; document.getElementById("ledgerGeneratedAt").textContent = `Date: ${formatDateDMY(todayISO())}`;
-        const sel = document.getElementById("gstFilterSelect"), cur = sel.value || "ALL", gstins = Array.from(new Set(gstLedger.map(x=>(x.buyerGstin||"").trim()).filter(Boolean)));
-        sel.innerHTML = `<option value="ALL">All Buyer GST Numbers</option>` + gstins.map(g=>`<option value="${g}" ${g===cur?"selected":""}>${g}</option>`).join("");
-        const selectedLooms = isGst ? multiLoomState.ledgerGst : multiLoomState.ledgerWeaver;
-        document.getElementById("ledgerSubTitle").textContent = `Ledger & Accounting — ${isGst ? "GST Invoices" : "Weavers Invoices"} (${selectedLooms.length ? selectedLooms.join(", ") : "All Looms"})`;
-        const src = (isGst ? (cur==="ALL"?gstLedger:gstLedger.filter(x=>(x.buyerGstin||"").trim()===cur)) : weaverLedger).filter(r => matchesLedgerLoom(r, selectedLooms));
-        const rows = computeCarryForwardRows(src, isGst?"gst":"weaver");
-        document.getElementById("ledgerTableBody").innerHTML = rows.length ? rows.map(i => {
-          const r = i.row, logs = (r.payments||[]).map(p=>`${formatDateDMY(p.date)}: ${formatINR(p.amount)} ${p.note||""}`).join("<br>");
-          return `<tr><td><strong>${r.invoiceNo}</strong></td><td>${formatDateDMY(r.date)}</td><td>${formatINR(i.inv)}</td><td>${formatINR(i.paid)}${logs?`<div class="pay-log-box">${logs}</div>`:""}</td><td><strong>${formatINR(i.bal)}</strong></td><td><span class="status-badge ${i.ok?"status-ok":"status-pending"}">${i.st}</span></td><td><button type="button" class="btn-blue" style="padding:5px 8px;font-size:11px;" data-pay="${r.id}">+ Pay</button></td><td class="no-pdf"><button type="button" class="btn-teal" style="padding:5px 8px;font-size:11px;" data-edit-ledger="${r.id}">✏️ Edit</button></td><td class="no-pdf"><button type="button" class="btn-red owner-only" data-del-ledger="${r.id}">Delete</button></td></tr>`;
-        }).join("") : `<tr><td colspan="9">No records found.</td></tr>`;
+        const thead = document.getElementById("ledgerTableHead"), tbody = document.getElementById("ledgerTableBody");
+
+        if (isGst) {
+          thead.innerHTML = `<tr><th>Invoice No</th><th>Date</th><th>Amount</th><th>Credited & Log</th><th>Balance</th><th>Status</th><th>Payment</th><th class="no-pdf">Edit</th><th class="no-pdf">Delete</th></tr>`;
+          const sel = document.getElementById("gstFilterSelect"), cur = sel.value || "ALL", gstins = Array.from(new Set(gstLedger.map(x=>(x.buyerGstin||"").trim()).filter(Boolean)));
+          sel.innerHTML = `<option value="ALL">All Buyer GST Numbers</option>` + gstins.map(g=>`<option value="${g}" ${g===cur?"selected":""}>${g}</option>`).join("");
+          const selectedLooms = multiLoomState.ledgerGst;
+          document.getElementById("ledgerSubTitle").textContent = `Ledger & Accounting — GST Invoices (${selectedLooms.length ? selectedLooms.join(", ") : "All Looms"})`;
+          const src = (cur==="ALL"?gstLedger:gstLedger.filter(x=>(x.buyerGstin||"").trim()===cur)).filter(r => matchesLedgerLoom(r, selectedLooms));
+          const rows = computeCarryForwardRows(src, "gst");
+          tbody.innerHTML = rows.length ? rows.map(i => {
+            const r = i.row, logs = (r.payments||[]).map(p=>`${formatDateDMY(p.date)}: ${formatINR(p.amount)} ${p.note||""}`).join("<br>");
+            return `<tr><td><strong>${r.invoiceNo}</strong></td><td>${formatDateDMY(r.date)}</td><td>${formatINR(i.inv)}</td><td>${formatINR(i.paid)}${logs?`<div class="pay-log-box">${logs}</div>`:""}</td><td><strong>${formatINR(i.bal)}</strong></td><td><span class="status-badge ${i.ok?"status-ok":"status-pending"}">${i.st}</span></td><td><button type="button" class="btn-blue" style="padding:5px 8px;font-size:11px;" data-pay="${r.id}">+ Pay</button></td><td class="no-pdf"><button type="button" class="btn-teal" style="padding:5px 8px;font-size:11px;" data-edit-ledger="${r.id}">✏️ Edit</button></td><td class="no-pdf"><button type="button" class="btn-red owner-only" data-del-ledger="${r.id}">Delete</button></td></tr>`;
+          }).join("") : `<tr><td colspan="9">No records found.</td></tr>`;
+        } else {
+          thead.innerHTML = `<tr><th>Date</th><th>Invoice No</th><th>Weaver</th><th>Loom No</th><th>Invoice Amount</th><th>Status</th><th class="no-pdf">Remove & Edit</th></tr>`;
+          const selectedWeaver = document.getElementById("weaverLedgerSelect").value || "ALL", selectedLooms = multiLoomState.ledgerWeaver;
+          const allWeaverLoomCount = weavers.reduce((sum, w) => (selectedWeaver !== "ALL" && String(w.name || "").trim() !== selectedWeaver) ? sum : sum + getSortedLooms(w).length, 0);
+          const isAllLoomsMode = !selectedLooms.length || (allWeaverLoomCount > 0 && selectedLooms.length >= allWeaverLoomCount), isSingleLoomMode = selectedLooms.length === 1;
+          document.getElementById("ledgerSubTitle").textContent = `Ledger & Accounting — Weavers Invoices (${selectedWeaver === "ALL" ? "All Weavers" : selectedWeaver} • ${selectedLooms.length ? selectedLooms.join(", ") : "All Looms"})`;
+          const filtered = weaverLedger.filter(r => { const wObj = findWeaverForLedgerRow(r), wName = String(r.weaverName || wObj?.name || "").trim(); if (selectedWeaver !== "ALL" && wName !== selectedWeaver) return false; return matchesLedgerLoom(r, selectedLooms); });
+          const computed = computeCarryForwardRows(filtered, "weaver");
+          tbody.innerHTML = computed.length ? computed.map((i, idx) => {
+            const r = i.row, wObj = findWeaverForLedgerRow(r), wName = r.weaverName || wObj?.name || "-", loomText = isSingleLoomMode ? selectedLooms[0] : (r.loomNo || (selectedLooms.length ? selectedLooms.join(", ") : "All Looms"));
+            const displayAmount = isSingleLoomMode ? getWeaverLoomNetWage(wObj, selectedLooms[0], r.date) : (isAllLoomsMode ? i.inv : selectedLooms.reduce((sum, lNo) => sum + getWeaverLoomNetWage(wObj, lNo, r.date), 0));
+            return `<tr><td>${formatDateDMY(r.date)}</td><td><strong>${r.invoiceNo}</strong> <span class="badge">Page ${idx + 1}</span></td><td>${wName}</td><td>${loomText}</td><td><strong>${formatINR(displayAmount)}</strong></td><td><span class="status-badge ${i.ok ? "status-ok" : "status-pending"}">${i.ok ? "Paid" : "Pending"}</span></td><td class="no-pdf"><button type="button" class="btn-teal" style="padding:5px 8px;font-size:11px;" data-edit-ledger="${r.id}">✏️ Edit</button> <button type="button" class="btn-red owner-only" style="padding:5px 8px;font-size:11px;" data-del-ledger="${r.id}">Remove</button></td></tr>`;
+          }).join("") : `<tr><td colspan="7">No records found.</td></tr>`;
+        }
+
         document.querySelectorAll("[data-pay]").forEach(b => b.addEventListener("click", () => { const amt = parseFloat(prompt("Amount (₹):")||"0"); if (!amt) return; const note = prompt("Note:")||""; const list = isGst?gstLedger:weaverLedger, found = list.find(x=>String(x.id)===b.dataset.pay); if (!found) return; found.payments = found.payments||[]; found.payments.push({date:todayISO(),amount:amt,note}); recordAudit(isGst ? "GST Ledger" : "Weaver Ledger", "Payment", `${found.invoiceNo} +₹${amt.toFixed(2)}`); saveAll(); renderLedger(); }));
         document.querySelectorAll("[data-edit-ledger]").forEach(b => b.addEventListener("click", () => openEditLedgerModal(b.dataset.editLedger)));
         document.querySelectorAll("[data-del-ledger]").forEach(b => b.addEventListener("click", () => {
@@ -1388,7 +1715,7 @@
           if (isGst) gstLedger = gstLedger.filter(x => String(x.id) !== b.dataset.delLedger); else weaverLedger = weaverLedger.filter(x => String(x.id) !== b.dataset.delLedger);
           recordAudit(isGst ? "GST Ledger" : "Weaver Ledger", "Soft Delete", target?.invoiceNo || b.dataset.delLedger); saveAll(); renderLedger();
         }));
-        applyRolePermissions();
+        applyRolePermissions(); moveDateFirstInTable(tbody.closest("table"));
       }
 
       function renderHome() {
@@ -1397,15 +1724,15 @@
         document.getElementById("homeShopName").textContent = shopLabel; document.getElementById("signatoryShopLabel").textContent = `For ${shopLabel}:`;
         document.getElementById("dashWeavers").textContent = formatNumIN(weavers.length); document.getElementById("dashLooms").textContent = formatNumIN(looms);
         document.getElementById("dashPendingDc").textContent = formatNumIN(dcRegister.filter(d=>d.status==="Pending").length);
-        updateRecycleBadges(); renderJsonBackupReminder(); renderRecycleBin(); renderAuditLog();
-        document.getElementById("homeShopNameInput").value = shop.name || ""; document.getElementById("ownerPinInput").value = prefs.ownerPin; document.getElementById("operatorPinInput").value = prefs.operatorPin; document.getElementById("backupEmailInput").value = backupEmail || "";
-        updateQueueBadge(); applyRolePermissions();
+        updateRecycleBadges(); renderJsonBackupReminder();
+        document.getElementById("homeShopNameInput").value = shop.name || ""; document.getElementById("ownerPinInput").value = prefs.ownerPin; document.getElementById("operatorPinInput").value = prefs.operatorPin; document.getElementById("dateFirstTablesSelect").value = prefs.dateFirstInTables || "on"; document.getElementById("backupEmailInput").value = backupEmail || "";
+        updateQueueBadge(); applyThemePrefs();
       }
       function renderList() {
         showScreen("listScreen"); const q = (document.getElementById("listSearchInput").value||"").toLowerCase(), box = document.getElementById("weaverListContainer"); box.innerHTML = "";
         weavers.filter(w=>!q||w.name.toLowerCase().includes(q)||getSortedLooms(w).some(l=>String(l.loomNo||"").toLowerCase().includes(q))).forEach(w => {
           const simple = isSimpleWeaver(w), sortedLooms = getSortedLooms(w), card = document.createElement("div"); card.className = "weaver-card";
-          const meta = simple ? `Wage/Saree ${formatINR(getWarp(getLoom(w))?.wagePerSaree, 0)} • Advance ${formatINR(getLoom(w)?.advanceBalance, 0)}` : sortedLooms.map(l=>`${l.loomNo} • Advance ${formatINR(l.advanceBalance, 0)}`).join("<br>");
+          const meta = simple ? `Wage/Saree ${formatINR(getWarp(getLoom(w))?.wagePerSaree, 0)} • Advance ${formatINR(getLoom(w)?.advanceBalance, 0)}` : sortedLooms.map(l=>`${l.loomNo} • Advance ${formatINR(l.advanceBalance, 0)}${(l.excessAdvance||0)>0 ? ` • Excess Adv ${formatINR(l.excessAdvance,0)}` : ""}`).join("<br>");
           card.innerHTML = `<div class="weaver-card-top"><div><span class="weaver-name">${w.name}</span><span class="badge">${simple?"Simple":"Factory"}</span></div><button type="button" class="btn-red owner-only" data-del="${w.id}">Delete</button></div><div class="weaver-meta">${meta}</div>`;
           card.addEventListener("click", e => { if (e.target.hasAttribute("data-del")) return; activeWeaverId = w.id; renderDetail(); });
           card.querySelector("[data-del]")?.addEventListener("click", e => { e.stopPropagation(); if (!requireOwner("Owner PIN is required to delete a weaver.")) return; moveToRecycleBin("WEAVER", `${w.name} (${simple?"Simple":"Factory"})`, w); weavers = weavers.filter(x=>x.id!==w.id); recordAudit("Weavers", "Soft Delete", w.name); saveAll(); renderList(); });
@@ -1450,7 +1777,7 @@
           l.advanceBalance = (+l.advanceBalance||0) + (+row.deductAdv||0); wp.logs.splice(idx, 1);
           recordAudit("Production", "Soft Delete Row", `${w.name} ${l.loomNo} (${formatDateDMY(row.date)})`); saveAll(); renderDetail();
         }));
-        applyRolePermissions();
+        applyRolePermissions(); moveDateFirstInTable(document.getElementById("historyBody").closest("table"));
       }
 
       document.getElementById("btnCancelEditRow").addEventListener("click", () => { editingRowIndex = null; document.getElementById("editRowModal").classList.remove("open"); });
@@ -1490,18 +1817,20 @@
         document.getElementById("stmtJarigaiIssue").textContent = `${formatNumIN(jIssue, 3)} kg`; document.getElementById("stmtJarigaiReturn").textContent = `${formatNumIN(jReturn, 3)} kg`; document.getElementById("stmtJarigaiUsed").textContent = `${formatNumIN(jUsed, 3)} kg`; document.getElementById("stmtJarigaiBal").textContent = `${formatNumIN(balJarigai, 3)} kg`;
         document.getElementById("loomCalcBody").innerHTML = loomStats.map(l=>`<tr><td>${l.loomNo}</td><td><strong>${formatNumIN(l.sarees)}</strong></td><td>${formatNumIN(l.yarnPerSaree, 3)}</td><td>${formatNumIN(l.usedYarn, 3)} kg</td><td>${formatNumIN(l.jarigaiPerSaree, 3)}</td><td>${formatNumIN(l.usedJarigai, 3)} kg</td></tr>`).join("") || `<tr><td colspan="6">No looms found</td></tr>`;
         const bulkOpts = getSortedLooms(w).map(l=>({ value: String(l.id), label: l.loomNo }));
-        renderMultiLoomDropdown({ btnId: "bulkLoomMultiBtn", menuId: "bulkLoomMultiMenu", labelId: "bulkLoomMultiLabel", options: bulkOpts, selected: multiLoomState.bulk, onChange: () => renderInventory() });
+        renderMultiLoomDropdown({ menuId: "bulkLoomMultiMenu", labelId: "bulkLoomMultiLabel", options: bulkOpts, selected: multiLoomState.bulk, onChange: () => renderInventory() });
       }
 
       function renderWeaverInvoice() {
         const w = getWeaver(); if (!w) return;
         const sortedLooms = getSortedLooms(w), active = !multiLoomState.inv.length ? sortedLooms : sortedLooms.filter(l=>multiLoomState.inv.includes(String(l.id)));
         const mode = document.getElementById("invPrintMode").value, dt = document.getElementById("invDateSelect").value||todayISO(), rowsPerPage = Math.max(3, parseInt(document.getElementById("invRowsPerPage").value, 10) || 10);
+        const invNoVal = (document.getElementById("weaverInvNoInput")?.value || "").trim() || localStorage.getItem(WEAVER_INV_NO_KEY) || "W-INV-1";
+        document.getElementById("invNumberDisplay").textContent = invNoVal;
         document.getElementById("invShopName").textContent = shop.name || "GK Textiles"; document.getElementById("invName").textContent = w.name; document.getElementById("invModeLabel").textContent = mode === "all" ? "All Dates" : `Date: ${formatDateDMY(dt)}`;
         document.getElementById("invLoom").textContent = active.map(l=>l.loomNo).join(", "); document.getElementById("invAdvBalanceTop").textContent = formatINR(active.reduce((s,l)=>s+(+l.advanceBalance||0),0));
         const entries = []; active.forEach(l => (getWarp(l).logs||[]).forEach(x => { if (mode==="all" || x.date===dt) entries.push({ l, x }); }));
-        const items = entries.map(({l,x}) => ({ s: +x.sarees||0, net: +(x.netWage??0), html: `<tr><td>${l.loomNo}</td><td>${formatDateDMY(x.date)}</td><td>${formatNumIN(x.sarees)}</td><td>${formatNumIN(x.givenYarnKg, 3)}</td><td>${formatNumIN(x.givenJarigaiKg, 3)}</td><td>${formatINR(x.grossWage)}</td><td>${formatINR(x.deductAdv)}</td><td>${formatINR(x.midCash)}</td><td><strong>${formatINR(x.netWage)}</strong></td></tr>` }));
-        document.getElementById("weaverInvPagesContainer").innerHTML = buildPaginatedTableHtml(["Loom","Date","Sarees","Yarn","Jarigai","Wage","-Adv","-Cash","Net"], items, rowsPerPage, chunk => `Page Total → Sarees: ${formatNumIN(chunk.reduce((a,b)=>a+b.s,0))} | Net: ${formatINR(chunk.reduce((a,b)=>a+b.net,0))}`, "No entries found.");
+        const items = entries.map(({l,x}) => ({ s: +x.sarees||0, net: +(x.netWage??0), html: `<tr><td>${formatDateDMY(x.date)}</td><td>${l.loomNo}</td><td>${formatNumIN(x.sarees)}</td><td>${formatNumIN(x.givenYarnKg, 3)}</td><td>${formatNumIN(x.givenJarigaiKg, 3)}</td><td>${formatINR(x.grossWage)}</td><td>${formatINR(x.deductAdv)}</td><td>${formatINR(x.midCash)}</td><td><strong>${formatINR(x.netWage)}</strong></td></tr>` }));
+        document.getElementById("weaverInvPagesContainer").innerHTML = buildPaginatedTableHtml(["Date","Loom","Sarees","Yarn","Jarigai","Wage","-Adv","-Cash","Net"], items, rowsPerPage, chunk => `Page Total → Sarees: ${formatNumIN(chunk.reduce((a,b)=>a+b.s,0))} | Net: ${formatINR(chunk.reduce((a,b)=>a+b.net,0))}`, "No entries found.", true);
         document.getElementById("invPerLoomSummaryRows").innerHTML = active.map(l=>{ const wp=getWarp(l),t=calcWarpTotals(wp); return `<tr><td>${l.loomNo}</td><td>${formatINR(l.advanceBalance)}</td><td>${formatNumIN(t.reqYarn, 3)}</td><td>${formatNumIN(t.netGivenYarn, 3)}</td><td>${formatNumIN(t.balYarn, 3)}</td><td>${formatNumIN(wp.totalSarees)}</td><td>${formatNumIN(t.recSarees)}</td><td>${formatNumIN(t.balSarees)}</td><td>${formatNumIN(t.balJarigai, 3)}</td></tr>`; }).join("");
       }
 
@@ -1514,6 +1843,20 @@
 
       function updateLiveWage() { const s = +document.getElementById("prodSarees").value||0, r = +document.getElementById("prodRate").value||0, da = +document.getElementById("prodDeductAdv").value||0, mc = +document.getElementById("prodMidCash").value||0, g = s*r; document.getElementById("liveGrossWage").textContent = formatNumIN(g, 2); document.getElementById("liveNetWage").textContent = formatNumIN(g-da-mc, 2); }
       ["prodSarees","prodRate","prodDeductAdv","prodMidCash"].forEach(id=>document.getElementById(id).addEventListener("input",updateLiveWage));
+
+      document.getElementById("homeOpenAmountEntry").addEventListener("click", () => openAmountEntry("page1"));
+      document.getElementById("tabAmtPage1").addEventListener("click", () => openAmountEntry("page1"));
+      document.getElementById("tabAmtPage2").addEventListener("click", () => openAmountEntry("page2"));
+      document.getElementById("receiptEntryForm").addEventListener("submit", e => {
+        e.preventDefault();
+        amtReceipts.unshift({ id: "r_" + Date.now(), date: document.getElementById("rcptDate").value || todayISO(), method: document.getElementById("rcptMethod").value, amount: Math.max(0, Number(document.getElementById("rcptAmount").value) || 0) });
+        recordAudit("Amount Entry", "Add Receipt", `${document.getElementById("rcptMethod").value} ₹${document.getElementById("rcptAmount").value}`);
+        saveAll(); e.target.reset(); document.getElementById("rcptDate").value = todayISO(); renderReceiptsTable();
+      });
+      ["allocWeaverSelect", "allocReceiptSelect", "autoSplitMode"].forEach(id => document.getElementById(id).addEventListener("change", () => { manualOverrides = {}; draftCredits = {}; runAutoSplit(false); }));
+      document.getElementById("btnRunAutoSplit").addEventListener("click", () => runAutoSplit(false));
+      document.getElementById("btnClearOverrides").addEventListener("click", () => { manualOverrides = {}; draftCredits = {}; runAutoSplit(false); });
+      document.getElementById("btnSaveAllocations").addEventListener("click", saveAllocations);
 
       document.getElementById("btnEmptyRecycleBin").addEventListener("click", () => { if (!requireOwner("Owner PIN is required to empty the Recycle Bin.")) return; if (!recycleBin.length || !confirm("Permanently delete all items in Recycle Bin?")) return; recycleBin = []; recordAudit("Recycle Bin", "Empty Bin", "All items permanently deleted"); saveAll(); renderRecycleBin(); });
       document.getElementById("btnToggleDark").addEventListener("click",()=>{prefs.theme=prefs.theme==="dark"?"light":"dark";persistLocal();applyThemePrefs();});
@@ -1532,6 +1875,7 @@
       document.getElementById("homeOpenLedger").addEventListener("click",()=>{activeLedgerTab="gst";renderLedger();});
       document.getElementById("tabGstLedger").addEventListener("click",()=>{activeLedgerTab="gst";renderLedger();});
       document.getElementById("tabWeaverLedger").addEventListener("click",()=>{activeLedgerTab="weaver";renderLedger();});
+      document.getElementById("weaverLedgerSelect").addEventListener("change",()=>{multiLoomState.ledgerWeaver=[];renderLedger();});
       document.getElementById("gstFilterSelect").addEventListener("change",renderLedger);
       document.getElementById("btnLedgerPdfView").addEventListener("click",()=>openDedicatedPrintPreview("ledgerPrintArea",document.getElementById("ledgerSubTitle").textContent,`Ledger_${activeLedgerTab}_${todayISO()}.pdf`,"ledgerStatusBox","statement"));
       document.getElementById("btnLedgerPdfDownload").addEventListener("click",()=>downloadPdfFromElement("ledgerPrintArea",`Ledger_${activeLedgerTab}_${todayISO()}.pdf`,"statement","ledgerStatusBox"));
@@ -1539,7 +1883,7 @@
       document.getElementById("homeOpenInventory").addEventListener("click",renderInventory);
       document.getElementById("listSearchInput").addEventListener("input",renderList);
       document.getElementById("homeToggleSettings").addEventListener("click",()=>{if(!requireOwner("Owner PIN is required to change settings."))return;toggleHomeDrawer("homeSettingsDrawer","btnToggleHomeSettings");});
-      document.getElementById("btnSaveHomeSettings").addEventListener("click",()=>{if(!requireOwner("Owner PIN is required to save settings."))return;shop.name=document.getElementById("homeShopNameInput").value.trim();prefs.ownerPin=(document.getElementById("ownerPinInput").value.trim()||"1234");prefs.operatorPin=(document.getElementById("operatorPinInput").value.trim()||"0000");recordAudit("Settings", "Save", `Shop: ${shop.name || "GK Textiles"}`);saveAll();renderHome();});
+      document.getElementById("btnSaveHomeSettings").addEventListener("click",()=>{if(!requireOwner("Owner PIN is required to save settings."))return;shop.name=document.getElementById("homeShopNameInput").value.trim();prefs.ownerPin=(document.getElementById("ownerPinInput").value.trim()||"1234");prefs.operatorPin=(document.getElementById("operatorPinInput").value.trim()||"0000");prefs.dateFirstInTables=document.getElementById("dateFirstTablesSelect").value||"on";recordAudit("Settings", "Save", `Shop: ${shop.name || "GK Textiles"}`);saveAll();renderHome();});
       document.getElementById("btnExportAuditCsv").addEventListener("click",()=>downloadCsvRows(["Time","Role","Module","Action","Details"], auditLog.map(a=>[a.at,a.role,a.module,a.action,a.details]), `Audit_Log_${todayISO()}.csv`));
       document.getElementById("btnClearAuditLog").addEventListener("click",()=>{if(!requireOwner("Owner PIN is required to clear audit log."))return;auditLog=[];saveAll();renderAuditLog();});
       document.getElementById("btnLogout").addEventListener("click",()=>{if(typeof window.gkLogout==="function")window.gkLogout();});
@@ -1567,10 +1911,22 @@
       document.getElementById("invWeaverSelect").addEventListener("change",e=>{selectedInvWeaverId=+e.target.value;multiLoomState.bulk=[];renderInventory();});
       document.getElementById("bulkYarnForm").addEventListener("submit",e=>{e.preventDefault();const w=weavers.find(x=>String(x.id)===String(selectedInvWeaverId));if(!w)return;const sortedLooms=getSortedLooms(w),targets=!multiLoomState.bulk.length?sortedLooms:sortedLooms.filter(l=>multiLoomState.bulk.includes(String(l.id))),mode=document.getElementById("bulkAllocMode").value,type=document.getElementById("bulkType").value,date=document.getElementById("bulkDate").value||todayISO(),totalY=+document.getElementById("bulkYarnKg").value||0,totalJ=+document.getElementById("bulkJarigaiKg").value||0,ref=document.getElementById("bulkRefNo").value.trim();if(mode!=="total_only"&&targets.length){const perY=mode==="equal"?totalY/targets.length:totalY,perJ=mode==="equal"?totalJ/targets.length:totalJ;targets.forEach(l=>{const wp=getWarp(l);if(wp)wp.logs.unshift({date,sarees:0,givenYarnKg:type==="ISSUE"?perY:0,returnYarnKg:type==="RETURN"?perY:0,givenJarigaiKg:type==="ISSUE"?perJ:0,grossWage:0,deductAdv:0,midCash:0,netWage:0});});}yarnLedger.unshift({id:Date.now(),date,weaverId:w.id,weaverName:w.name,ref,type,yarnKg:totalY,jarigaiKg:totalJ,loomNames:targets.map(l=>l.loomNo)});recordAudit("Inventory", type, `${w.name} Y:${totalY}kg J:${totalJ}kg`);saveAll();renderInventory();});
 
-      document.getElementById("btnOpenWeaverInvoice").addEventListener("click",()=>{const w=getWeaver();if(!w)return;const sortedLooms=getSortedLooms(w);multiLoomState.inv=[];renderMultiLoomDropdown({ btnId:"invLoomMultiBtn", menuId:"invLoomMultiMenu", labelId:"invLoomMultiLabel", options:sortedLooms.map(l=>({value:String(l.id),label:l.loomNo})), selected:multiLoomState.inv, onChange:renderWeaverInvoice });document.getElementById("invDateSelect").value=todayISO();renderWeaverInvoice();showScreen("weaverInvoiceScreen");});
+      document.getElementById("btnOpenWeaverInvoice").addEventListener("click",()=>{
+        const w=getWeaver();if(!w)return;
+        const sortedLooms=getSortedLooms(w);multiLoomState.inv=[];
+        renderMultiLoomDropdown({ menuId:"invLoomMultiMenu", labelId:"invLoomMultiLabel", options:sortedLooms.map(l=>({value:String(l.id),label:l.loomNo})), selected:multiLoomState.inv, onChange:renderWeaverInvoice });
+        document.getElementById("weaverInvNoInput").value = localStorage.getItem(WEAVER_INV_NO_KEY) || "W-INV-1";
+        document.getElementById("invDateSelect").value=todayISO();
+        renderWeaverInvoice();showScreen("weaverInvoiceScreen");
+      });
       ["invPrintMode","invDateSelect","invRowsPerPage"].forEach(id=>document.getElementById(id).addEventListener("change",renderWeaverInvoice));
+      document.getElementById("weaverInvNoInput").addEventListener("input", () => { document.getElementById("invNumberDisplay").textContent = document.getElementById("weaverInvNoInput").value.trim() || "W-INV-1"; });
       document.getElementById("btnCloseWeaverInvoice").addEventListener("click",renderDetail);
-      document.getElementById("btnWeaverPdfDrive").addEventListener("click",()=>{recordWeaverLedgerEntry();const w=getWeaver();openDedicatedPrintPreview("weaverInvoiceArea",`Weaver Wage — ${w?w.name:""}`,`Weaver_${todayISO()}.pdf`,"syncStatusBox","weaver");});
+      document.getElementById("btnWeaverPdfDrive").addEventListener("click",()=>{
+        recordWeaverLedgerEntry();
+        const w=getWeaver(), invNo=document.getElementById("invNumberDisplay").textContent.trim();
+        openDedicatedPrintPreview("weaverInvoiceArea",`Weaver Wage — ${w?w.name:""} (${invNo})`,`Weaver_${invNo}_${todayISO()}.pdf`,"syncStatusBox","weaver");
+      });
       document.getElementById("homeOpenGstInvoice").addEventListener("click",()=>{const sel=document.getElementById("customerSelect");sel.innerHTML=`<option value="">-- Saved Customer --</option>`+Object.keys(customers).map(k=>`<option value="${k}">${customers[k].name}</option>`).join("");document.getElementById("invoiceNoDisplay").innerText=localStorage.getItem(INV_NO_KEY)||"1";document.getElementById("dcNoDisplay").innerText=localStorage.getItem(DC_NO_KEY)||"1";document.getElementById("invoiceDateDisplay").innerText=formatDateDMY(todayISO());recalcInvoice();showScreen("gstInvoiceScreen");});
       document.getElementById("customerSelect").addEventListener("change",e=>{const c=customers[e.target.value];if(!c)return;document.getElementById("billToName").innerText=c.name||"";document.getElementById("billToAddress").innerText=c.address||"";document.getElementById("billToPhone").innerText=c.phone||"";document.getElementById("billToGSTIN").innerText=c.gstin||"";});
       document.getElementById("gstRateSelect").addEventListener("change",recalcInvoice);
