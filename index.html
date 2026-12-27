@@ -149,7 +149,6 @@
     .status-ok { background: #dcfce7; color: #166534; }
     .status-pending { background: #fef3c7; color: #92400e; }
     .status-excess { background: #dbeafe; color: #1e40af; }
-    .excess-row td { background: rgba(37, 99, 235, 0.08); font-weight: 700; }
     .pool-banner { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
     .pool-warn { color: var(--danger); font-weight: 800; }
     .pool-ok { color: var(--brand-green); font-weight: 800; }
@@ -181,6 +180,7 @@
     .loom-table th { background: var(--table-head-bg); color: var(--table-head-text); font-size: 14px; font-weight: 900; }
     .shop-banner { border-bottom: 2px solid var(--brand-green); padding-bottom: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
     .shop-title { font-size: 21px; font-weight: 900; color: var(--brand-green); margin: 0; }
+    .rep-center-headline { text-align: center; font-size: 18px; font-weight: 900; color: var(--brand-green); margin: 4px 0 12px 0; padding: 6px 12px; border: 1.5px solid var(--border); border-radius: 6px; background: var(--surface-soft); }
     .weaver-inv-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; }
     .loom-picker-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
     .loom-picker-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
@@ -217,20 +217,32 @@
     .print-preview-overlay { position: fixed; inset: 0; background: rgba(2,6,23,0.9); z-index: 10050; display: none; flex-direction: column; }
     .print-preview-overlay.open { display: flex; }
     .print-preview-toolbar { background: #0f172a; color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .print-preview-scroll { flex: 1; overflow: auto; padding: 14px; display: flex; flex-direction: column; align-items: center; }
-    .print-sheet { background: #fff; color: #000; width: 194mm; min-height: auto; padding: 6mm; box-shadow: 0 12px 32px rgba(0,0,0,0.5); overflow: visible; transform-origin: top center; }
-    .print-sheet.tpl-landscape { width: 281mm; min-height: auto; }
-    .print-sheet.tpl-dc, .print-sheet.tpl-quick { border: 2px solid #000; }
-    .print-sheet table { width: 100% !important; max-width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; }
+    .print-preview-scroll { flex: 1; overflow: auto; padding: 0; display: flex; flex-direction: column; align-items: stretch; }
+    .print-sheet { background: #fff; color: #000; width: 100%; min-height: 100%; padding: 6mm; border: 2px solid #000; box-shadow: none; overflow: visible; transform-origin: top left; }
+    .print-sheet.tpl-landscape { width: 100%; min-height: 100%; border: 2px solid #000; }
+    .print-sheet.tpl-dc, .print-sheet.tpl-quick, .print-sheet.tpl-gst, .print-sheet.tpl-weaver, .print-sheet.tpl-statement { border: 2px solid #000; }
+    /* Fix: Start table at top of Page 1 without half-page gap */
+    .print-sheet .shop-banner { padding-bottom: 4px !important; margin-bottom: 4px !important; }
+    .print-sheet .shop-title { font-size: 17px !important; }
+    .print-sheet .rep-center-headline { margin: 2px 0 4px 0 !important; padding: 3px 8px !important; font-size: 14px !important; }
+    .print-sheet .summary-strip { margin-bottom: 4px !important; gap: 4px !important; }
+    .print-sheet .sum-box { padding: 5px 6px !important; }
+    .print-sheet .sum-box-val { font-size: 14px !important; }
+    .print-sheet .stmt-page { break-before: auto !important; page-break-before: auto !important; margin-top: 0 !important; }
+    .print-sheet .stmt-page:first-child { margin-top: 0 !important; }
+    .print-sheet .stmt-page .table-wrap { margin-bottom: 0 !important; }
+    .print-sheet table { width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse !important; border: 2px solid #000 !important; }
     .print-sheet thead { display: table-header-group !important; }
     .print-sheet tr { break-inside: avoid !important; page-break-inside: avoid !important; }
-    .print-sheet th, .print-sheet td { word-wrap: break-word !important; overflow-wrap: anywhere !important; white-space: normal !important; color: #000 !important; border-color: #000 !important; }
+    .print-sheet th, .print-sheet td { word-wrap: break-word !important; overflow-wrap: anywhere !important; white-space: normal !important; color: #000 !important; border: 1.5px solid #000 !important; }
     .print-sheet th { font-weight: 900 !important; }
     .print-sheet .btn-add-item, .print-sheet .delete-row-btn, .print-sheet .no-pdf { display: none !important; }
     .print-sheet .table-wrap { overflow: visible !important; }
-    .print-sheet .loom-table { min-width: 0 !important; font-size: 9.5px !important; }
-    .print-sheet .loom-table th { font-size: 11px !important; background: #e2e8f0 !important; color: #000 !important; font-weight: 900 !important; }
+    .print-sheet .loom-table { min-width: 0 !important; width: 100% !important; font-size: 12.5px !important; }
+    .print-sheet .loom-table th, .print-sheet .loom-table td { padding: 10px 8px !important; }
+    .print-sheet .loom-table th { font-size: 13.5px !important; background: #e2e8f0 !important; color: #000 !important; font-weight: 900 !important; }
     .print-sheet .summary-strip, .print-sheet .stats-grid, .print-sheet .grid-4 { grid-template-columns: repeat(4, 1fr) !important; gap: 6px !important; }
+    .print-sheet .rep-center-headline { background: #f1f5f9 !important; color: #000 !important; border: 2px solid #000 !important; }
 
     .mobile-bottom-nav {
       display: none; position: fixed; left: 0; right: 0; bottom: 0; height: 64px;
@@ -244,20 +256,20 @@
     @media (max-width: 900px) { .mobile-bottom-nav { display: grid; } .dash-stats, .summary-strip { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 720px) { .grid-2, .grid-3, .grid-4, .stats-grid, .dash-stats, .summary-strip, .inv-footer-grid { grid-template-columns: 1fr; } }
 
-    @page { size: A4 portrait; margin: 8mm; }
+    @page { size: A4 portrait; margin: 4mm; }
     @media print {
       body { background: #fff; padding: 0; margin: 0; }
       .no-print, .mobile-bottom-nav, #authGate, #pinLockModal, .container { display: none !important; }
       .print-preview-overlay, .print-preview-overlay.open { position: static; display: block !important; background: #fff; overflow: visible !important; }
       .print-preview-toolbar { display: none !important; }
       .print-preview-scroll { padding: 0; overflow: visible !important; display: block; }
-      .print-sheet, .print-sheet.tpl-landscape { width: 100% !important; min-height: auto !important; box-shadow: none !important; padding: 0 !important; transform: none !important; margin-bottom: 0 !important; }
+      .print-sheet, .print-sheet.tpl-landscape { width: 100% !important; min-height: 100% !important; box-shadow: none !important; padding: 4mm !important; border: 2px solid #000 !important; transform: none !important; margin-bottom: 0 !important; }
+      .print-sheet table { width: 100% !important; border: 2px solid #000 !important; }
       .print-sheet .no-pdf { display: none !important; }
     }
   </style>
 </head>
 <body>
-  <!-- Cloud / Local Login Modal -->
   <div id="authGate" class="auth-gate" role="dialog" aria-modal="true">
     <form id="authForm" class="auth-card">
       <h3>Cloud Login</h3>
@@ -271,18 +283,16 @@
     </form>
   </div>
 
-  <!-- Role PIN Lock Modal -->
   <div id="pinLockModal" class="auth-gate hidden" role="dialog" aria-modal="true">
     <div class="auth-card">
       <h3>🔐 Role PIN Lock</h3>
-      <div style="font-size:12px; color:var(--muted); margin-bottom:10px;"> <code></code>, <code></code></div>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:10px;"> <code></code> <code></code></div>
       <div class="form-group"><label for="pinInput">PIN Code</label><input type="password" id="pinInput" inputmode="numeric" maxlength="6" placeholder="••••" /></div>
       <button type="button" id="btnUnlockPin" class="btn-green" style="width:100%;">Unlock</button>
       <div id="pinMsg" class="auth-msg"></div>
     </div>
   </div>
 
-  <!-- Separate Print / PDF Template Overlay -->
   <div id="printPreviewOverlay" class="print-preview-overlay" role="dialog" aria-modal="true">
     <div class="print-preview-toolbar no-print">
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -455,8 +465,21 @@
       <div id="amtPage1Panel">
         <form id="receiptEntryForm" class="card">
           <h3>Page 1 — Master Weaver Receipt Log</h3>
-          <div class="grid-3">
-            <div><label>Date</label><input type="date" id="rcptDate" required /></div>
+          <div class="grid-2">
+            <div>
+              <label>Amount Type</label>
+              <select id="rcptAmountType">
+                <option value="wages">Wages Payment</option>
+                <option value="advance">Advance Payment</option>
+              </select>
+            </div>
+            <div id="rcptWagesDateWrap">
+              <label>Date</label>
+              <input type="date" id="rcptDate" required />
+            </div>
+          </div>
+
+          <div id="rcptWagesFields" class="grid-2">
             <div>
               <label>Payment Method</label>
               <select id="rcptMethod">
@@ -466,8 +489,36 @@
                 <option value="Cheque">Cheque</option>
               </select>
             </div>
-            <div><label>Amount (₹)</label><input type="number" id="rcptAmount" step="0.01" min="0" required /></div>
+            <div>
+              <label>Amount (₹)</label>
+              <input type="number" id="rcptAmount" step="0.01" min="0" required />
+            </div>
           </div>
+
+          <div id="rcptAdvanceFields" class="grid-4 hidden">
+            <div>
+              <label>Date</label>
+              <input type="date" id="advDate" />
+            </div>
+            <div>
+              <label>Loom No</label>
+              <input type="text" id="advLoomNo" placeholder="e.g. Loom-1" />
+            </div>
+            <div>
+              <label>Payment Prefer</label>
+              <select id="advPaymentPrefer">
+                <option value="UPI">UPI</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cash">Cash</option>
+                <option value="Cheque">Cheque</option>
+              </select>
+            </div>
+            <div>
+              <label>Amount (₹)</label>
+              <input type="number" id="advAmount" step="0.01" min="0" />
+            </div>
+          </div>
+
           <button type="submit" class="btn-green">+ Add Receipt</button>
         </form>
 
@@ -480,10 +531,20 @@
             <div style="font-size:12px; font-weight:700;" id="amtP1DateLabel"></div>
           </div>
           <div class="summary-strip" id="amtP1SummaryStrip" style="margin-bottom:10px;"></div>
+
+          <h4>Wages Payment Table</h4>
           <div class="table-wrap">
             <table class="loom-table" style="min-width:560px;">
               <thead><tr><th>Date</th><th>Payment Method</th><th>Amount</th><th>Allocated</th><th>Unallocated</th><th class="no-pdf">Action</th></tr></thead>
               <tbody id="receiptsTableBody"></tbody>
+            </table>
+          </div>
+
+          <h4>Advance Payment Table</h4>
+          <div class="table-wrap">
+            <table class="loom-table" style="min-width:560px;">
+              <thead><tr><th>Date</th><th>Loom No</th><th>Payment Prefer</th><th>Amount</th><th class="no-pdf">Action</th></tr></thead>
+              <tbody id="advancePaymentsTableBody"></tbody>
             </table>
           </div>
         </div>
@@ -740,7 +801,7 @@
           </div>
           <div id="repMonthWrap" class="hidden"><label>Month</label><input type="month" id="repMonthFilter" /></div>
           <div id="repFyWrap" class="hidden"><label>Financial Year Start</label><select id="repFySelect"><option value="2026">FY 2026–27</option><option value="2025">FY 2025–26</option><option value="2024">FY 2024–25</option></select></div>
-          <div id="repWeaverFilterWrap" class="hidden"><label>Weaver</label><select id="repWeaverSelect"></select></div>
+          <div id="repWeaverFilterWrap"><label>Weaver</label><select id="repWeaverSelect"></select></div>
           <div id="repLoomFilterWrap">
             <label>Choose Loom (Multi-Select)</label>
             <div class="multi-loom-dd" id="repLoomMultiDd">
@@ -753,6 +814,7 @@
         <div id="reportStatusBox" class="sync-status hidden no-print"></div>
         <div id="reportPrintArea">
           <div class="shop-banner"><div><p class="shop-title" id="repShopName"></p><div id="repSubTitle" style="font-weight:700;">Multi-Loom Summary</div></div><div style="text-align:right; font-size:12px; font-weight:700;"><div id="repPeriodLabel">All Data</div><div id="repGeneratedAt"></div></div></div>
+          <div id="repWeaverCenterHeading" class="rep-center-headline">WEAVER: All Weavers</div>
           <div id="repSummaryStrip" class="summary-strip"></div>
           <div id="repPagesContainer"></div>
         </div>
@@ -946,10 +1008,14 @@
           <div><label>To Date</label><input type="date" id="stmtToDate" /></div>
           <div><button type="button" id="btnClearDates" class="btn-outline" style="width:100%;">All Dates</button></div>
         </div>
-        <div class="grid-3">
+        <div class="grid-3" style="align-items:end;">
           <div><label>Total Sarees Produced (All Looms)</label><input type="number" id="calcTotalSarees" value="0" readonly /></div>
           <div><label>Yarn / Saree (kg)</label><input type="number" id="calcYarnPerSaree" step="0.001" value="0.500" /></div>
           <div><label>Jarigai / Saree (kg)</label><input type="number" id="calcJarigaiPerSaree" step="0.001" value="0.100" /></div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+          <button type="button" id="btnSaveYarnJarigaiPerSaree" class="btn-green">💾 Save Yarn & Jarigai / Saree (All Looms Same)</button>
+          <span style="font-size:12px; color:var(--muted);">Saving applies this weight per saree to all looms of this weaver.</span>
         </div>
         <div class="stats-grid">
           <div class="stat-box"><div class="stat-label">Total Sarees</div><div class="stat-val" id="invTotalSarees">0</div></div>
@@ -1132,7 +1198,6 @@
     </div>
   </div>
 
-  <!-- Mobile Bottom Nav -->
   <nav id="mobileBottomNav" class="mobile-bottom-nav no-print">
     <button type="button" class="bottom-nav-btn active" data-nav="home"><span class="ico">🏠</span><span>Home</span></button>
     <button type="button" class="bottom-nav-btn" data-nav="gst"><span class="ico">🧾</span><span>GST</span></button>
@@ -1142,7 +1207,6 @@
     <button type="button" class="bottom-nav-btn" data-nav="ledger"><span class="ico">📊</span><span>Ledger</span></button>
   </nav>
 
-  <!-- Add Customer Modal -->
   <div class="modal-overlay" id="addCustomerModal">
     <div class="modal">
       <h3>Add Customer</h3>
@@ -1157,7 +1221,6 @@
     </div>
   </div>
 
-  <!-- Edit Ledger Row Modal -->
   <div class="modal-overlay" id="editLedgerModal">
     <div class="modal">
       <h3>✏️ Edit Ledger Row</h3>
@@ -1172,7 +1235,6 @@
     </div>
   </div>
 
-  <!-- Edit Weaver Production Row Modal -->
   <div class="modal-overlay" id="editRowModal">
     <div class="modal">
       <h3>✏️ Edit Production Entry</h3>
@@ -1202,7 +1264,7 @@
             YARN_LEDGER_KEY = "gk_yarn_ledger_v7", QUEUE_KEY = "gk_offline_queue_v7", PREFS_KEY = "gk_prefs_v7",
             LAST_JSON_BACKUP_KEY = "gk_last_json_backup_v7", AUDIT_LOG_KEY = "gk_audit_log_v7",
             RECYCLE_BIN_KEY = "gk_recycle_bin_v7", AUTH_USERS_KEY = "gk_local_auth_users_v7", AUTH_SESSION_KEY = "gk_local_auth_session_v7",
-            AMT_RECEIPTS_KEY = "gk_amt_receipts_v7", AMT_ALLOC_KEY = "gk_amt_alloc_v7", AMT_P3_KEY = "gk_amt_p3_v7";
+            AMT_RECEIPTS_KEY = "gk_amt_receipts_v7", AMT_ADVANCE_KEY = "gk_amt_advance_v7", AMT_ALLOC_KEY = "gk_amt_alloc_v7", AMT_P3_KEY = "gk_amt_p3_v7";
 
       function todayISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
       function parseToISO(val) {
@@ -1231,249 +1293,100 @@
       function getSortedLooms(w) { return [...(w?.looms || [])].sort((a, b) => { const diff = loomSortKey(a.loomNo) - loomSortKey(b.loomNo); return diff !== 0 ? diff : String(a.loomNo || "").localeCompare(String(b.loomNo || "")); }); }
 
       let shop = { name: "" }, backupEmail = "", weavers = [], customers = {}, dcRegister = [], gstLedger = [], weaverLedger = [], yarnLedger = [], auditLog = [], recycleBin = [];
-      let amtReceipts = [], amtAllocations = [], amtP3Entries = [], draftCredits = {}, manualOverrides = {}, editingP3Id = null;
+      let amtReceipts = [], amtAdvances = [], amtAllocations = [], amtP3Entries = [], draftCredits = {}, manualOverrides = {}, editingP3Id = null;
       let prefs = { theme: "light", contrast: "normal", ownerPin: "1234", operatorPin: "0000", role: "OWNER", dateFirstInTables: "on" };
       let activeWeaverId = null, selectedInvWeaverId = null, editingRowIndex = null, editingLedgerId = null;
       let activeLedgerTab = "gst", activeReportTab = "multi", activeAmtTab = "page1";
       let pendingPrintJob = { fileName: "Document.pdf", statusBoxId: "", template: "gst" };
       let currentReportCsvRows = [], autoSaveTimer = null, isCloudSaving = false, pinUnlockedForSession = false;
 
-      // ===== LOGIN / AUTH HANDLING (FIREBASE + LOCAL FALLBACK) =====
-      function setAuthMessage(msg, isOk = false) {
-        const el = document.getElementById("authMsg");
-        if (!el) return;
-        el.textContent = msg || "";
-        el.classList.toggle("ok", !!isOk);
-      }
-      function setCloudStatus(text) {
-        const el = document.getElementById("cloudStatusText");
-        if (el) el.textContent = text;
-      }
-      function completeLogin(email, modeLabel) {
-        try { localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ email, mode: modeLabel, at: new Date().toISOString() })); } catch (_) {}
-        document.getElementById("authGate").classList.add("hidden");
-        setCloudStatus(`${modeLabel}: ${email}`);
-        setAuthMessage("");
-        if (!pinUnlockedForSession) openPinModal();
-      }
-      function getLocalUsers() {
-        try { return JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || "{}"); } catch (_) { return {}; }
-      }
-      function saveLocalUsers(users) {
-        try { localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users)); } catch (_) {}
-      }
+      function setAuthMessage(msg, isOk = false) { const el = document.getElementById("authMsg"); if (!el) return; el.textContent = msg || ""; el.classList.toggle("ok", !!isOk); }
+      function setCloudStatus(text) { const el = document.getElementById("cloudStatusText"); if (el) el.textContent = text; }
+      function completeLogin(email, modeLabel) { try { localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ email, mode: modeLabel, at: new Date().toISOString() })); } catch (_) {} document.getElementById("authGate").classList.add("hidden"); setCloudStatus(`${modeLabel}: ${email}`); setAuthMessage(""); if (!pinUnlockedForSession) openPinModal(); }
+      function getLocalUsers() { try { return JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || "{}"); } catch (_) { return {}; } }
+      function saveLocalUsers(users) { try { localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users)); } catch (_) {} }
       async function handleAuthSignIn(email, password) {
         const cleanEmail = email.trim().toLowerCase();
         if (!cleanEmail || !password) return setAuthMessage("Enter email and password.");
-        if (window.gkFirebaseAuth && typeof window.gkFirebaseAuth.signIn === "function") {
-          try {
-            await window.gkFirebaseAuth.signIn(cleanEmail, password);
-            completeLogin(cleanEmail, "Cloud");
-            return;
-          } catch (err) {
-            setAuthMessage(err?.message || "Cloud login failed.");
-            return;
-          }
-        }
+        if (window.gkFirebaseAuth && typeof window.gkFirebaseAuth.signIn === "function") { try { await window.gkFirebaseAuth.signIn(cleanEmail, password); completeLogin(cleanEmail, "Cloud"); return; } catch (err) { setAuthMessage(err?.message || "Cloud login failed."); return; } }
         const users = getLocalUsers();
-        if (users[cleanEmail] && users[cleanEmail].password === password) {
-          completeLogin(cleanEmail, "Local");
-        } else {
-          setAuthMessage("Invalid email or password. Click Create Account if new.");
-        }
+        if (users[cleanEmail] && users[cleanEmail].password === password) completeLogin(cleanEmail, "Local");
+        else setAuthMessage("Invalid email or password. Click Create Account if new.");
       }
       async function handleAuthSignUp(email, password) {
         const cleanEmail = email.trim().toLowerCase();
         if (!cleanEmail || password.length < 4) return setAuthMessage("Enter valid email and password (min 4 chars).");
-        if (window.gkFirebaseAuth && typeof window.gkFirebaseAuth.signUp === "function") {
-          try {
-            await window.gkFirebaseAuth.signUp(cleanEmail, password);
-            completeLogin(cleanEmail, "Cloud");
-            return;
-          } catch (err) {
-            setAuthMessage(err?.message || "Account creation failed.");
-            return;
-          }
-        }
+        if (window.gkFirebaseAuth && typeof window.gkFirebaseAuth.signUp === "function") { try { await window.gkFirebaseAuth.signUp(cleanEmail, password); completeLogin(cleanEmail, "Cloud"); return; } catch (err) { setAuthMessage(err?.message || "Account creation failed."); return; } }
         const users = getLocalUsers();
         if (users[cleanEmail]) return setAuthMessage("Account already exists. Click Login.");
-        users[cleanEmail] = { password, createdAt: new Date().toISOString() };
-        saveLocalUsers(users);
-        recordAudit("Auth", "Create Account", cleanEmail);
-        saveAll();
-        setAuthMessage("Account created! Logging in...", true);
-        completeLogin(cleanEmail, "Local");
+        users[cleanEmail] = { password, createdAt: new Date().toISOString() }; saveLocalUsers(users);
+        recordAudit("Auth", "Create Account", cleanEmail); saveAll(); setAuthMessage("Account created! Logging in...", true); completeLogin(cleanEmail, "Local");
       }
-      document.getElementById("authForm").addEventListener("submit", e => {
-        e.preventDefault();
-        handleAuthSignIn(document.getElementById("authEmail").value, document.getElementById("authPassword").value);
-      });
-      document.getElementById("btnSignUp").addEventListener("click", () => {
-        handleAuthSignUp(document.getElementById("authEmail").value, document.getElementById("authPassword").value);
-      });
-      window.gkLogout = async () => {
-        if (window.gkFirebaseAuth && typeof window.gkFirebaseAuth.signOut === "function") {
-          try { await window.gkFirebaseAuth.signOut(); } catch (_) {}
-        }
-        try { localStorage.removeItem(AUTH_SESSION_KEY); } catch (_) {}
-        pinUnlockedForSession = false;
-        setCloudStatus("Signed Out");
-        document.getElementById("pinLockModal").classList.add("hidden");
-        document.getElementById("authGate").classList.remove("hidden");
-      };
-      function restoreLoginGateState() {
-        try {
-          const sess = JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || "null");
-          if (sess && sess.email) {
-            document.getElementById("authGate").classList.add("hidden");
-            setCloudStatus(`${sess.mode || "Local"}: ${sess.email}`);
-            return;
-          }
-        } catch (_) {}
-        document.getElementById("authGate").classList.remove("hidden");
-      }
+      document.getElementById("authForm").addEventListener("submit", e => { e.preventDefault(); handleAuthSignIn(document.getElementById("authEmail").value, document.getElementById("authPassword").value); });
+      document.getElementById("btnSignUp").addEventListener("click", () => handleAuthSignUp(document.getElementById("authEmail").value, document.getElementById("authPassword").value));
+      window.gkLogout = async () => { if (window.gkFirebaseAuth && typeof window.gkFirebaseAuth.signOut === "function") { try { await window.gkFirebaseAuth.signOut(); } catch (_) {} } try { localStorage.removeItem(AUTH_SESSION_KEY); } catch (_) {} pinUnlockedForSession = false; setCloudStatus("Signed Out"); document.getElementById("pinLockModal").classList.add("hidden"); document.getElementById("authGate").classList.remove("hidden"); };
+      function restoreLoginGateState() { try { const sess = JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || "null"); if (sess && sess.email) { document.getElementById("authGate").classList.add("hidden"); setCloudStatus(`${sess.mode || "Local"}: ${sess.email}`); return; } } catch (_) {} document.getElementById("authGate").classList.remove("hidden"); }
 
       function moveDateFirstInTable(table) {
         if (!table || prefs.dateFirstInTables !== "on") return;
-        const headerRow = table.querySelector("thead tr");
-        if (!headerRow) return;
-        const headers = Array.from(headerRow.children);
-        if (headers.length < 2) return;
-        const dateIdx = headers.findIndex(th => /\bdate\b|\bdeleted at\b|\btime\b/i.test((th.textContent || "").trim()));
-        if (dateIdx <= 0) return;
-
-        const reorderRow = (tr) => {
-          const cells = Array.from(tr.children);
-          if (cells.length <= dateIdx) return;
-          const target = cells[dateIdx];
-          tr.insertBefore(target, cells[0]);
-        };
-
+        const headerRow = table.querySelector("thead tr"); if (!headerRow) return;
+        const headers = Array.from(headerRow.children); if (headers.length < 2) return;
+        const dateIdx = headers.findIndex(th => /\bdate\b|\bdeleted at\b|\btime\b/i.test((th.textContent || "").trim())); if (dateIdx <= 0) return;
+        const reorderRow = (tr) => { const cells = Array.from(tr.children); if (cells.length <= dateIdx) return; tr.insertBefore(cells[dateIdx], cells[0]); };
         table.querySelectorAll("thead tr, tbody tr").forEach(reorderRow);
       }
-      function applyDateFirstToAllTables() {
-        if (prefs.dateFirstInTables !== "on") return;
-        document.querySelectorAll("table").forEach(moveDateFirstInTable);
-      }
+      function applyDateFirstToAllTables() { if (prefs.dateFirstInTables !== "on") return; document.querySelectorAll("table").forEach(moveDateFirstInTable); }
 
       const multiLoomState = { rep: [], ledgerGst: [], ledgerWeaver: [], bulk: [], inv: [] };
-
       function renderMultiLoomDropdown({ menuId, labelId, options, selected, onChange }) {
-        const menu = document.getElementById(menuId), label = document.getElementById(labelId);
-        if (!menu || !label) return;
-        const set = new Set(selected || []);
-        const validSet = new Set(options.map(o => o.value));
+        const menu = document.getElementById(menuId), label = document.getElementById(labelId); if (!menu || !label) return;
+        const set = new Set(selected || []), validSet = new Set(options.map(o => o.value));
         Array.from(set).forEach(v => { if (!validSet.has(v)) set.delete(v); });
-        selected.length = 0;
-        Array.from(set).forEach(v => selected.push(v));
-
+        selected.length = 0; Array.from(set).forEach(v => selected.push(v));
         if (!selected.length) label.textContent = "All Looms";
-        else if (selected.length <= 2) {
-          const map = new Map(options.map(o => [o.value, o.label]));
-          label.textContent = selected.map(v => map.get(v) || v).join(", ");
-        } else label.textContent = `${selected.length} Looms Selected`;
-
-        menu.innerHTML = options.map(o => {
-          const checked = set.has(o.value) ? "checked" : "";
-          return `<label class="multi-loom-item"><input type="checkbox" value="${o.value}" ${checked} /><span>${o.label}</span></label>`;
-        }).join("") + `<div class="multi-loom-actions"><button type="button" class="btn-outline" style="padding:4px 8px;font-size:11px;flex:1;" data-ml-all="1">All</button><button type="button" class="btn-outline" style="padding:4px 8px;font-size:11px;flex:1;" data-ml-clear="1">Clear</button></div>`;
-
-        menu.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-          cb.addEventListener("change", () => {
-            const next = Array.from(menu.querySelectorAll('input[type="checkbox"]:checked')).map(i => i.value);
-            selected.length = 0; next.forEach(v => selected.push(v));
-            onChange();
-          });
-        });
+        else if (selected.length <= 2) { const map = new Map(options.map(o => [o.value, o.label])); label.textContent = selected.map(v => map.get(v) || v).join(", "); }
+        else label.textContent = `${selected.length} Looms Selected`;
+        menu.innerHTML = options.map(o => `<label class="multi-loom-item"><input type="checkbox" value="${o.value}" ${set.has(o.value) ? "checked" : ""} /><span>${o.label}</span></label>`).join("") + `<div class="multi-loom-actions"><button type="button" class="btn-outline" style="padding:4px 8px;font-size:11px;flex:1;" data-ml-all="1">All</button><button type="button" class="btn-outline" style="padding:4px 8px;font-size:11px;flex:1;" data-ml-clear="1">Clear</button></div>`;
+        menu.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.addEventListener("change", () => { const next = Array.from(menu.querySelectorAll('input[type="checkbox"]:checked')).map(i => i.value); selected.length = 0; next.forEach(v => selected.push(v)); onChange(); }));
         menu.querySelector("[data-ml-all]")?.addEventListener("click", () => { selected.length = 0; options.forEach(o => selected.push(o.value)); onChange(); });
         menu.querySelector("[data-ml-clear]")?.addEventListener("click", () => { selected.length = 0; onChange(); });
       }
-
-      document.querySelectorAll(".multi-loom-btn").forEach(btn => {
-        btn.addEventListener("click", e => {
-          e.stopPropagation();
-          const menu = btn.parentElement.querySelector(".multi-loom-menu");
-          const wasHidden = menu.classList.contains("hidden");
-          document.querySelectorAll(".multi-loom-menu").forEach(m => m.classList.add("hidden"));
-          if (wasHidden) menu.classList.remove("hidden");
-        });
-      });
+      document.querySelectorAll(".multi-loom-btn").forEach(btn => btn.addEventListener("click", e => { e.stopPropagation(); const menu = btn.parentElement.querySelector(".multi-loom-menu"); const wasHidden = menu.classList.contains("hidden"); document.querySelectorAll(".multi-loom-menu").forEach(m => m.classList.add("hidden")); if (wasHidden) menu.classList.remove("hidden"); }));
       document.addEventListener("click", e => { if (!e.target.closest(".multi-loom-dd")) document.querySelectorAll(".multi-loom-menu").forEach(m => m.classList.add("hidden")); });
 
       function isOwner() { return prefs.role === "OWNER"; }
       function isSimpleWeaver(w) { return w?.weaverType === "simple"; }
       function requireOwner(msg) { if (isOwner()) return true; alert(msg || "Owner PIN is required for this action."); return false; }
-
-      function recordAudit(moduleName, action, details) {
-        auditLog.unshift({ id: Date.now() + "_" + Math.random().toString(36).slice(2, 6), at: new Date().toISOString(), role: prefs.role || "OWNER", module: moduleName, action, details: String(details || "") });
-        if (auditLog.length > 200) auditLog = auditLog.slice(0, 200);
-      }
-
-      function purgeExpiredRecycleItems() {
-        const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
-        recycleBin = recycleBin.filter(item => new Date(item.deletedAt).getTime() >= cutoff);
-      }
-
+      function recordAudit(moduleName, action, details) { auditLog.unshift({ id: Date.now() + "_" + Math.random().toString(36).slice(2, 6), at: new Date().toISOString(), role: prefs.role || "OWNER", module: moduleName, action, details: String(details || "") }); if (auditLog.length > 200) auditLog = auditLog.slice(0, 200); }
+      function purgeExpiredRecycleItems() { const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000; recycleBin = recycleBin.filter(item => new Date(item.deletedAt).getTime() >= cutoff); }
       function archiveOldLogsAndTrim() {
         if (!requireOwner("Owner PIN is required to archive logs.")) return;
         const archivePayload = { archivedAt: new Date().toISOString(), auditLog, recycleBin };
         const blob = new Blob([JSON.stringify(archivePayload, null, 2)], { type: "application/json" });
         const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `GK_ARCHIVE_${todayISO()}.json`; a.click();
-        auditLog = auditLog.slice(0, 50); purgeExpiredRecycleItems();
-        recordAudit("Maintenance", "Archive", "Exported old audit/recycle logs & trimmed state");
-        saveAll(); renderRecycleBin(); renderAuditLog();
+        auditLog = auditLog.slice(0, 50); purgeExpiredRecycleItems(); recordAudit("Maintenance", "Archive", "Exported old audit/recycle logs & trimmed state"); saveAll(); renderRecycleBin(); renderAuditLog();
       }
-
-      function moveToRecycleBin(type, label, payload, meta) {
-        purgeExpiredRecycleItems();
-        recycleBin.unshift({ binId: "rb_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), deletedAt: new Date().toISOString(), type, label: String(label || type), payload: JSON.parse(JSON.stringify(payload)), meta: meta || {} });
-        updateRecycleBadges();
-      }
-
-      function updateRecycleBadges() {
-        const count = recycleBin.length, b1 = document.getElementById("recycleCountBadge"), b2 = document.getElementById("dashRecycleCount");
-        if (b1) b1.textContent = String(count); if (b2) b2.textContent = formatNumIN(count);
-      }
-
+      function moveToRecycleBin(type, label, payload, meta) { purgeExpiredRecycleItems(); recycleBin.unshift({ binId: "rb_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), deletedAt: new Date().toISOString(), type, label: String(label || type), payload: JSON.parse(JSON.stringify(payload)), meta: meta || {} }); updateRecycleBadges(); }
+      function updateRecycleBadges() { const count = recycleBin.length, b1 = document.getElementById("recycleCountBadge"), b2 = document.getElementById("dashRecycleCount"); if (b1) b1.textContent = String(count); if (b2) b2.textContent = formatNumIN(count); }
       function renderRecycleBin() {
-        purgeExpiredRecycleItems(); updateRecycleBadges();
-        const tb = document.getElementById("recycleBinBody"); if (!tb) return;
-        tb.innerHTML = recycleBin.length ? recycleBin.map(item => {
-          const daysLeft = Math.max(0, Math.ceil((new Date(item.deletedAt).getTime() + 30 * 24 * 60 * 60 * 1000 - Date.now()) / (24 * 60 * 60 * 1000)));
-          return `<tr><td>${formatDateDMY(item.deletedAt)}</td><td><span class="badge">${item.type}</span></td><td style="text-align:left; white-space:normal;">${item.label}</td><td>${daysLeft}d</td><td><button type="button" class="btn-green" style="padding:4px 8px;font-size:11px;" data-restore-bin="${item.binId}">↩ Restore</button> <button type="button" class="btn-red owner-only" style="padding:4px 8px;font-size:11px;" data-purge-bin="${item.binId}">✕</button></td></tr>`;
-        }).join("") : `<tr><td colspan="5">Recycle Bin is empty.</td></tr>`;
+        purgeExpiredRecycleItems(); updateRecycleBadges(); const tb = document.getElementById("recycleBinBody"); if (!tb) return;
+        tb.innerHTML = recycleBin.length ? recycleBin.map(item => { const daysLeft = Math.max(0, Math.ceil((new Date(item.deletedAt).getTime() + 30 * 24 * 60 * 60 * 1000 - Date.now()) / (24 * 60 * 60 * 1000))); return `<tr><td>${formatDateDMY(item.deletedAt)}</td><td><span class="badge">${item.type}</span></td><td style="text-align:left; white-space:normal;">${item.label}</td><td>${daysLeft}d</td><td><button type="button" class="btn-green" style="padding:4px 8px;font-size:11px;" data-restore-bin="${item.binId}">↩ Restore</button> <button type="button" class="btn-red owner-only" style="padding:4px 8px;font-size:11px;" data-purge-bin="${item.binId}">✕</button></td></tr>`; }).join("") : `<tr><td colspan="5">Recycle Bin is empty.</td></tr>`;
         tb.querySelectorAll("[data-restore-bin]").forEach(btn => btn.addEventListener("click", () => restoreRecycleItem(btn.dataset.restoreBin)));
-        tb.querySelectorAll("[data-purge-bin]").forEach(btn => btn.addEventListener("click", () => {
-          if (!requireOwner("Owner PIN is required to permanently delete.")) return;
-          const target = recycleBin.find(x => x.binId === btn.dataset.purgeBin);
-          recycleBin = recycleBin.filter(x => x.binId !== btn.dataset.purgeBin);
-          recordAudit("Recycle Bin", "Permanent Delete", target?.label || btn.dataset.purgeBin);
-          saveAll(); renderRecycleBin();
-        }));
+        tb.querySelectorAll("[data-purge-bin]").forEach(btn => btn.addEventListener("click", () => { if (!requireOwner("Owner PIN is required to permanently delete.")) return; const target = recycleBin.find(x => x.binId === btn.dataset.purgeBin); recycleBin = recycleBin.filter(x => x.binId !== btn.dataset.purgeBin); recordAudit("Recycle Bin", "Permanent Delete", target?.label || btn.dataset.purgeBin); saveAll(); renderRecycleBin(); }));
         applyRolePermissions(); moveDateFirstInTable(tb.closest("table"));
       }
-
       function restoreRecycleItem(binId) {
-        const idx = recycleBin.findIndex(x => x.binId === binId); if (idx < 0) return;
-        const item = recycleBin[idx]; let restored = false;
+        const idx = recycleBin.findIndex(x => x.binId === binId); if (idx < 0) return; const item = recycleBin[idx]; let restored = false;
         if (item.type === "DC") { dcRegister.unshift(item.payload); restored = true; }
         else if (item.type === "GST_LEDGER") { gstLedger.unshift(item.payload); restored = true; }
         else if (item.type === "WEAVER_LEDGER") { weaverLedger.unshift(item.payload); restored = true; }
         else if (item.type === "AMT_P3") { amtP3Entries.unshift(item.payload); restored = true; }
         else if (item.type === "WEAVER") { weavers.unshift(item.payload); restored = true; }
-        else if (item.type === "LOOM") { const w = weavers.find(x => String(x.id) === String(item.meta.weaverId)); if (w) { w.looms.push(item.payload); restored = true; } else alert("Parent weaver not found."); }
-        else if (item.type === "PROD_ROW") { const w = weavers.find(x => String(x.id) === String(item.meta.weaverId)); const l = w?.looms?.find(x => String(x.id) === String(item.meta.loomId)); const wp = l?.warps?.find(x => Number(x.warpNo) === Number(item.meta.warpNo)); if (l && wp) { wp.logs.unshift(item.payload); l.advanceBalance = Math.max(0, (+l.advanceBalance || 0) - (+item.payload.deductAdv || 0)); restored = true; } else alert("Parent loom/warp not found."); }
+        else if (item.type === "LOOM") { const w = weavers.find(x => String(x.id) === String(item.meta.weaverId)); if (w) { w.looms.push(item.payload); restored = true; } }
+        else if (item.type === "PROD_ROW") { const w = weavers.find(x => String(x.id) === String(item.meta.weaverId)); const l = w?.looms?.find(x => String(x.id) === String(item.meta.loomId)); const wp = l?.warps?.find(x => Number(x.warpNo) === Number(item.meta.warpNo)); if (l && wp) { wp.logs.unshift(item.payload); l.advanceBalance = Math.max(0, (+l.advanceBalance || 0) - (+item.payload.deductAdv || 0)); restored = true; } }
         if (restored) { recycleBin.splice(idx, 1); recordAudit("Recycle Bin", "Restore", `${item.type}: ${item.label}`); saveAll(); renderRecycleBin(); renderHome(); if (!document.getElementById("amountEntryScreen").classList.contains("hidden") && activeAmtTab === "page3") renderPage3(); }
       }
-
-      function renderAuditLog() {
-        const tb = document.getElementById("auditLogBody"); if (!tb) return;
-        tb.innerHTML = auditLog.length ? auditLog.slice(0, 40).map(item => {
-          const dt = new Date(item.at), stamp = isNaN(dt.getTime()) ? item.at : `${formatDateDMY(item.at)} ${dt.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}`;
-          return `<tr><td>${stamp}</td><td><strong>${item.role}</strong></td><td>${item.module}</td><td>${item.action}</td><td style="text-align:left; white-space:normal;">${item.details}</td></tr>`;
-        }).join("") : `<tr><td colspan="5">No audit entries yet.</td></tr>`;
-        moveDateFirstInTable(tb.closest("table"));
-      }
+      function renderAuditLog() { const tb = document.getElementById("auditLogBody"); if (!tb) return; tb.innerHTML = auditLog.length ? auditLog.slice(0, 40).map(item => { const dt = new Date(item.at), stamp = isNaN(dt.getTime()) ? item.at : `${formatDateDMY(item.at)} ${dt.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}`; return `<tr><td>${stamp}</td><td><strong>${item.role}</strong></td><td>${item.module}</td><td>${item.action}</td><td style="text-align:left; white-space:normal;">${item.details}</td></tr>`; }).join("") : `<tr><td colspan="5">No audit entries yet.</td></tr>`; moveDateFirstInTable(tb.closest("table")); }
 
       function toggleHomeDrawer(drawerId, btnId) {
         ["homeMenuDrawer", "homeDetailsDrawer", "homeSettingsDrawer"].forEach(id => { const el = document.getElementById(id); if (id === drawerId) el.classList.toggle("hidden"); else el.classList.add("hidden"); });
@@ -1497,6 +1410,7 @@
           auditLog = JSON.parse(localStorage.getItem(AUDIT_LOG_KEY) || "[]") || [];
           recycleBin = JSON.parse(localStorage.getItem(RECYCLE_BIN_KEY) || "[]") || [];
           amtReceipts = JSON.parse(localStorage.getItem(AMT_RECEIPTS_KEY) || "[]") || [];
+          amtAdvances = JSON.parse(localStorage.getItem(AMT_ADVANCE_KEY) || "[]") || [];
           amtAllocations = JSON.parse(localStorage.getItem(AMT_ALLOC_KEY) || "[]") || [];
           amtP3Entries = JSON.parse(localStorage.getItem(AMT_P3_KEY) || "[]") || [];
           prefs = Object.assign(prefs, JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"));
@@ -1504,7 +1418,7 @@
         } catch (_) {}
       }
 
-      function buildDbSnapshot() { return { shop, backupEmail, weavers, customers, dcRegister, gstLedger, weaverLedger, yarnLedger, auditLog, recycleBin, amtReceipts, amtAllocations, amtP3Entries, invNo: localStorage.getItem(INV_NO_KEY) || "1", weaverInvNo: localStorage.getItem(WEAVER_INV_NO_KEY) || "W-INV-1", dcNo: localStorage.getItem(DC_NO_KEY) || "1", lastGst: JSON.parse(localStorage.getItem(LAST_GST_KEY) || "null"), lastJsonBackup: localStorage.getItem(LAST_JSON_BACKUP_KEY) || "" }; }
+      function buildDbSnapshot() { return { shop, backupEmail, weavers, customers, dcRegister, gstLedger, weaverLedger, yarnLedger, auditLog, recycleBin, amtReceipts, amtAdvances, amtAllocations, amtP3Entries, invNo: localStorage.getItem(INV_NO_KEY) || "1", weaverInvNo: localStorage.getItem(WEAVER_INV_NO_KEY) || "W-INV-1", dcNo: localStorage.getItem(DC_NO_KEY) || "1", lastGst: JSON.parse(localStorage.getItem(LAST_GST_KEY) || "null"), lastJsonBackup: localStorage.getItem(LAST_JSON_BACKUP_KEY) || "" }; }
       function applyDbSnapshot(db) {
         if (!db || typeof db !== "object") return;
         if (db.shop) shop = { name: db.shop.name || "" };
@@ -1518,6 +1432,7 @@
         if (Array.isArray(db.auditLog)) auditLog = db.auditLog;
         if (Array.isArray(db.recycleBin)) recycleBin = db.recycleBin;
         if (Array.isArray(db.amtReceipts)) amtReceipts = db.amtReceipts;
+        if (Array.isArray(db.amtAdvances)) amtAdvances = db.amtAdvances;
         if (Array.isArray(db.amtAllocations)) amtAllocations = db.amtAllocations;
         if (Array.isArray(db.amtP3Entries)) amtP3Entries = db.amtP3Entries;
         if (db.invNo) localStorage.setItem(INV_NO_KEY, String(db.invNo));
@@ -1534,8 +1449,8 @@
           localStorage.setItem(DC_KEY, JSON.stringify(dcRegister)); localStorage.setItem(GST_LEDGER_KEY, JSON.stringify(gstLedger));
           localStorage.setItem(WEAVER_LEDGER_KEY, JSON.stringify(weaverLedger)); localStorage.setItem(YARN_LEDGER_KEY, JSON.stringify(yarnLedger));
           localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(auditLog)); localStorage.setItem(RECYCLE_BIN_KEY, JSON.stringify(recycleBin));
-          localStorage.setItem(AMT_RECEIPTS_KEY, JSON.stringify(amtReceipts)); localStorage.setItem(AMT_ALLOC_KEY, JSON.stringify(amtAllocations));
-          localStorage.setItem(AMT_P3_KEY, JSON.stringify(amtP3Entries));
+          localStorage.setItem(AMT_RECEIPTS_KEY, JSON.stringify(amtReceipts)); localStorage.setItem(AMT_ADVANCE_KEY, JSON.stringify(amtAdvances));
+          localStorage.setItem(AMT_ALLOC_KEY, JSON.stringify(amtAllocations)); localStorage.setItem(AMT_P3_KEY, JSON.stringify(amtP3Entries));
           localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
         } catch (_) {}
       }
@@ -1555,18 +1470,7 @@
       function setQueue(q) { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q.slice(-1))); } catch (_) {} updateQueueBadge(); }
       function updateQueueBadge() { const el = document.getElementById("queueBadgeText"); if (el) el.textContent = `Queue: ${getQueue().length}`; }
       async function flushOfflineQueue() { const q = getQueue(); if (!q.length || !navigator.onLine || typeof window.gkCloudSave !== "function" || isCloudSaving) return; isCloudSaving = true; try { const ok = await window.gkCloudSave(q[q.length - 1]); if (ok !== false) setQueue([]); } finally { isCloudSaving = false; } }
-      function saveAll() {
-        persistLocal();
-        clearTimeout(autoSaveTimer);
-        autoSaveTimer = setTimeout(async () => {
-          if (isCloudSaving) return;
-          const snap = buildDbSnapshot();
-          if (!navigator.onLine || typeof window.gkCloudSave !== "function") { setQueue([snap]); return; }
-          isCloudSaving = true;
-          try { const ok = await window.gkCloudSave(snap); if (ok === false) setQueue([snap]); else setQueue([]); }
-          finally { isCloudSaving = false; }
-        }, 1400);
-      }
+      function saveAll() { persistLocal(); clearTimeout(autoSaveTimer); autoSaveTimer = setTimeout(async () => { if (isCloudSaving) return; const snap = buildDbSnapshot(); if (!navigator.onLine || typeof window.gkCloudSave !== "function") { setQueue([snap]); return; } isCloudSaving = true; try { const ok = await window.gkCloudSave(snap); if (ok === false) setQueue([snap]); else setQueue([]); } finally { isCloudSaving = false; } }, 1400); }
       window.addEventListener("online", flushOfflineQueue);
 
       function applyThemePrefs() { document.documentElement.setAttribute("data-theme", prefs.theme); document.documentElement.setAttribute("data-contrast", prefs.contrast); applyRolePermissions(); applyDateFirstToAllTables(); }
@@ -1589,7 +1493,6 @@
         syncBottomNav(map[id] || "home");
       }
 
-      // ===== AMOUNT ENTRY (PAGE 1, PAGE 2 & PAGE 3) =====
       function getAllocatedForReceipt(receiptId) { return amtAllocations.filter(a => a.receiptId === receiptId).reduce((sum, a) => sum + (Number(a.credited) || 0), 0); }
       function getLoomInvoiceAmount(loom) {
         if (!loom) return 0;
@@ -1597,6 +1500,23 @@
         if (typeof loom.pendingInvoiceOverride === "number") return Math.max(0, loom.pendingInvoiceOverride);
         return Math.max(0, Number(t.totalNetWage) || 0);
       }
+
+      function syncReceiptTypeFields() {
+        const type = document.getElementById("rcptAmountType").value;
+        const isAdv = type === "advance";
+        document.getElementById("rcptWagesDateWrap").classList.toggle("hidden", isAdv);
+        document.getElementById("rcptWagesFields").classList.toggle("hidden", isAdv);
+        document.getElementById("rcptAdvanceFields").classList.toggle("hidden", !isAdv);
+        document.getElementById("rcptDate").required = !isAdv;
+        document.getElementById("rcptAmount").required = !isAdv;
+        document.getElementById("advDate").required = isAdv;
+        document.getElementById("advLoomNo").required = isAdv;
+        document.getElementById("advAmount").required = isAdv;
+        if (isAdv && !document.getElementById("advDate").value) {
+          document.getElementById("advDate").value = document.getElementById("rcptDate").value || todayISO();
+        }
+      }
+
       function updateAmountStatementHeaders() {
         const shopLabel = shop.name || "GK Textiles";
         const todayText = `Date: ${formatDateDMY(todayISO())}`;
@@ -1606,7 +1526,8 @@
         if (p1Strip) {
           const totalRcpt = amtReceipts.reduce((s, r) => s + (Number(r.amount) || 0), 0);
           const totalAlloc = amtReceipts.reduce((s, r) => s + getAllocatedForReceipt(r.id), 0);
-          p1Strip.innerHTML = `<div class="sum-box"><div class="sum-box-label">Receipts</div><div class="sum-box-val">${formatNumIN(amtReceipts.length)}</div></div><div class="sum-box"><div class="sum-box-label">Total Received</div><div class="sum-box-val">${formatINR(totalRcpt)}</div></div><div class="sum-box"><div class="sum-box-label">Allocated</div><div class="sum-box-val">${formatINR(totalAlloc)}</div></div><div class="sum-box"><div class="sum-box-label">Unallocated</div><div class="sum-box-val">${formatINR(totalRcpt - totalAlloc)}</div></div>`;
+          const totalAdv = amtAdvances.reduce((s, a) => s + (Number(a.amount) || 0), 0);
+          p1Strip.innerHTML = `<div class="sum-box"><div class="sum-box-label">Receipts</div><div class="sum-box-val">${formatNumIN(amtReceipts.length)}</div></div><div class="sum-box"><div class="sum-box-label">Wages Total</div><div class="sum-box-val">${formatINR(totalRcpt)}</div></div><div class="sum-box"><div class="sum-box-label">Advance Total</div><div class="sum-box-val">${formatINR(totalAdv)}</div></div><div class="sum-box"><div class="sum-box-label">Unallocated</div><div class="sum-box-val">${formatINR(totalRcpt - totalAlloc)}</div></div>`;
         }
 
         const p2Shop = document.getElementById("amtP2ShopTitle"), p2Date = document.getElementById("amtP2DateLabel"), p2Strip = document.getElementById("amtP2SummaryStrip");
@@ -1639,8 +1560,11 @@
         document.getElementById("amtPage2Panel").classList.toggle("hidden", tab !== "page2");
         document.getElementById("amtPage3Panel").classList.toggle("hidden", tab !== "page3");
         document.getElementById("rcptDate").value = todayISO();
+        document.getElementById("advDate").value = todayISO();
         document.getElementById("p3Date").value = todayISO();
+        syncReceiptTypeFields();
         renderReceiptsTable();
+        renderAdvancePaymentsTable();
         if (tab === "page2") { populateAllocSelectors(); runAutoSplit(false); renderSavedAllocationsTable(); }
         if (tab === "page3") { syncP3TypeFields(); renderPage3(); }
         updateAmountStatementHeaders();
@@ -1648,13 +1572,22 @@
 
       function renderReceiptsTable() {
         const tb = document.getElementById("receiptsTableBody");
-        if (!amtReceipts.length) { tb.innerHTML = `<tr><td colspan="6">No receipts recorded yet.</td></tr>`; updateAmountStatementHeaders(); return; }
+        if (!amtReceipts.length) { tb.innerHTML = `<tr><td colspan="6">No wages receipts recorded yet.</td></tr>`; updateAmountStatementHeaders(); return; }
         tb.innerHTML = amtReceipts.map(r => {
           const alloc = getAllocatedForReceipt(r.id), unalloc = (Number(r.amount) || 0) - alloc;
           return `<tr><td>${formatDateDMY(r.date)}</td><td><span class="badge">${r.method}</span></td><td><strong>${formatINR(r.amount)}</strong></td><td>${formatINR(alloc)}</td><td class="${unalloc < 0 ? "pool-warn" : ""}">${formatINR(unalloc)}</td><td class="no-pdf"><button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;" data-alloc-rcpt="${r.id}">Allocate</button> <button type="button" class="btn-red owner-only" data-del-rcpt="${r.id}">✕</button></td></tr>`;
         }).join("");
         tb.querySelectorAll("[data-alloc-rcpt]").forEach(btn => btn.addEventListener("click", () => { openAmountEntry("page2"); document.getElementById("allocReceiptSelect").value = btn.dataset.allocRcpt; manualOverrides = {}; draftCredits = {}; runAutoSplit(true); }));
         tb.querySelectorAll("[data-del-rcpt]").forEach(btn => btn.addEventListener("click", () => { if (!requireOwner("Owner PIN is required to delete a receipt.")) return; amtReceipts = amtReceipts.filter(x => x.id !== btn.dataset.delRcpt); recordAudit("Amount Entry", "Delete Receipt", btn.dataset.delRcpt); saveAll(); renderReceiptsTable(); }));
+        applyRolePermissions(); moveDateFirstInTable(tb.closest("table")); updateAmountStatementHeaders();
+      }
+
+      function renderAdvancePaymentsTable() {
+        const tb = document.getElementById("advancePaymentsTableBody");
+        if (!tb) return;
+        if (!amtAdvances.length) { tb.innerHTML = `<tr><td colspan="5">No advance payments recorded yet.</td></tr>`; updateAmountStatementHeaders(); return; }
+        tb.innerHTML = amtAdvances.map(a => `<tr><td>${formatDateDMY(a.date)}</td><td><strong>${a.loomNo}</strong></td><td><span class="badge">${a.paymentPrefer}</span></td><td><strong>${formatINR(a.amount)}</strong></td><td class="no-pdf"><button type="button" class="btn-red owner-only" data-del-adv="${a.id}">✕</button></td></tr>`).join("");
+        tb.querySelectorAll("[data-del-adv]").forEach(btn => btn.addEventListener("click", () => { if (!requireOwner("Owner PIN is required to delete an advance payment.")) return; amtAdvances = amtAdvances.filter(x => x.id !== btn.dataset.delAdv); recordAudit("Amount Entry", "Delete Advance", btn.dataset.delAdv); saveAll(); renderAdvancePaymentsTable(); }));
         applyRolePermissions(); moveDateFirstInTable(tb.closest("table")); updateAmountStatementHeaders();
       }
 
@@ -1736,137 +1669,37 @@
         applyRolePermissions(); moveDateFirstInTable(tb.closest("table")); updateAmountStatementHeaders();
       }
 
-      function syncP3TypeFields() {
-        const t = document.getElementById("p3Type").value;
-        document.getElementById("p3TransportFields").classList.toggle("hidden", t !== "transport");
-        document.getElementById("p3WarpAniFields").classList.toggle("hidden", t !== "warp_ani");
-        document.getElementById("p3LocalJarigaiFields").classList.toggle("hidden", t !== "local_jarigai");
-        recalcP3Totals();
-      }
-      function recalcP3Totals() {
-        const waTotal = (+document.getElementById("p3WaWarps").value || 0) * (+document.getElementById("p3WaRate").value || 0);
-        const ljTotal = (+document.getElementById("p3LjKg").value || 0) * (+document.getElementById("p3LjRate").value || 0);
-        document.getElementById("p3WaTotal").value = waTotal.toFixed(2);
-        document.getElementById("p3LjTotal").value = ljTotal.toFixed(2);
-      }
-      function resetP3Form() {
-        editingP3Id = null;
-        document.getElementById("p3Date").value = todayISO();
-        document.getElementById("p3Type").value = "transport";
-        document.getElementById("p3Status").value = "Pending";
-        document.getElementById("p3TrWarps").value = 0; document.getElementById("p3TrYarn").value = 0; document.getElementById("p3TrJarigai").value = 0; document.getElementById("p3TrAmount").value = 0;
-        document.getElementById("p3WaWarps").value = 0; document.getElementById("p3WaRate").value = 0; document.getElementById("p3WaTotal").value = "0.00";
-        document.getElementById("p3LjKg").value = 0; document.getElementById("p3LjRate").value = 0; document.getElementById("p3LjTotal").value = "0.00";
-        document.getElementById("p3SubmitBtn").textContent = "+ Save Entry";
-        document.getElementById("p3CancelEditBtn").classList.add("hidden");
-        syncP3TypeFields();
-      }
+      function syncP3TypeFields() { const t = document.getElementById("p3Type").value; document.getElementById("p3TransportFields").classList.toggle("hidden", t !== "transport"); document.getElementById("p3WarpAniFields").classList.toggle("hidden", t !== "warp_ani"); document.getElementById("p3LocalJarigaiFields").classList.toggle("hidden", t !== "local_jarigai"); recalcP3Totals(); }
+      function recalcP3Totals() { document.getElementById("p3WaTotal").value = ((+document.getElementById("p3WaWarps").value || 0) * (+document.getElementById("p3WaRate").value || 0)).toFixed(2); document.getElementById("p3LjTotal").value = ((+document.getElementById("p3LjKg").value || 0) * (+document.getElementById("p3LjRate").value || 0)).toFixed(2); }
+      function resetP3Form() { editingP3Id = null; document.getElementById("p3Date").value = todayISO(); document.getElementById("p3Type").value = "transport"; document.getElementById("p3Status").value = "Pending"; document.getElementById("p3TrWarps").value = 0; document.getElementById("p3TrYarn").value = 0; document.getElementById("p3TrJarigai").value = 0; document.getElementById("p3TrAmount").value = 0; document.getElementById("p3WaWarps").value = 0; document.getElementById("p3WaRate").value = 0; document.getElementById("p3WaTotal").value = "0.00"; document.getElementById("p3LjKg").value = 0; document.getElementById("p3LjRate").value = 0; document.getElementById("p3LjTotal").value = "0.00"; document.getElementById("p3SubmitBtn").textContent = "+ Save Entry"; document.getElementById("p3CancelEditBtn").classList.add("hidden"); syncP3TypeFields(); }
       function startEditP3(id) {
-        const row = amtP3Entries.find(x => x.id === id); if (!row) return;
-        editingP3Id = row.id;
-        document.getElementById("p3Date").value = parseToISO(row.date) || todayISO();
-        document.getElementById("p3Type").value = row.type;
-        document.getElementById("p3Status").value = row.status || "Pending";
-        if (row.type === "transport") {
-          document.getElementById("p3TrWarps").value = row.warps || 0;
-          document.getElementById("p3TrYarn").value = row.yarnKg || 0;
-          document.getElementById("p3TrJarigai").value = row.jarigaiKg || 0;
-          document.getElementById("p3TrAmount").value = row.amount || 0;
-        } else if (row.type === "warp_ani") {
-          document.getElementById("p3WaWarps").value = row.warps || 0;
-          document.getElementById("p3WaRate").value = row.rate || 0;
-        } else {
-          document.getElementById("p3LjKg").value = row.kg || 0;
-          document.getElementById("p3LjRate").value = row.rate || 0;
-        }
-        document.getElementById("p3SubmitBtn").textContent = "💾 Update Entry";
-        document.getElementById("p3CancelEditBtn").classList.remove("hidden");
-        syncP3TypeFields();
-        document.getElementById("p3ExpenseForm").scrollIntoView({ behavior: "smooth" });
+        const row = amtP3Entries.find(x => x.id === id); if (!row) return; editingP3Id = row.id; document.getElementById("p3Date").value = parseToISO(row.date) || todayISO(); document.getElementById("p3Type").value = row.type; document.getElementById("p3Status").value = row.status || "Pending";
+        if (row.type === "transport") { document.getElementById("p3TrWarps").value = row.warps || 0; document.getElementById("p3TrYarn").value = row.yarnKg || 0; document.getElementById("p3TrJarigai").value = row.jarigaiKg || 0; document.getElementById("p3TrAmount").value = row.amount || 0; }
+        else if (row.type === "warp_ani") { document.getElementById("p3WaWarps").value = row.warps || 0; document.getElementById("p3WaRate").value = row.rate || 0; }
+        else { document.getElementById("p3LjKg").value = row.kg || 0; document.getElementById("p3LjRate").value = row.rate || 0; }
+        document.getElementById("p3SubmitBtn").textContent = "💾 Update Entry"; document.getElementById("p3CancelEditBtn").classList.remove("hidden"); syncP3TypeFields(); document.getElementById("p3ExpenseForm").scrollIntoView({ behavior: "smooth" });
       }
-      function toggleP3Status(id) {
-        const row = amtP3Entries.find(x => x.id === id); if (!row) return;
-        row.status = row.status === "Paid" ? "Pending" : "Paid";
-        recordAudit("Amount Entry P3", "Status Toggle", `${row.type} (${formatDateDMY(row.date)}) → ${row.status}`);
-        saveAll(); renderPage3();
-      }
-      function deleteP3Entry(id) {
-        if (!requireOwner("Owner PIN is required to delete an expense.")) return;
-        const target = amtP3Entries.find(x => x.id === id);
-        if (target) moveToRecycleBin("AMT_P3", `Page 3 ${target.type} (${formatDateDMY(target.date)}) ₹${(+target.amount||0).toFixed(2)}`, target);
-        amtP3Entries = amtP3Entries.filter(x => x.id !== id);
-        if (editingP3Id === id) resetP3Form();
-        recordAudit("Amount Entry P3", "Soft Delete", target?.type || id);
-        saveAll(); renderPage3();
-      }
+      function toggleP3Status(id) { const row = amtP3Entries.find(x => x.id === id); if (!row) return; row.status = row.status === "Paid" ? "Pending" : "Paid"; recordAudit("Amount Entry P3", "Status Toggle", `${row.type} (${formatDateDMY(row.date)}) → ${row.status}`); saveAll(); renderPage3(); }
+      function deleteP3Entry(id) { if (!requireOwner("Owner PIN is required to delete an expense.")) return; const target = amtP3Entries.find(x => x.id === id); if (target) moveToRecycleBin("AMT_P3", `Page 3 ${target.type} (${formatDateDMY(target.date)}) ₹${(+target.amount||0).toFixed(2)}`, target); amtP3Entries = amtP3Entries.filter(x => x.id !== id); if (editingP3Id === id) resetP3Form(); recordAudit("Amount Entry P3", "Soft Delete", target?.type || id); saveAll(); renderPage3(); }
       function renderPage3() {
         updateAmountStatementHeaders();
-        const trRows = amtP3Entries.filter(x => x.type === "transport");
-        const waRows = amtP3Entries.filter(x => x.type === "warp_ani");
-        const ljRows = amtP3Entries.filter(x => x.type === "local_jarigai");
-
+        const trRows = amtP3Entries.filter(x => x.type === "transport"), waRows = amtP3Entries.filter(x => x.type === "warp_ani"), ljRows = amtP3Entries.filter(x => x.type === "local_jarigai");
         const actCell = (id) => `<td class="no-pdf"><button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;" data-p3-edit="${id}">✏️ Edit</button> <button type="button" class="btn-red owner-only" data-p3-del="${id}">✕</button></td>`;
-        const stBtn = (row) => `<button type="button" class="status-badge ${row.status === "Paid" ? "status-ok" : "status-pending"}" data-p3-status="${row.id}" title="Click to toggle">${row.status || "Pending"}</button>`;
-
-        const tbTr = document.getElementById("p3TransportBody");
-        tbTr.innerHTML = trRows.length ? trRows.map(r => `<tr><td>${formatDateDMY(r.date)}</td><td>${formatNumIN(r.warps)}</td><td>${formatNumIN(r.yarnKg, 3)}</td><td>${formatNumIN(r.jarigaiKg, 3)}</td><td><strong>${formatINR(r.amount)}</strong></td><td>${stBtn(r)}</td>${actCell(r.id)}</tr>`).join("") : `<tr><td colspan="7">No transport entries.</td></tr>`;
-
-        const tbWa = document.getElementById("p3WarpAniBody");
-        tbWa.innerHTML = waRows.length ? waRows.map(r => `<tr><td>${formatDateDMY(r.date)}</td><td>${formatNumIN(r.warps)}</td><td>${formatINR(r.rate)}</td><td><strong>${formatINR(r.amount)}</strong></td><td>${stBtn(r)}</td>${actCell(r.id)}</tr>`).join("") : `<tr><td colspan="6">No warp ani entries.</td></tr>`;
-
-        const tbLj = document.getElementById("p3LocalJarigaiBody");
-        tbLj.innerHTML = ljRows.length ? ljRows.map(r => `<tr><td>${formatDateDMY(r.date)}</td><td>${formatNumIN(r.kg, 3)}</td><td>${formatINR(r.rate)}</td><td><strong>${formatINR(r.amount)}</strong></td><td>${stBtn(r)}</td>${actCell(r.id)}</tr>`).join("") : `<tr><td colspan="6">No local jarigai entries.</td></tr>`;
-
+        const stBtn = (row) => `<button type="button" class="status-badge ${row.status === "Paid" ? "status-ok" : "status-pending"}" data-p3-status="${row.id}">${row.status || "Pending"}</button>`;
+        const tbTr = document.getElementById("p3TransportBody"); tbTr.innerHTML = trRows.length ? trRows.map(r => `<tr><td>${formatDateDMY(r.date)}</td><td>${formatNumIN(r.warps)}</td><td>${formatNumIN(r.yarnKg, 3)}</td><td>${formatNumIN(r.jarigaiKg, 3)}</td><td><strong>${formatINR(r.amount)}</strong></td><td>${stBtn(r)}</td>${actCell(r.id)}</tr>`).join("") : `<tr><td colspan="7">No transport entries.</td></tr>`;
+        const tbWa = document.getElementById("p3WarpAniBody"); tbWa.innerHTML = waRows.length ? waRows.map(r => `<tr><td>${formatDateDMY(r.date)}</td><td>${formatNumIN(r.warps)}</td><td>${formatINR(r.rate)}</td><td><strong>${formatINR(r.amount)}</strong></td><td>${stBtn(r)}</td>${actCell(r.id)}</tr>`).join("") : `<tr><td colspan="6">No warp ani entries.</td></tr>`;
+        const tbLj = document.getElementById("p3LocalJarigaiBody"); tbLj.innerHTML = ljRows.length ? ljRows.map(r => `<tr><td>${formatDateDMY(r.date)}</td><td>${formatNumIN(r.kg, 3)}</td><td>${formatINR(r.rate)}</td><td><strong>${formatINR(r.amount)}</strong></td><td>${stBtn(r)}</td>${actCell(r.id)}</tr>`).join("") : `<tr><td colspan="6">No local jarigai entries.</td></tr>`;
         const byDate = new Map();
-        amtP3Entries.forEach(r => {
-          const iso = parseToISO(r.date) || r.date;
-          if (!byDate.has(iso)) byDate.set(iso, { iso, date: r.date, items: [], ids: [], total: 0, allPaid: true });
-          const g = byDate.get(iso);
-          const desc = r.type === "transport" ? `Transport (${r.warps || 0} warp)` : (r.type === "warp_ani" ? `Warp Ani (${r.warps || 0} warp)` : `Local Jarigai (${formatNumIN(r.kg, 3)} kg)`);
-          g.items.push(`${desc}: ${formatINR(r.amount)}`);
-          g.ids.push(r.id);
-          g.total += Number(r.amount) || 0;
-          if (r.status !== "Paid") g.allPaid = false;
-        });
+        amtP3Entries.forEach(r => { const iso = parseToISO(r.date) || r.date; if (!byDate.has(iso)) byDate.set(iso, { iso, date: r.date, items: [], ids: [], total: 0, allPaid: true }); const g = byDate.get(iso); const desc = r.type === "transport" ? `Transport (${r.warps || 0} warp)` : (r.type === "warp_ani" ? `Warp Ani (${r.warps || 0} warp)` : `Local Jarigai (${formatNumIN(r.kg, 3)} kg)`); g.items.push(`${desc}: ${formatINR(r.amount)}`); g.ids.push(r.id); g.total += Number(r.amount) || 0; if (r.status !== "Paid") g.allPaid = false; });
         const combGroups = Array.from(byDate.values()).sort((a, b) => b.iso.localeCompare(a.iso));
-        const tbCb = document.getElementById("p3CombinedBody");
-        tbCb.innerHTML = combGroups.length ? combGroups.map(g => {
-          const firstId = g.ids[0];
-          const stClass = g.allPaid ? "status-ok" : "status-pending";
-          const stLabel = g.allPaid ? "Paid" : "Pending";
-          return `<tr><td>${formatDateDMY(g.date)}</td><td style="text-align:left; white-space:normal;">${g.items.join(" + ")}</td><td><strong>${formatINR(g.total)}</strong></td><td><button type="button" class="status-badge ${stClass}" data-p3-comb-toggle="${g.iso}">${stLabel}</button></td><td class="no-pdf"><button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;" data-p3-edit="${firstId}">✏️ Edit</button> <button type="button" class="btn-red owner-only" data-p3-del="${firstId}">✕</button></td></tr>`;
-        }).join("") : `<tr><td colspan="5">No entries for combined statement.</td></tr>`;
-
-        const pendingRows = amtP3Entries.filter(x => x.status !== "Paid");
-        const tbPd = document.getElementById("p3PendingBody");
-        if (tbPd) {
-          const pendingTotal = pendingRows.reduce((s, r) => s + (Number(r.amount) || 0), 0);
-          tbPd.innerHTML = pendingRows.length
-            ? pendingRows.map(r => {
-                const cat = r.type === "transport" ? "Transport" : (r.type === "warp_ani" ? "Warp Ani" : "Local Jarigai");
-                const details = r.type === "transport"
-                  ? `${r.warps || 0} warps • Yarn ${formatNumIN(r.yarnKg, 3)} kg • Jarigai ${formatNumIN(r.jarigaiKg, 3)} kg`
-                  : (r.type === "warp_ani" ? `${r.warps || 0} warps × ${formatINR(r.rate)}` : `${formatNumIN(r.kg, 3)} kg × ${formatINR(r.rate)}`);
-                return `<tr><td>${formatDateDMY(r.date)}</td><td><span class="badge">${cat}</span></td><td style="text-align:left; white-space:normal;">${details}</td><td><strong>${formatINR(r.amount)}</strong></td><td>${stBtn(r)}</td>${actCell(r.id)}</tr>`;
-              }).join("") + `<tr><td colspan="3" style="text-align:right;"><strong>Total Pending Amount</strong></td><td><strong>${formatINR(pendingTotal)}</strong></td><td colspan="2"></td></tr>`
-            : `<tr><td colspan="6">No pending amount details.</td></tr>`;
-        }
-
+        const tbCb = document.getElementById("p3CombinedBody"); tbCb.innerHTML = combGroups.length ? combGroups.map(g => `<tr><td>${formatDateDMY(g.date)}</td><td style="text-align:left; white-space:normal;">${g.items.join(" + ")}</td><td><strong>${formatINR(g.total)}</strong></td><td><button type="button" class="status-badge ${g.allPaid ? "status-ok" : "status-pending"}" data-p3-comb-toggle="${g.iso}">${g.allPaid ? "Paid" : "Pending"}</button></td><td class="no-pdf"><button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;" data-p3-edit="${g.ids[0]}">✏️ Edit</button> <button type="button" class="btn-red owner-only" data-p3-del="${g.ids[0]}">✕</button></td></tr>`).join("") : `<tr><td colspan="5">No entries for combined statement.</td></tr>`;
+        const pendingRows = amtP3Entries.filter(x => x.status !== "Paid"), tbPd = document.getElementById("p3PendingBody");
+        if (tbPd) { const pendingTotal = pendingRows.reduce((s, r) => s + (Number(r.amount) || 0), 0); tbPd.innerHTML = pendingRows.length ? pendingRows.map(r => { const cat = r.type === "transport" ? "Transport" : (r.type === "warp_ani" ? "Warp Ani" : "Local Jarigai"); const details = r.type === "transport" ? `${r.warps || 0} warps • Yarn ${formatNumIN(r.yarnKg, 3)} kg • Jarigai ${formatNumIN(r.jarigaiKg, 3)} kg` : (r.type === "warp_ani" ? `${r.warps || 0} warps × ${formatINR(r.rate)}` : `${formatNumIN(r.kg, 3)} kg × ${formatINR(r.rate)}`); return `<tr><td>${formatDateDMY(r.date)}</td><td><span class="badge">${cat}</span></td><td style="text-align:left; white-space:normal;">${details}</td><td><strong>${formatINR(r.amount)}</strong></td><td>${stBtn(r)}</td>${actCell(r.id)}</tr>`; }).join("") + `<tr><td colspan="3" style="text-align:right;"><strong>Total Pending Amount</strong></td><td><strong>${formatINR(pendingTotal)}</strong></td><td colspan="2"></td></tr>` : `<tr><td colspan="6">No pending amount details.</td></tr>`; }
         document.querySelectorAll("#amtPage3Panel [data-p3-edit]").forEach(b => b.addEventListener("click", () => startEditP3(b.dataset.p3Edit)));
         document.querySelectorAll("#amtPage3Panel [data-p3-del]").forEach(b => b.addEventListener("click", () => deleteP3Entry(b.dataset.p3Del)));
         document.querySelectorAll("#amtPage3Panel [data-p3-status]").forEach(b => b.addEventListener("click", () => toggleP3Status(b.dataset.p3Status)));
-        document.querySelectorAll("#amtPage3Panel [data-p3-comb-toggle]").forEach(b => b.addEventListener("click", () => {
-          const iso = b.dataset.p3CombToggle;
-          const matching = amtP3Entries.filter(x => (parseToISO(x.date) || x.date) === iso);
-          if (!matching.length) return;
-          const nextStatus = matching.every(x => x.status === "Paid") ? "Pending" : "Paid";
-          matching.forEach(x => { x.status = nextStatus; });
-          recordAudit("Amount Entry P3", "Date Status Toggle", `${formatDateDMY(iso)} → ${nextStatus}`);
-          saveAll(); renderPage3();
-        }));
-
-        applyRolePermissions();
-        [tbTr, tbWa, tbLj, tbCb, tbPd].filter(Boolean).forEach(tb => moveDateFirstInTable(tb.closest("table")));
+        document.querySelectorAll("#amtPage3Panel [data-p3-comb-toggle]").forEach(b => b.addEventListener("click", () => { const iso = b.dataset.p3CombToggle; const matching = amtP3Entries.filter(x => (parseToISO(x.date) || x.date) === iso); if (!matching.length) return; const nextStatus = matching.every(x => x.status === "Paid") ? "Pending" : "Paid"; matching.forEach(x => { x.status = nextStatus; }); recordAudit("Amount Entry P3", "Date Status Toggle", `${formatDateDMY(iso)} → ${nextStatus}`); saveAll(); renderPage3(); }));
+        applyRolePermissions(); [tbTr, tbWa, tbLj, tbCb, tbPd].filter(Boolean).forEach(tb => moveDateFirstInTable(tb.closest("table")));
       }
 
       document.getElementById("btnAmtPdfView").addEventListener("click", () => {
@@ -1875,11 +1708,11 @@
         else if (activeAmtTab === "page2") openDedicatedPrintPreview("amtPage2PrintArea", "Amount Entry — Loom Allocations Statement", `Amount_Allocations_${todayISO()}.pdf`, "", "statement");
         else openDedicatedPrintPreview("amtPage3PrintArea", "Amount Entry — Master Weaver Expenses Statement", `Amount_Expenses_P3_${todayISO()}.pdf`, "", "statement");
       });
-
       document.getElementById("btnAmtCsvExport").addEventListener("click", () => {
         if (activeAmtTab === "page1") {
-          const rows = amtReceipts.map(r => { const alloc = getAllocatedForReceipt(r.id); return [formatDateDMY(r.date), r.method, (+r.amount || 0).toFixed(2), alloc.toFixed(2), ((+r.amount || 0) - alloc).toFixed(2)]; });
-          downloadCsvRows(["Date", "Method", "Amount", "Allocated", "Unallocated"], rows, `Amount_Receipts_${todayISO()}.csv`);
+          const rows = amtReceipts.map(r => { const alloc = getAllocatedForReceipt(r.id); return ["Wages", formatDateDMY(r.date), r.method, (+r.amount || 0).toFixed(2), alloc.toFixed(2), ((+r.amount || 0) - alloc).toFixed(2), ""]; });
+          const advRows = amtAdvances.map(a => ["Advance", formatDateDMY(a.date), a.paymentPrefer, (+a.amount || 0).toFixed(2), "", "", a.loomNo]);
+          downloadCsvRows(["Type", "Date", "Method", "Amount", "Allocated", "Unallocated", "LoomNo"], rows.concat(advRows), `Amount_Receipts_${todayISO()}.csv`);
         } else if (activeAmtTab === "page2") {
           const rows = amtAllocations.map(a => [formatDateDMY(a.date), a.weaverName, a.loomNo, (+a.invoiceAmount || 0).toFixed(2), (+a.credited || 0).toFixed(2), (+a.pending || 0).toFixed(2), (+a.excess || 0).toFixed(2)]);
           downloadCsvRows(["Date", "Weaver", "Loom", "Invoice", "Credited", "Pending", "Excess"], rows, `Amount_Allocations_${todayISO()}.csv`);
@@ -1915,20 +1748,22 @@
         return pages.join("");
       }
 
-      function applyPrintTemplateClass(tpl) { const sheet = document.getElementById("printSheetTarget"); sheet.classList.remove("tpl-landscape", "tpl-dc", "tpl-quick"); if (tpl === "weaver" || tpl === "statement") sheet.classList.add("tpl-landscape"); if (tpl === "dc") sheet.classList.add("tpl-dc"); if (tpl === "quick") sheet.classList.add("tpl-quick"); }
-      function autoFitPrintSheet() {
-        const scroll = document.getElementById("printPreviewScroll"), sheet = document.getElementById("printSheetTarget");
-        sheet.style.transform = "scale(1)"; sheet.style.marginBottom = "0px";
-        const scale = Math.min(1, Math.max(240, scroll.clientWidth - 28) / (sheet.offsetWidth || 1));
-        sheet.style.transform = `scale(${scale})`;
-        sheet.style.marginBottom = `${Math.max(0, (sheet.offsetHeight || 0) * scale - (sheet.offsetHeight || 0))}px`;
-      }
+      function applyPrintTemplateClass(tpl) { const sheet = document.getElementById("printSheetTarget"); sheet.classList.remove("tpl-landscape", "tpl-dc", "tpl-quick", "tpl-gst", "tpl-weaver", "tpl-statement"); if (tpl === "weaver" || tpl === "statement") sheet.classList.add("tpl-landscape"); if (tpl === "dc") sheet.classList.add("tpl-dc"); if (tpl === "quick") sheet.classList.add("tpl-quick"); if (tpl === "gst") sheet.classList.add("tpl-gst"); if (tpl === "weaver") sheet.classList.add("tpl-weaver"); if (tpl === "statement") sheet.classList.add("tpl-statement"); }
+      function autoFitPrintSheet() { const scroll = document.getElementById("printPreviewScroll"), sheet = document.getElementById("printSheetTarget"); sheet.style.transform = "scale(1)"; sheet.style.width = "100%"; sheet.style.marginBottom = "0px"; const avail = Math.max(240, scroll.clientWidth - 16); if ((sheet.offsetWidth || 1) > avail) { const scale = avail / sheet.offsetWidth; sheet.style.transform = `scale(${scale})`; sheet.style.width = `${100 / scale}%`; sheet.style.marginBottom = `${Math.max(0, (sheet.offsetHeight || 0) * scale - (sheet.offsetHeight || 0))}px`; } }
       function stripEditDeleteForPdf(container) {
         container.querySelectorAll(".no-pdf, .btn-add-item, .delete-row-btn").forEach(el => el.remove());
         container.querySelectorAll("table").forEach(tbl => {
           const hideIndexes = new Set();
-          tbl.querySelectorAll("thead tr").forEach(tr => { Array.from(tr.children).forEach((th, idx) => { const label = (th.textContent || "").trim().toLowerCase(); if (label === "edit" || label === "delete" || label.includes("edit / delete")) { hideIndexes.add(idx); th.remove(); } }); });
-          tbl.querySelectorAll("tbody tr, tfoot tr").forEach(tr => { Array.from(tr.children).forEach((td, idx) => { if (hideIndexes.has(idx) || td.querySelector("[data-edit-ledger], [data-del-ledger], [data-edit-row], [data-del-row], [data-p3-edit], [data-p3-del]")) td.remove(); }); });
+          tbl.querySelectorAll("thead tr").forEach(tr => { Array.from(tr.children).forEach((th, idx) => { const label = (th.textContent || "").trim().toLowerCase(); if (!label || label === "edit" || label === "delete" || label.includes("edit / delete") || label.includes("remove & edit")) { hideIndexes.add(idx); th.remove(); } }); });
+          tbl.querySelectorAll("tbody tr, tfoot tr").forEach(tr => { Array.from(tr.children).forEach((td, idx) => { if (hideIndexes.has(idx) || td.querySelector("[data-edit-ledger], [data-del-ledger], [data-edit-row], [data-del-row], [data-p3-edit], [data-p3-del], [data-del-adv]")) td.remove(); }); });
+          const headerCols = tbl.querySelector("thead tr")?.children.length || 0;
+          if (headerCols > 0) {
+            tbl.querySelectorAll("tbody tr").forEach(tr => {
+              const cells = Array.from(tr.children);
+              if (cells.length === 1 && cells[0].hasAttribute("colspan")) cells[0].setAttribute("colspan", String(headerCols));
+              while (tr.children.length > headerCols && tr.lastElementChild && !(tr.lastElementChild.textContent || "").trim()) tr.lastElementChild.remove();
+            });
+          }
           moveDateFirstInTable(tbl);
         });
       }
@@ -1942,9 +1777,9 @@
       async function downloadPdfFromElement(sourceId, fileName, template, statusBoxId) {
         const sheet = document.getElementById("printSheetTarget"); sheet.innerHTML = buildCleanPdfHtml(sourceId, template); applyPrintTemplateClass(template);
         if (typeof window.html2pdf !== "function") { openDedicatedPrintPreview(sourceId, fileName, fileName, statusBoxId, template); return; }
-        const prevT = sheet.style.transform, prevM = sheet.style.marginBottom; sheet.style.transform = "scale(1)"; sheet.style.marginBottom = "0px";
-        const pdfDoc = await html2pdf().set({ margin:6, filename:fileName, image:{type:"jpeg",quality:0.9}, html2canvas:{scale:1.4,useCORS:true,logging:false}, jsPDF:{unit:"mm",format:"a4",orientation:(template==="weaver"||template==="statement")?"landscape":"portrait"}, pagebreak:{mode:["css","legacy"]} }).from(sheet).toPdf().get("pdf");
-        sheet.style.transform = prevT; sheet.style.marginBottom = prevM;
+        const prevT = sheet.style.transform, prevW = sheet.style.width, prevM = sheet.style.marginBottom; sheet.style.transform = "scale(1)"; sheet.style.width = "100%"; sheet.style.marginBottom = "0px";
+        const pdfDoc = await html2pdf().set({ margin:4, filename:fileName, image:{type:"jpeg",quality:0.95}, html2canvas:{scale:1.5,useCORS:true,logging:false}, jsPDF:{unit:"mm",format:"a4",orientation:(template==="weaver"||template==="statement")?"landscape":"portrait"}, pagebreak:{mode:["css","legacy"]} }).from(sheet).toPdf().get("pdf");
+        sheet.style.transform = prevT; sheet.style.width = prevW; sheet.style.marginBottom = prevM;
         const a = document.createElement("a"); a.href = URL.createObjectURL(pdfDoc.output("blob")); a.download = fileName; a.click();
       }
       document.getElementById("printTemplateSelect").addEventListener("change", e => { applyPrintTemplateClass(e.target.value); autoFitPrintSheet(); });
@@ -1953,9 +1788,9 @@
       document.getElementById("btnConfirmDownloadPdf").addEventListener("click", async () => {
         const sheet = document.getElementById("printSheetTarget"), tpl = document.getElementById("printTemplateSelect").value;
         stripEditDeleteForPdf(sheet); if (typeof window.html2pdf !== "function") { window.print(); return; }
-        const prevT = sheet.style.transform, prevM = sheet.style.marginBottom; sheet.style.transform = "scale(1)"; sheet.style.marginBottom = "0px";
-        const pdfDoc = await html2pdf().set({ margin:6, filename:pendingPrintJob.fileName, image:{type:"jpeg",quality:0.9}, html2canvas:{scale:1.4,useCORS:true,logging:false}, jsPDF:{unit:"mm",format:"a4",orientation:(tpl==="weaver"||tpl==="statement")?"landscape":"portrait"}, pagebreak:{mode:["css","legacy"]} }).from(sheet).toPdf().get("pdf");
-        sheet.style.transform = prevT; sheet.style.marginBottom = prevM;
+        const prevT = sheet.style.transform, prevW = sheet.style.width, prevM = sheet.style.marginBottom; sheet.style.transform = "scale(1)"; sheet.style.width = "100%"; sheet.style.marginBottom = "0px";
+        const pdfDoc = await html2pdf().set({ margin:4, filename:pendingPrintJob.fileName, image:{type:"jpeg",quality:0.95}, html2canvas:{scale:1.5,useCORS:true,logging:false}, jsPDF:{unit:"mm",format:"a4",orientation:(tpl==="weaver"||tpl==="statement")?"landscape":"portrait"}, pagebreak:{mode:["css","legacy"]} }).from(sheet).toPdf().get("pdf");
+        sheet.style.transform = prevT; sheet.style.width = prevW; sheet.style.marginBottom = prevM;
         const a = document.createElement("a"); a.href = URL.createObjectURL(pdfDoc.output("blob")); a.download = pendingPrintJob.fileName; a.click();
       });
 
@@ -1983,148 +1818,70 @@
         const tb = document.getElementById("dcTableBody");
         tb.innerHTML = dcRegister.length ? dcRegister.map(d => `<tr><td><strong>${d.dcNo}</strong></td><td>${formatDateDMY(d.date)}</td><td>${d.party}</td><td>${d.type}</td><td>${d.item}</td><td>${formatNumIN(d.qty, 3)}</td><td>${d.linkedInvoiceNo ? `<span class="badge">Inv #${d.linkedInvoiceNo}</span>` : "-"}</td><td>${d.note||""}</td><td><span class="status-badge ${d.status==="Received"?"status-ok":"status-pending"}">${d.status}</span></td><td><button type="button" class="btn-teal" style="padding:4px 7px;font-size:11px;" data-toggle-dc="${d.id}">Toggle</button> <button type="button" class="btn-red owner-only" data-del-dc="${d.id}">✕</button></td></tr>`).join("") : `<tr><td colspan="10">No DC records found.</td></tr>`;
         tb.querySelectorAll("[data-toggle-dc]").forEach(b => b.addEventListener("click", () => { const item = dcRegister.find(x => String(x.id) === b.dataset.toggleDc); if (!item) return; item.status = item.status === "Pending" ? "Received" : "Pending"; recordAudit("DC Register", "Status Toggle", `DC #${item.dcNo} → ${item.status}`); saveAll(); renderDcRegister(); }));
-        tb.querySelectorAll("[data-del-dc]").forEach(b => b.addEventListener("click", () => {
-          if (!requireOwner("Owner PIN is required to delete a DC.")) return;
-          const target = dcRegister.find(x => String(x.id) === b.dataset.delDc);
-          if (target) moveToRecycleBin("DC", `DC #${target.dcNo} — ${target.party} (${target.item})`, target);
-          dcRegister = dcRegister.filter(x => String(x.id) !== b.dataset.delDc);
-          recordAudit("DC Register", "Soft Delete", `DC #${target?.dcNo || b.dataset.delDc}`); saveAll(); renderDcRegister();
-        }));
+        tb.querySelectorAll("[data-del-dc]").forEach(b => b.addEventListener("click", () => { if (!requireOwner("Owner PIN is required to delete a DC.")) return; const target = dcRegister.find(x => String(x.id) === b.dataset.delDc); if (target) moveToRecycleBin("DC", `DC #${target.dcNo} — ${target.party} (${target.item})`, target); dcRegister = dcRegister.filter(x => String(x.id) !== b.dataset.delDc); recordAudit("DC Register", "Soft Delete", `DC #${target?.dcNo || b.dataset.delDc}`); saveAll(); renderDcRegister(); }));
         applyRolePermissions(); moveDateFirstInTable(tb.closest("table"));
       }
-      document.getElementById("dcForm").addEventListener("submit", e => {
-        e.preventDefault();
-        const dcNo = document.getElementById("dcNoInput").value.trim(), linkedInvoiceNo = document.getElementById("dcLinkedInvInput").value.trim();
-        dcRegister.unshift({ id: Date.now(), dcNo, date: document.getElementById("dcDateInput").value, party: document.getElementById("dcPartyInput").value.trim(), type: document.getElementById("dcTypeInput").value, item: document.getElementById("dcItemInput").value.trim(), qty: +document.getElementById("dcQtyInput").value||0, linkedInvoiceNo, note: document.getElementById("dcNoteInput").value.trim(), status: document.getElementById("dcStatusInput").value });
-        localStorage.setItem(DC_NO_KEY, String((parseInt(dcNo,10)||1)+1));
-        recordAudit("DC Register", "Create", `DC #${dcNo}${linkedInvoiceNo ? ` (Linked Inv #${linkedInvoiceNo})` : ""}`);
-        document.getElementById("dcLinkedInvInput").value = ""; saveAll(); renderDcRegister();
-      });
+      document.getElementById("dcForm").addEventListener("submit", e => { e.preventDefault(); const dcNo = document.getElementById("dcNoInput").value.trim(), linkedInvoiceNo = document.getElementById("dcLinkedInvInput").value.trim(); dcRegister.unshift({ id: Date.now(), dcNo, date: document.getElementById("dcDateInput").value, party: document.getElementById("dcPartyInput").value.trim(), type: document.getElementById("dcTypeInput").value, item: document.getElementById("dcItemInput").value.trim(), qty: +document.getElementById("dcQtyInput").value||0, linkedInvoiceNo, note: document.getElementById("dcNoteInput").value.trim(), status: document.getElementById("dcStatusInput").value }); localStorage.setItem(DC_NO_KEY, String((parseInt(dcNo,10)||1)+1)); recordAudit("DC Register", "Create", `DC #${dcNo}${linkedInvoiceNo ? ` (Linked Inv #${linkedInvoiceNo})` : ""}`); document.getElementById("dcLinkedInvInput").value = ""; saveAll(); renderDcRegister(); });
 
-      function downloadCsvRows(headers, rows, filename) {
-        const csv = [headers].concat(rows).map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
-        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = filename; a.click();
-      }
+      function downloadCsvRows(headers, rows, filename) { const csv = [headers].concat(rows).map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = filename; a.click(); }
       function populateReportSelectors() {
-        const wSel = document.getElementById("repWeaverSelect"), prevW = wSel.value; wSel.innerHTML = weavers.map(w => `<option value="${w.id}">${w.name}</option>`).join(""); if (prevW && weavers.some(w => String(w.id) === prevW)) wSel.value = prevW;
-        const opts = []; weavers.forEach(w => getSortedLooms(w).forEach(l => opts.push({ value: `${w.id}::${l.id}`, label: `${w.name} — ${l.loomNo}` })));
+        const wSel = document.getElementById("repWeaverSelect"), prevW = wSel.value; wSel.innerHTML = `<option value="ALL">All Weavers</option>` + weavers.map(w => `<option value="${w.id}">${w.name}</option>`).join(""); if (prevW && (prevW === "ALL" || weavers.some(w => String(w.id) === prevW))) wSel.value = prevW;
+        const selectedWeaverId = wSel.value || "ALL", opts = []; weavers.forEach(w => { if (selectedWeaverId !== "ALL" && String(w.id) !== selectedWeaverId) return; getSortedLooms(w).forEach(l => opts.push({ value: `${w.id}::${l.id}`, label: `${w.name} — ${l.loomNo}` })); });
         renderMultiLoomDropdown({ menuId: "repLoomMultiMenu", labelId: "repLoomMultiLabel", options: opts, selected: multiLoomState.rep, onChange: renderReports });
       }
-      function matchesReportDate(dateStr, mode, monthVal, fyStart) {
-        const iso = parseToISO(dateStr);
-        if (mode === "all") return true; if (mode === "today") return iso === todayISO();
-        if (mode === "month") return !monthVal || iso.startsWith(monthVal);
-        if (mode === "fy") { const y = parseInt(fyStart, 10) || 2026; return iso >= `${y}-04-01` && iso <= `${y + 1}-03-31`; }
-        return true;
-      }
+      function matchesReportDate(dateStr, mode, monthVal, fyStart) { const iso = parseToISO(dateStr); if (mode === "all") return true; if (mode === "today") return iso === todayISO(); if (mode === "month") return !monthVal || iso.startsWith(monthVal); if (mode === "fy") { const y = parseInt(fyStart, 10) || 2026; return iso >= `${y}-04-01` && iso <= `${y + 1}-03-31`; } return true; }
       function renderReports() {
         showScreen("reportsScreen"); populateReportSelectors();
-        const mode = document.getElementById("repDataModeSelect").value || "all", m = document.getElementById("repMonthFilter").value || "", fyStart = document.getElementById("repFySelect").value || "2026", weaverFilter = document.getElementById("repWeaverSelect").value || "", rowsPerPage = Math.max(3, parseInt(document.getElementById("repRowsPerPage").value, 10) || 8);
-        document.getElementById("repMonthWrap").classList.toggle("hidden", mode !== "month"); document.getElementById("repFyWrap").classList.toggle("hidden", mode !== "fy"); document.getElementById("repWeaverFilterWrap").classList.toggle("hidden", activeReportTab !== "weaver");
+        const mode = document.getElementById("repDataModeSelect").value || "all", m = document.getElementById("repMonthFilter").value || "", fyStart = document.getElementById("repFySelect").value || "2026", weaverFilter = document.getElementById("repWeaverSelect").value || "ALL", rowsPerPage = Math.max(3, parseInt(document.getElementById("repRowsPerPage").value, 10) || 8);
+        document.getElementById("repMonthWrap").classList.toggle("hidden", mode !== "month"); document.getElementById("repFyWrap").classList.toggle("hidden", mode !== "fy"); document.getElementById("repWeaverFilterWrap").classList.remove("hidden");
         document.getElementById("tabRepMulti").classList.toggle("active-teal", activeReportTab === "multi"); document.getElementById("tabRepLoom").classList.toggle("active-teal", activeReportTab === "loom"); document.getElementById("tabRepWeaver").classList.toggle("active-teal", activeReportTab === "weaver");
-        document.getElementById("repShopName").textContent = shop.name || "GK Textiles";
-        document.getElementById("repPeriodLabel").textContent = mode === "all" ? "All Data" : (mode === "today" ? `Today: ${formatDateDMY(todayISO())}` : (mode === "fy" ? `FY ${fyStart}-${String(+fyStart+1).slice(-2)}` : (m ? `Month: ${m}` : "Month")));
-        document.getElementById("repGeneratedAt").textContent = `Date: ${formatDateDMY(todayISO())}`;
-        const container = document.getElementById("repPagesContainer"), strip = document.getElementById("repSummaryStrip"); currentReportCsvRows = [];
-        const items = [];
+        document.getElementById("repShopName").textContent = shop.name || "GK Textiles"; document.getElementById("repPeriodLabel").textContent = mode === "all" ? "All Data" : (mode === "today" ? `Today: ${formatDateDMY(todayISO())}` : (mode === "fy" ? `FY ${fyStart}-${String(+fyStart+1).slice(-2)}` : (m ? `Month: ${m}` : "Month"))); document.getElementById("repGeneratedAt").textContent = `Date: ${formatDateDMY(todayISO())}`;
+        const selectedWeaverObj = weaverFilter === "ALL" ? null : weavers.find(w => String(w.id) === String(weaverFilter));
+        document.getElementById("repWeaverCenterHeading").textContent = selectedWeaverObj ? `WEAVER: ${selectedWeaverObj.name}` : "WEAVER: All Weavers";
+        const container = document.getElementById("repPagesContainer"), strip = document.getElementById("repSummaryStrip"); currentReportCsvRows = []; const items = [];
         weavers.forEach(w => getSortedLooms(w).forEach(l => {
-          if (activeReportTab === "weaver" && String(w.id) !== weaverFilter) return;
-          if (multiLoomState.rep.length && !multiLoomState.rep.includes(`${w.id}::${l.id}`)) return;
+          if (weaverFilter !== "ALL" && String(w.id) !== weaverFilter) return; if (multiLoomState.rep.length && !multiLoomState.rep.includes(`${w.id}::${l.id}`)) return;
           const logs = (getWarp(l).logs||[]).filter(x => matchesReportDate(x.date, mode, m, fyStart));
-          if (activeReportTab === "multi") {
-            const wt = calcWarpTotals(getWarp(l)), pS = logs.reduce((s,x)=>s+(+x.sarees||0),0), pN = logs.reduce((s,x)=>s+(+(x.netWage??0)),0), adv = +l.advanceBalance||0;
-            const latestDate = logs[0]?.date ? formatDateDMY(logs[0].date) : "-";
-            items.push({ sarees: pS, adv, net: pN, html: `<tr><td>${latestDate}</td><td>${w.name}</td><td>${l.loomNo}</td><td>${formatNumIN(wt.balSarees)}</td><td>${formatNumIN(pS)}</td><td>${formatNumIN(wt.balYarn, 3)}</td><td>${formatINR(adv)}</td><td><strong>${formatINR(pN)}</strong></td></tr>` });
-            currentReportCsvRows.push([latestDate,w.name,l.loomNo,wt.balSarees,pS,wt.balYarn.toFixed(3),adv.toFixed(2),pN.toFixed(2)]);
-          } else {
-            logs.forEach(x => { const net = +(x.netWage ?? 0), sarees = +x.sarees||0; items.push({ sarees, net, html: `<tr><td>${formatDateDMY(x.date)}</td><td>${w.name}</td><td>${l.loomNo}</td><td>${formatNumIN(sarees)}</td><td>${formatNumIN(x.givenYarnKg, 3)}</td><td><strong>${formatINR(net)}</strong></td></tr>` }); currentReportCsvRows.push([formatDateDMY(x.date),w.name,l.loomNo,sarees,x.givenYarnKg,net.toFixed(2)]); });
-          }
+          if (activeReportTab === "multi") { const wt = calcWarpTotals(getWarp(l)), pS = logs.reduce((s,x)=>s+(+x.sarees||0),0), pN = logs.reduce((s,x)=>s+(+(x.netWage??0)),0), adv = +l.advanceBalance||0, latestDate = logs[0]?.date ? formatDateDMY(logs[0].date) : "-"; items.push({ sarees: pS, adv, net: pN, html: `<tr><td>${latestDate}</td><td>${l.loomNo}</td><td>${formatNumIN(wt.balSarees)}</td><td>${formatNumIN(pS)}</td><td>${formatNumIN(wt.balYarn, 3)}</td><td>${formatINR(adv)}</td><td><strong>${formatINR(pN)}</strong></td></tr>` }); currentReportCsvRows.push([latestDate,l.loomNo,wt.balSarees,pS,wt.balYarn.toFixed(3),adv.toFixed(2),pN.toFixed(2)]); }
+          else { logs.forEach(x => { const net = +(x.netWage ?? 0), sarees = +x.sarees||0; items.push({ sarees, net, html: `<tr><td>${formatDateDMY(x.date)}</td><td>${l.loomNo}</td><td>${formatNumIN(sarees)}</td><td>${formatNumIN(x.givenYarnKg, 3)}</td><td><strong>${formatINR(net)}</strong></td></tr>` }); currentReportCsvRows.push([formatDateDMY(x.date),l.loomNo,sarees,x.givenYarnKg,net.toFixed(2)]); }); }
         }));
         const sS = items.reduce((a,b)=>a+b.sarees,0), sN = items.reduce((a,b)=>a+b.net,0);
         strip.innerHTML = `<div class="sum-box"><div class="sum-box-label">Rows</div><div class="sum-box-val">${formatNumIN(items.length)}</div></div><div class="sum-box"><div class="sum-box-label">Sarees</div><div class="sum-box-val">${formatNumIN(sS)}</div></div><div class="sum-box"><div class="sum-box-label">Net Wage</div><div class="sum-box-val">${formatINR(sN)}</div></div><div class="sum-box"><div class="sum-box-label">Range</div><div class="sum-box-val">${mode.toUpperCase()}</div></div>`;
-        container.innerHTML = activeReportTab === "multi"
-          ? buildPaginatedTableHtml(["Date","Weaver","Loom","Warp Bal","Sarees","Yarn","Advance ₹","Net Wage"], items, rowsPerPage, chunk => `Page Total → Sarees: ${formatNumIN(chunk.reduce((a,b)=>a+b.sarees,0))} | Net: ${formatINR(chunk.reduce((a,b)=>a+b.net,0))}`)
-          : buildPaginatedTableHtml(["Date","Weaver","Loom","Sarees","Yarn","Net"], items, rowsPerPage, chunk => `Page Total → Sarees: ${formatNumIN(chunk.reduce((a,b)=>a+b.sarees,0))} | Net: ${formatINR(chunk.reduce((a,b)=>a+b.net,0))}`);
+        container.innerHTML = activeReportTab === "multi" ? buildPaginatedTableHtml(["Date","Loom","Warp Bal","Sarees","Yarn","Advance ₹","Net Wage"], items, rowsPerPage, chunk => `Page Total → Sarees: ${formatNumIN(chunk.reduce((a,b)=>a+b.sarees,0))} | Net: ${formatINR(chunk.reduce((a,b)=>a+b.net,0))}`) : buildPaginatedTableHtml(["Date","Loom","Sarees","Yarn","Net"], items, rowsPerPage, chunk => `Page Total → Sarees: ${formatNumIN(chunk.reduce((a,b)=>a+b.sarees,0))} | Net: ${formatINR(chunk.reduce((a,b)=>a+b.net,0))}`);
         container.querySelectorAll("table").forEach(moveDateFirstInTable);
       }
 
-      document.getElementById("btnExportGstr1Csv").addEventListener("click", () => {
-        const headers = ["GSTIN/UIN of Recipient","Receiver Name","Invoice Number","Invoice date","Invoice Value","Place Of Supply","Rate","Taxable Value","CGST Amount","SGST Amount"];
-        const rows = gstLedger.map(r => { const total = +r.invoiceAmount || 0, rate = +r.gstRate || 5, taxable = total / (1 + rate / 100), tax = total - taxable; return [r.buyerGstin || "", r.buyerName || "", r.invoiceNo, formatDateDMY(r.date), total.toFixed(2), "33-Tamil Nadu", rate, taxable.toFixed(2), (tax / 2).toFixed(2), (tax / 2).toFixed(2)]; });
-        downloadCsvRows(headers, rows, `GSTR1_B2B_${todayISO()}.csv`); recordAudit("Tax Export", "GSTR-1 CSV", `${rows.length} invoices`);
-      });
-      document.getElementById("btnExportTallyCsv").addEventListener("click", () => {
-        const headers = ["Date","Voucher Type","Voucher No","Party Ledger","Amount","Dr/Cr","Narration"], rows = [];
-        gstLedger.forEach(r => rows.push([formatDateDMY(r.date), "Sales", r.invoiceNo, r.buyerName || r.buyerGstin || "GST Customer", (+r.invoiceAmount||0).toFixed(2), "Dr", `GSTIN ${r.buyerGstin || "-"}`]));
-        weaverLedger.forEach(r => rows.push([formatDateDMY(r.date), "Journal", r.invoiceNo, `Weaver (${r.loomNo || "Loom"})`, (+r.invoiceAmount||0).toFixed(2), "Cr", "Weaver Wage Accrual"]));
-        downloadCsvRows(headers, rows, `Tally_Vouchers_${todayISO()}.csv`); recordAudit("Tax Export", "Tally CSV", `${rows.length} vouchers`);
-      });
+      document.getElementById("btnExportGstr1Csv").addEventListener("click", () => { const headers = ["GSTIN/UIN of Recipient","Receiver Name","Invoice Number","Invoice date","Invoice Value","Place Of Supply","Rate","Taxable Value","CGST Amount","SGST Amount"]; const rows = gstLedger.map(r => { const total = +r.invoiceAmount || 0, rate = +r.gstRate || 5, taxable = total / (1 + rate / 100), tax = total - taxable; return [r.buyerGstin || "", r.buyerName || "", r.invoiceNo, formatDateDMY(r.date), total.toFixed(2), "33-Tamil Nadu", rate, taxable.toFixed(2), (tax / 2).toFixed(2), (tax / 2).toFixed(2)]; }); downloadCsvRows(headers, rows, `GSTR1_B2B_${todayISO()}.csv`); recordAudit("Tax Export", "GSTR-1 CSV", `${rows.length} invoices`); });
+      document.getElementById("btnExportTallyCsv").addEventListener("click", () => { const headers = ["Date","Voucher Type","Voucher No","Party Ledger","Amount","Dr/Cr","Narration"], rows = []; gstLedger.forEach(r => rows.push([formatDateDMY(r.date), "Sales", r.invoiceNo, r.buyerName || r.buyerGstin || "GST Customer", (+r.invoiceAmount||0).toFixed(2), "Dr", `GSTIN ${r.buyerGstin || "-"}`])); weaverLedger.forEach(r => rows.push([formatDateDMY(r.date), "Journal", r.invoiceNo, `Weaver (${r.loomNo || "Loom"})`, (+r.invoiceAmount||0).toFixed(2), "Cr", "Weaver Wage Accrual"])); downloadCsvRows(headers, rows, `Tally_Vouchers_${todayISO()}.csv`); recordAudit("Tax Export", "Tally CSV", `${rows.length} vouchers`); });
 
       function getCreditedSum(r) { return (r.payments||[]).reduce((s,p)=>s+(+p.amount||0),0); }
       function computeCarryForwardRows(rows, type) { let cf = 0; return rows.map(r => { const inv = +r.invoiceAmount||0, paid = getCreditedSum(r), eff = paid + cf, diff = eff - inv; let bal = 0, st = "Pending", ok = false; if (diff >= 0) { bal = 0; cf = diff; st = type==="gst"?"Credited":"Paid"; ok = true; } else { bal = Math.abs(diff); cf = 0; } return { row:r, inv, paid, eff, bal, st, ok }; }); }
-      function findWeaverForLedgerRow(row) {
-        if (row.weaverId != null) { const byId = weavers.find(w => String(w.id) === String(row.weaverId)); if (byId) return byId; }
-        if (row.weaverName) { const byName = weavers.find(w => String(w.name || "").trim().toLowerCase() === String(row.weaverName || "").trim().toLowerCase()); if (byName) return byName; }
-        const inv = String(row.invoiceNo || "").toLowerCase();
-        return weavers.find(w => w.name && inv.includes(String(w.name).trim().toLowerCase())) || null;
-      }
-      function getWeaverLoomNetWage(weaver, loomNo, dateStr) {
-        if (!weaver) return 0;
-        const targetISO = parseToISO(dateStr), looms = getSortedLooms(weaver).filter(l => String(l.loomNo || "").trim().toLowerCase() === String(loomNo || "").trim().toLowerCase());
-        let net = 0;
-        looms.forEach(l => (l.warps || []).forEach(wp => (wp.logs || []).forEach(log => { if (!targetISO || parseToISO(log.date) === targetISO) net += +(log.netWage ?? ((+log.grossWage || 0) - (+log.deductAdv || 0) - (+log.midCash || 0))); })));
-        return Math.max(0, net);
-      }
+      function findWeaverForLedgerRow(row) { if (row.weaverId != null) { const byId = weavers.find(w => String(w.id) === String(row.weaverId)); if (byId) return byId; } if (row.weaverName) { const byName = weavers.find(w => String(w.name || "").trim().toLowerCase() === String(row.weaverName || "").trim().toLowerCase()); if (byName) return byName; } const inv = String(row.invoiceNo || "").toLowerCase(); return weavers.find(w => w.name && inv.includes(String(w.name).trim().toLowerCase())) || null; }
+      function getWeaverLoomNetWage(weaver, loomNo, dateStr) { if (!weaver) return 0; const targetISO = parseToISO(dateStr), looms = getSortedLooms(weaver).filter(l => String(l.loomNo || "").trim().toLowerCase() === String(loomNo || "").trim().toLowerCase()); let net = 0; looms.forEach(l => (l.warps || []).forEach(wp => (wp.logs || []).forEach(log => { if (!targetISO || parseToISO(log.date) === targetISO) net += +(log.netWage ?? ((+log.grossWage || 0) - (+log.deductAdv || 0) - (+log.midCash || 0))); }))); return Math.max(0, net); }
       function populateLedgerSelectors() {
         const wSel = document.getElementById("weaverLedgerSelect"), prevWeaver = wSel ? wSel.value : "ALL";
-        if (wSel) {
-          const names = Array.from(new Set([...weavers.map(w => String(w.name || "").trim()).filter(Boolean), ...weaverLedger.map(r => String(r.weaverName || findWeaverForLedgerRow(r)?.name || "").trim()).filter(Boolean)]));
-          wSel.innerHTML = `<option value="ALL">All Weavers</option>` + names.map(n => `<option value="${n}">${n}</option>`).join("");
-          if (prevWeaver && (prevWeaver === "ALL" || names.includes(prevWeaver))) wSel.value = prevWeaver;
-        }
-        const gstLooms = []; weavers.forEach(w => getSortedLooms(w).forEach(l => { const name = String(l.loomNo || "").trim(); if (name && !gstLooms.includes(name)) gstLooms.push(name); }));
-        gstLooms.sort((a,b) => loomSortKey(a) - loomSortKey(b));
+        if (wSel) { const names = Array.from(new Set([...weavers.map(w => String(w.name || "").trim()).filter(Boolean), ...weaverLedger.map(r => String(r.weaverName || findWeaverForLedgerRow(r)?.name || "").trim()).filter(Boolean)])); wSel.innerHTML = `<option value="ALL">All Weavers</option>` + names.map(n => `<option value="${n}">${n}</option>`).join(""); if (prevWeaver && (prevWeaver === "ALL" || names.includes(prevWeaver))) wSel.value = prevWeaver; }
+        const gstLooms = []; weavers.forEach(w => getSortedLooms(w).forEach(l => { const name = String(l.loomNo || "").trim(); if (name && !gstLooms.includes(name)) gstLooms.push(name); })); gstLooms.sort((a,b) => loomSortKey(a) - loomSortKey(b));
         renderMultiLoomDropdown({ menuId: "ledgerLoomMultiMenu", labelId: "ledgerLoomMultiLabel", options: gstLooms.map(l => ({ value: l, label: l })), selected: multiLoomState.ledgerGst, onChange: renderLedger });
-        const selectedWeaverName = wSel ? wSel.value : "ALL", weaverLooms = [];
-        weavers.forEach(w => { if (selectedWeaverName !== "ALL" && String(w.name || "").trim() !== selectedWeaverName) return; getSortedLooms(w).forEach(l => { const name = String(l.loomNo || "").trim(); if (name && !weaverLooms.includes(name)) weaverLooms.push(name); }); });
-        weaverLooms.sort((a,b) => loomSortKey(a) - loomSortKey(b));
+        const selectedWeaverName = wSel ? wSel.value : "ALL", weaverLooms = []; weavers.forEach(w => { if (selectedWeaverName !== "ALL" && String(w.name || "").trim() !== selectedWeaverName) return; getSortedLooms(w).forEach(l => { const name = String(l.loomNo || "").trim(); if (name && !weaverLooms.includes(name)) weaverLooms.push(name); }); }); weaverLooms.sort((a,b) => loomSortKey(a) - loomSortKey(b));
         renderMultiLoomDropdown({ menuId: "weaverLedgerLoomMultiMenu", labelId: "weaverLedgerLoomMultiLabel", options: weaverLooms.map(l => ({ value: l, label: l })), selected: multiLoomState.ledgerWeaver, onChange: renderLedger });
       }
       function matchesLedgerLoom(row, selectedLooms) { if (!selectedLooms || !selectedLooms.length) return true; const hay = `${row.loomNo || ""} ${row.invoiceNo || ""}`.toLowerCase(); return selectedLooms.some(l => hay.includes(String(l).toLowerCase())); }
-      function openEditLedgerModal(rowId) {
-        const isGst = activeLedgerTab === "gst", list = isGst ? gstLedger : weaverLedger, row = list.find(x => String(x.id) === String(rowId)); if (!row) return;
-        editingLedgerId = row.id; document.getElementById("editLedgerInvNo").value = row.invoiceNo || ""; document.getElementById("editLedgerDate").value = row.date || ""; document.getElementById("editLedgerAmount").value = +row.invoiceAmount || 0;
-        document.getElementById("editLedgerGstinWrap").classList.toggle("hidden", !isGst); document.getElementById("editLedgerGstin").value = row.buyerGstin || "";
-        document.getElementById("editLedgerModal").classList.add("open");
-      }
+      function openEditLedgerModal(rowId) { const isGst = activeLedgerTab === "gst", list = isGst ? gstLedger : weaverLedger, row = list.find(x => String(x.id) === String(rowId)); if (!row) return; editingLedgerId = row.id; document.getElementById("editLedgerInvNo").value = row.invoiceNo || ""; document.getElementById("editLedgerDate").value = row.date || ""; document.getElementById("editLedgerAmount").value = +row.invoiceAmount || 0; document.getElementById("editLedgerGstinWrap").classList.toggle("hidden", !isGst); document.getElementById("editLedgerGstin").value = row.buyerGstin || ""; document.getElementById("editLedgerModal").classList.add("open"); }
       document.getElementById("btnCancelEditLedger").addEventListener("click", () => { editingLedgerId = null; document.getElementById("editLedgerModal").classList.remove("open"); });
-      document.getElementById("btnSaveEditLedger").addEventListener("click", () => {
-        if (editingLedgerId === null) return;
-        const isGst = activeLedgerTab === "gst", list = isGst ? gstLedger : weaverLedger, row = list.find(x => String(x.id) === String(editingLedgerId)); if (!row) return;
-        row.invoiceNo = document.getElementById("editLedgerInvNo").value.trim() || row.invoiceNo; row.date = document.getElementById("editLedgerDate").value.trim() || row.date; row.invoiceAmount = +document.getElementById("editLedgerAmount").value || 0; if (isGst) row.buyerGstin = document.getElementById("editLedgerGstin").value.trim();
-        recordAudit(isGst ? "GST Ledger" : "Weaver Ledger", "Edit", `${row.invoiceNo} → ₹${(+row.invoiceAmount).toFixed(2)}`); editingLedgerId = null; document.getElementById("editLedgerModal").classList.remove("open"); saveAll(); renderLedger();
-      });
+      document.getElementById("btnSaveEditLedger").addEventListener("click", () => { if (editingLedgerId === null) return; const isGst = activeLedgerTab === "gst", list = isGst ? gstLedger : weaverLedger, row = list.find(x => String(x.id) === String(editingLedgerId)); if (!row) return; row.invoiceNo = document.getElementById("editLedgerInvNo").value.trim() || row.invoiceNo; row.date = document.getElementById("editLedgerDate").value.trim() || row.date; row.invoiceAmount = +document.getElementById("editLedgerAmount").value || 0; if (isGst) row.buyerGstin = document.getElementById("editLedgerGstin").value.trim(); recordAudit(isGst ? "GST Ledger" : "Weaver Ledger", "Edit", `${row.invoiceNo} → ₹${(+row.invoiceAmount).toFixed(2)}`); editingLedgerId = null; document.getElementById("editLedgerModal").classList.remove("open"); saveAll(); renderLedger(); });
 
       function renderLedger() {
-        showScreen("ledgerScreen"); populateLedgerSelectors();
-        const isGst = activeLedgerTab === "gst";
-        document.getElementById("tabGstLedger").classList.toggle("active", isGst); document.getElementById("tabWeaverLedger").classList.toggle("active", !isGst);
-        document.getElementById("gstLedgerFilterRow").classList.toggle("hidden", !isGst); document.getElementById("weaverLedgerFilterRow").classList.toggle("hidden", isGst);
+        showScreen("ledgerScreen"); populateLedgerSelectors(); const isGst = activeLedgerTab === "gst";
+        document.getElementById("tabGstLedger").classList.toggle("active", isGst); document.getElementById("tabWeaverLedger").classList.toggle("active", !isGst); document.getElementById("gstLedgerFilterRow").classList.toggle("hidden", !isGst); document.getElementById("weaverLedgerFilterRow").classList.toggle("hidden", isGst);
         document.getElementById("ledgerShopTitle").textContent = shop.name || "GK Textiles"; document.getElementById("ledgerGeneratedAt").textContent = `Date: ${formatDateDMY(todayISO())}`;
         const thead = document.getElementById("ledgerTableHead"), tbody = document.getElementById("ledgerTableBody");
-
         if (isGst) {
           thead.innerHTML = `<tr><th>Invoice No</th><th>Date</th><th>Amount</th><th>Credited & Log</th><th>Balance</th><th>Status</th><th>Payment</th><th class="no-pdf">Edit</th><th class="no-pdf">Delete</th></tr>`;
-          const sel = document.getElementById("gstFilterSelect"), cur = sel.value || "ALL", gstins = Array.from(new Set(gstLedger.map(x=>(x.buyerGstin||"").trim()).filter(Boolean)));
-          sel.innerHTML = `<option value="ALL">All Buyer GST Numbers</option>` + gstins.map(g=>`<option value="${g}" ${g===cur?"selected":""}>${g}</option>`).join("");
-          const selectedLooms = multiLoomState.ledgerGst;
-          document.getElementById("ledgerSubTitle").textContent = `Ledger & Accounting — GST Invoices (${selectedLooms.length ? selectedLooms.join(", ") : "All Looms"})`;
-          const src = (cur==="ALL"?gstLedger:gstLedger.filter(x=>(x.buyerGstin||"").trim()===cur)).filter(r => matchesLedgerLoom(r, selectedLooms));
-          const rows = computeCarryForwardRows(src, "gst");
-          tbody.innerHTML = rows.length ? rows.map(i => {
-            const r = i.row, logs = (r.payments||[]).map(p=>`${formatDateDMY(p.date)}: ${formatINR(p.amount)} ${p.note||""}`).join("<br>");
-            return `<tr><td><strong>${r.invoiceNo}</strong></td><td>${formatDateDMY(r.date)}</td><td>${formatINR(i.inv)}</td><td>${formatINR(i.paid)}${logs?`<div class="pay-log-box">${logs}</div>`:""}</td><td><strong>${formatINR(i.bal)}</strong></td><td><span class="status-badge ${i.ok?"status-ok":"status-pending"}">${i.st}</span></td><td><button type="button" class="btn-blue" style="padding:5px 8px;font-size:11px;" data-pay="${r.id}">+ Pay</button></td><td class="no-pdf"><button type="button" class="btn-teal" style="padding:5px 8px;font-size:11px;" data-edit-ledger="${r.id}">✏️ Edit</button></td><td class="no-pdf"><button type="button" class="btn-red owner-only" data-del-ledger="${r.id}">Delete</button></td></tr>`;
-          }).join("") : `<tr><td colspan="9">No records found.</td></tr>`;
+          const sel = document.getElementById("gstFilterSelect"), cur = sel.value || "ALL", gstins = Array.from(new Set(gstLedger.map(x=>(x.buyerGstin||"").trim()).filter(Boolean))); sel.innerHTML = `<option value="ALL">All Buyer GST Numbers</option>` + gstins.map(g=>`<option value="${g}" ${g===cur?"selected":""}>${g}</option>`).join("");
+          const selectedLooms = multiLoomState.ledgerGst; document.getElementById("ledgerSubTitle").textContent = `Ledger & Accounting — GST Invoices (${selectedLooms.length ? selectedLooms.join(", ") : "All Looms"})`;
+          const src = (cur==="ALL"?gstLedger:gstLedger.filter(x=>(x.buyerGstin||"").trim()===cur)).filter(r => matchesLedgerLoom(r, selectedLooms)); const rows = computeCarryForwardRows(src, "gst");
+          tbody.innerHTML = rows.length ? rows.map(i => { const r = i.row, logs = (r.payments||[]).map(p=>`${formatDateDMY(p.date)}: ${formatINR(p.amount)} ${p.note||""}`).join("<br>"); return `<tr><td><strong>${r.invoiceNo}</strong></td><td>${formatDateDMY(r.date)}</td><td>${formatINR(i.inv)}</td><td>${formatINR(i.paid)}${logs?`<div class="pay-log-box">${logs}</div>`:""}</td><td><strong>${formatINR(i.bal)}</strong></td><td><span class="status-badge ${i.ok?"status-ok":"status-pending"}">${i.st}</span></td><td><button type="button" class="btn-blue" style="padding:5px 8px;font-size:11px;" data-pay="${r.id}">+ Pay</button></td><td class="no-pdf"><button type="button" class="btn-teal" style="padding:5px 8px;font-size:11px;" data-edit-ledger="${r.id}">✏️ Edit</button></td><td class="no-pdf"><button type="button" class="btn-red owner-only" data-del-ledger="${r.id}">Delete</button></td></tr>`; }).join("") : `<tr><td colspan="9">No records found.</td></tr>`;
         } else {
           thead.innerHTML = `<tr><th>Date</th><th>Invoice No</th><th>Weaver</th><th>Loom No</th><th>Invoice Amount</th><th>Status</th><th class="no-pdf">Remove & Edit</th></tr>`;
           const selectedWeaver = document.getElementById("weaverLedgerSelect").value || "ALL", selectedLooms = multiLoomState.ledgerWeaver;
@@ -2133,135 +1890,56 @@
           document.getElementById("ledgerSubTitle").textContent = `Ledger & Accounting — Weavers Invoices (${selectedWeaver === "ALL" ? "All Weavers" : selectedWeaver} • ${selectedLooms.length ? selectedLooms.join(", ") : "All Looms"})`;
           const filtered = weaverLedger.filter(r => { const wObj = findWeaverForLedgerRow(r), wName = String(r.weaverName || wObj?.name || "").trim(); if (selectedWeaver !== "ALL" && wName !== selectedWeaver) return false; return matchesLedgerLoom(r, selectedLooms); });
           const computed = computeCarryForwardRows(filtered, "weaver");
-          tbody.innerHTML = computed.length ? computed.map((i, idx) => {
-            const r = i.row, wObj = findWeaverForLedgerRow(r), wName = r.weaverName || wObj?.name || "-", loomText = isSingleLoomMode ? selectedLooms[0] : (r.loomNo || (selectedLooms.length ? selectedLooms.join(", ") : "All Looms"));
-            const displayAmount = isSingleLoomMode ? getWeaverLoomNetWage(wObj, selectedLooms[0], r.date) : (isAllLoomsMode ? i.inv : selectedLooms.reduce((sum, lNo) => sum + getWeaverLoomNetWage(wObj, lNo, r.date), 0));
-            return `<tr><td>${formatDateDMY(r.date)}</td><td><strong>${r.invoiceNo}</strong> <span class="badge">Page ${idx + 1}</span></td><td>${wName}</td><td>${loomText}</td><td><strong>${formatINR(displayAmount)}</strong></td><td><span class="status-badge ${i.ok ? "status-ok" : "status-pending"}">${i.ok ? "Paid" : "Pending"}</span></td><td class="no-pdf"><button type="button" class="btn-teal" style="padding:5px 8px;font-size:11px;" data-edit-ledger="${r.id}">✏️ Edit</button> <button type="button" class="btn-red owner-only" style="padding:5px 8px;font-size:11px;" data-del-ledger="${r.id}">Remove</button></td></tr>`;
-          }).join("") : `<tr><td colspan="7">No records found.</td></tr>`;
+          tbody.innerHTML = computed.length ? computed.map((i, idx) => { const r = i.row, wObj = findWeaverForLedgerRow(r), wName = r.weaverName || wObj?.name || "-", loomText = isSingleLoomMode ? selectedLooms[0] : (r.loomNo || (selectedLooms.length ? selectedLooms.join(", ") : "All Looms")); const displayAmount = isSingleLoomMode ? getWeaverLoomNetWage(wObj, selectedLooms[0], r.date) : (isAllLoomsMode ? i.inv : selectedLooms.reduce((sum, lNo) => sum + getWeaverLoomNetWage(wObj, lNo, r.date), 0)); return `<tr><td>${formatDateDMY(r.date)}</td><td><strong>${r.invoiceNo}</strong> <span class="badge">Page ${idx + 1}</span></td><td>${wName}</td><td>${loomText}</td><td><strong>${formatINR(displayAmount)}</strong></td><td><span class="status-badge ${i.ok ? "status-ok" : "status-pending"}">${i.ok ? "Paid" : "Pending"}</span></td><td class="no-pdf"><button type="button" class="btn-teal" style="padding:5px 8px;font-size:11px;" data-edit-ledger="${r.id}">✏️ Edit</button> <button type="button" class="btn-red owner-only" style="padding:5px 8px;font-size:11px;" data-del-ledger="${r.id}">Remove</button></td></tr>`; }).join("") : `<tr><td colspan="7">No records found.</td></tr>`;
         }
-
         document.querySelectorAll("[data-pay]").forEach(b => b.addEventListener("click", () => { const amt = parseFloat(prompt("Amount (₹):")||"0"); if (!amt) return; const note = prompt("Note:")||""; const list = isGst?gstLedger:weaverLedger, found = list.find(x=>String(x.id)===b.dataset.pay); if (!found) return; found.payments = found.payments||[]; found.payments.push({date:todayISO(),amount:amt,note}); recordAudit(isGst ? "GST Ledger" : "Weaver Ledger", "Payment", `${found.invoiceNo} +₹${amt.toFixed(2)}`); saveAll(); renderLedger(); }));
         document.querySelectorAll("[data-edit-ledger]").forEach(b => b.addEventListener("click", () => openEditLedgerModal(b.dataset.editLedger)));
-        document.querySelectorAll("[data-del-ledger]").forEach(b => b.addEventListener("click", () => {
-          if (!requireOwner("Owner PIN is required to delete a ledger entry.")) return;
-          const list = isGst ? gstLedger : weaverLedger, target = list.find(x => String(x.id) === b.dataset.delLedger);
-          if (target) moveToRecycleBin(isGst ? "GST_LEDGER" : "WEAVER_LEDGER", `${target.invoiceNo} (${formatINR(target.invoiceAmount)})`, target);
-          if (isGst) gstLedger = gstLedger.filter(x => String(x.id) !== b.dataset.delLedger); else weaverLedger = weaverLedger.filter(x => String(x.id) !== b.dataset.delLedger);
-          recordAudit(isGst ? "GST Ledger" : "Weaver Ledger", "Soft Delete", target?.invoiceNo || b.dataset.delLedger); saveAll(); renderLedger();
-        }));
+        document.querySelectorAll("[data-del-ledger]").forEach(b => b.addEventListener("click", () => { if (!requireOwner("Owner PIN is required to delete a ledger entry.")) return; const list = isGst ? gstLedger : weaverLedger, target = list.find(x => String(x.id) === b.dataset.delLedger); if (target) moveToRecycleBin(isGst ? "GST_LEDGER" : "WEAVER_LEDGER", `${target.invoiceNo} (${formatINR(target.invoiceAmount)})`, target); if (isGst) gstLedger = gstLedger.filter(x => String(x.id) !== b.dataset.delLedger); else weaverLedger = weaverLedger.filter(x => String(x.id) !== b.dataset.delLedger); recordAudit(isGst ? "GST Ledger" : "Weaver Ledger", "Soft Delete", target?.invoiceNo || b.dataset.delLedger); saveAll(); renderLedger(); }));
         applyRolePermissions(); moveDateFirstInTable(tbody.closest("table"));
       }
 
-      function renderHome() {
-        showScreen("homeScreen"); let looms = 0; weavers.forEach(w=>looms+=(w.looms||[]).length);
-        const shopLabel = shop.name || "GK Textiles";
-        document.getElementById("homeShopName").textContent = shopLabel; document.getElementById("signatoryShopLabel").textContent = `For ${shopLabel}:`;
-        document.getElementById("dashWeavers").textContent = formatNumIN(weavers.length); document.getElementById("dashLooms").textContent = formatNumIN(looms);
-        document.getElementById("dashPendingDc").textContent = formatNumIN(dcRegister.filter(d=>d.status==="Pending").length);
-        updateRecycleBadges(); renderJsonBackupReminder();
-        document.getElementById("homeShopNameInput").value = shop.name || ""; document.getElementById("ownerPinInput").value = prefs.ownerPin; document.getElementById("operatorPinInput").value = prefs.operatorPin; document.getElementById("dateFirstTablesSelect").value = prefs.dateFirstInTables || "on"; document.getElementById("backupEmailInput").value = backupEmail || "";
-        updateQueueBadge(); applyThemePrefs();
-      }
-      function renderList() {
-        showScreen("listScreen"); const q = (document.getElementById("listSearchInput").value||"").toLowerCase(), box = document.getElementById("weaverListContainer"); box.innerHTML = "";
-        weavers.filter(w=>!q||w.name.toLowerCase().includes(q)||getSortedLooms(w).some(l=>String(l.loomNo||"").toLowerCase().includes(q))).forEach(w => {
-          const simple = isSimpleWeaver(w), sortedLooms = getSortedLooms(w), card = document.createElement("div"); card.className = "weaver-card";
-          const meta = simple ? `Wage/Saree ${formatINR(getWarp(getLoom(w))?.wagePerSaree, 0)} • Advance ${formatINR(getLoom(w)?.advanceBalance, 0)}` : sortedLooms.map(l=>`${l.loomNo} • Advance ${formatINR(l.advanceBalance, 0)}${(l.excessAdvance||0)>0 ? ` • Excess Adv ${formatINR(l.excessAdvance,0)}` : ""}`).join("<br>");
-          card.innerHTML = `<div class="weaver-card-top"><div><span class="weaver-name">${w.name}</span><span class="badge">${simple?"Simple":"Factory"}</span></div><button type="button" class="btn-red owner-only" data-del="${w.id}">Delete</button></div><div class="weaver-meta">${meta}</div>`;
-          card.addEventListener("click", e => { if (e.target.hasAttribute("data-del")) return; activeWeaverId = w.id; renderDetail(); });
-          card.querySelector("[data-del]")?.addEventListener("click", e => { e.stopPropagation(); if (!requireOwner("Owner PIN is required to delete a weaver.")) return; moveToRecycleBin("WEAVER", `${w.name} (${simple?"Simple":"Factory"})`, w); weavers = weavers.filter(x=>x.id!==w.id); recordAudit("Weavers", "Soft Delete", w.name); saveAll(); renderList(); });
-          box.appendChild(card);
-        });
-        applyRolePermissions();
-      }
+      function renderHome() { showScreen("homeScreen"); let looms = 0; weavers.forEach(w=>looms+=(w.looms||[]).length); const shopLabel = shop.name || "GK Textiles"; document.getElementById("homeShopName").textContent = shopLabel; document.getElementById("signatoryShopLabel").textContent = `For ${shopLabel}:`; document.getElementById("dashWeavers").textContent = formatNumIN(weavers.length); document.getElementById("dashLooms").textContent = formatNumIN(looms); document.getElementById("dashPendingDc").textContent = formatNumIN(dcRegister.filter(d=>d.status==="Pending").length); updateRecycleBadges(); renderJsonBackupReminder(); document.getElementById("homeShopNameInput").value = shop.name || ""; document.getElementById("ownerPinInput").value = prefs.ownerPin; document.getElementById("operatorPinInput").value = prefs.operatorPin; document.getElementById("dateFirstTablesSelect").value = prefs.dateFirstInTables || "on"; document.getElementById("backupEmailInput").value = backupEmail || ""; updateQueueBadge(); applyThemePrefs(); }
+      function renderList() { showScreen("listScreen"); const q = (document.getElementById("listSearchInput").value||"").toLowerCase(), box = document.getElementById("weaverListContainer"); box.innerHTML = ""; weavers.filter(w=>!q||w.name.toLowerCase().includes(q)||getSortedLooms(w).some(l=>String(l.loomNo||"").toLowerCase().includes(q))).forEach(w => { const simple = isSimpleWeaver(w), sortedLooms = getSortedLooms(w), card = document.createElement("div"); card.className = "weaver-card"; const meta = simple ? `Wage/Saree ${formatINR(getWarp(getLoom(w))?.wagePerSaree, 0)} • Advance ${formatINR(getLoom(w)?.advanceBalance, 0)}` : sortedLooms.map(l=>`${l.loomNo} • Advance ${formatINR(l.advanceBalance, 0)}${(l.excessAdvance||0)>0 ? ` • Excess Adv ${formatINR(l.excessAdvance,0)}` : ""}`).join("<br>"); card.innerHTML = `<div class="weaver-card-top"><div><span class="weaver-name">${w.name}</span><span class="badge">${simple?"Simple":"Factory"}</span></div><button type="button" class="btn-red owner-only" data-del="${w.id}">Delete</button></div><div class="weaver-meta">${meta}</div>`; card.addEventListener("click", e => { if (e.target.hasAttribute("data-del")) return; activeWeaverId = w.id; renderDetail(); }); card.querySelector("[data-del]")?.addEventListener("click", e => { e.stopPropagation(); if (!requireOwner("Owner PIN is required to delete a weaver.")) return; moveToRecycleBin("WEAVER", `${w.name} (${simple?"Simple":"Factory"})`, w); weavers = weavers.filter(x=>x.id!==w.id); recordAudit("Weavers", "Soft Delete", w.name); saveAll(); renderList(); }); box.appendChild(card); }); applyRolePermissions(); }
       function renderDetail() {
-        const w = getWeaver(); if (!w) { renderList(); return; }
-        showScreen("detailScreen");
+        const w = getWeaver(); if (!w) { renderList(); return; } showScreen("detailScreen");
         const simple = isSimpleWeaver(w), sortedLooms = getSortedLooms(w), l = getLoom(w), wp = getWarp(l), t = calcWarpTotals(wp);
-        document.getElementById("lblWeaverName").textContent = `${w.name} (${simple?"Simple Weaver":"Factory"})`;
-        document.getElementById("loomWarpSelectors").classList.toggle("hidden", simple); document.getElementById("btnToggleAddLoom").classList.toggle("hidden", simple); document.getElementById("btnRemoveLoom").classList.toggle("hidden", simple || !isOwner());
-        document.querySelectorAll("#detailScreen .yarn-field").forEach(el => el.classList.toggle("hidden", simple));
-        if (!simple && l && wp) {
-          document.getElementById("selectLoom").innerHTML = sortedLooms.map(x=>`<option value="${x.id}" ${x.id===l.id?"selected":""}>${x.loomNo}</option>`).join("");
-          document.getElementById("selectWarp").innerHTML = l.warps.map(x=>`<option value="${x.warpNo}" ${x.warpNo===wp.warpNo?"selected":""}>Warp-${x.warpNo}</option>`).join("");
-          document.getElementById("lblActiveWarpTitle").textContent = `${l.loomNo} - Warp-${wp.warpNo}`; document.getElementById("statMeterSub").textContent = wp.warpMeter ? `Warp Meter: ${formatNumIN(wp.warpMeter, 2)} m` : "";
-        } else { document.getElementById("lblActiveWarpTitle").textContent = "Simple Ledger"; document.getElementById("statMeterSub").textContent = ""; }
-        document.getElementById("statSarees").textContent = simple ? `${formatNumIN(t.recSarees)}` : `${formatNumIN(t.recSarees)} / ${formatNumIN(t.balSarees)}`;
-        document.getElementById("statYarnBal").textContent = `${formatNumIN(t.balYarn, 3)} kg`; document.getElementById("statJarigaiBal").textContent = `${formatNumIN(t.balJarigai, 3)} kg`;
-        document.getElementById("statAdvBal").textContent = formatINR(l?.advanceBalance); document.getElementById("statWage").textContent = formatINR(t.totalNetWage);
+        document.getElementById("lblWeaverName").textContent = `${w.name} (${simple?"Simple Weaver":"Factory"})`; document.getElementById("loomWarpSelectors").classList.toggle("hidden", simple); document.getElementById("btnToggleAddLoom").classList.toggle("hidden", simple); document.getElementById("btnRemoveLoom").classList.toggle("hidden", simple || !isOwner()); document.querySelectorAll("#detailScreen .yarn-field").forEach(el => el.classList.toggle("hidden", simple));
+        if (!simple && l && wp) { document.getElementById("selectLoom").innerHTML = sortedLooms.map(x=>`<option value="${x.id}" ${x.id===l.id?"selected":""}>${x.loomNo}</option>`).join(""); document.getElementById("selectWarp").innerHTML = l.warps.map(x=>`<option value="${x.warpNo}" ${x.warpNo===wp.warpNo?"selected":""}>Warp-${x.warpNo}</option>`).join(""); document.getElementById("lblActiveWarpTitle").textContent = `${l.loomNo} - Warp-${wp.warpNo}`; document.getElementById("statMeterSub").textContent = wp.warpMeter ? `Warp Meter: ${formatNumIN(wp.warpMeter, 2)} m` : ""; } else { document.getElementById("lblActiveWarpTitle").textContent = "Simple Ledger"; document.getElementById("statMeterSub").textContent = ""; }
+        document.getElementById("statSarees").textContent = simple ? `${formatNumIN(t.recSarees)}` : `${formatNumIN(t.recSarees)} / ${formatNumIN(t.balSarees)}`; document.getElementById("statYarnBal").textContent = `${formatNumIN(t.balYarn, 3)} kg`; document.getElementById("statJarigaiBal").textContent = `${formatNumIN(t.balJarigai, 3)} kg`; document.getElementById("statAdvBal").textContent = formatINR(l?.advanceBalance); document.getElementById("statWage").textContent = formatINR(t.totalNetWage);
         document.getElementById("prodDate").value = todayISO(); document.getElementById("prodRate").value = wp?.wagePerSaree ?? 0; document.getElementById("liveGrossWage").textContent = "0.00"; document.getElementById("liveNetWage").textContent = "0.00";
         document.getElementById("historyHead").innerHTML = simple ? `<tr><th>Date</th><th>Sarees</th><th>Wage</th><th>-Advance</th><th>-Cash</th><th>Net</th><th>Action</th></tr>` : `<tr><th>Date</th><th>Sarees</th><th>Yarn</th><th>Return</th><th>Jarigai</th><th>Wage</th><th>-Advance</th><th>-Cash</th><th>Net</th><th>Action</th></tr>`;
-        document.getElementById("historyBody").innerHTML = t.logs.map((x,i)=>{
-          const actions = `<button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;" data-edit-row="${i}">✏️ Edit</button> <button type="button" class="btn-red owner-only" data-del-row="${i}">✕</button>`;
-          return simple ? `<tr><td>${formatDateDMY(x.date)}</td><td>${formatNumIN(x.sarees)}</td><td>${formatINR(x.grossWage)}</td><td>${formatINR(x.deductAdv)}</td><td>${formatINR(x.midCash)}</td><td><strong>${formatINR(x.netWage)}</strong></td><td>${actions}</td></tr>` : `<tr><td>${formatDateDMY(x.date)}</td><td>${formatNumIN(x.sarees)}</td><td>${formatNumIN(x.givenYarnKg, 3)}</td><td>${formatNumIN(x.returnYarnKg, 3)}</td><td>${formatNumIN(x.givenJarigaiKg, 3)}</td><td>${formatINR(x.grossWage)}</td><td>${formatINR(x.deductAdv)}</td><td>${formatINR(x.midCash)}</td><td><strong>${formatINR(x.netWage)}</strong></td><td>${actions}</td></tr>`;
-        }).join("") || `<tr><td colspan="${simple?7:10}">No entries found</td></tr>`;
-        document.querySelectorAll("[data-edit-row]").forEach(btn => btn.addEventListener("click", () => {
-          const idx = +btn.dataset.editRow, row = wp.logs[idx]; if (!row) return; editingRowIndex = idx;
-          document.querySelectorAll("#editRowModal .yarn-field").forEach(el => el.classList.toggle("hidden", simple));
-          document.getElementById("editRowDate").value = row.date || todayISO(); document.getElementById("editRowSarees").value = row.sarees || 0;
-          document.getElementById("editRowGivenYarn").value = row.givenYarnKg || 0; document.getElementById("editRowReturnYarn").value = row.returnYarnKg || 0;
-          document.getElementById("editRowJarigai").value = row.givenJarigaiKg || 0; document.getElementById("editRowRate").value = (row.sarees ? ((+row.grossWage||0)/(+row.sarees||1)) : (+wp.wagePerSaree||0)).toFixed(2);
-          document.getElementById("editRowDeductAdv").value = row.deductAdv || 0; document.getElementById("editRowMidCash").value = row.midCash || 0;
-          document.getElementById("editRowModal").classList.add("open");
-        }));
-        document.querySelectorAll("[data-del-row]").forEach(btn => btn.addEventListener("click", () => {
-          if (!requireOwner("Owner PIN is required to delete an entry.")) return;
-          const idx = Number(btn.dataset.delRow), row = wp.logs[idx]; if (!row) return;
-          moveToRecycleBin("PROD_ROW", `${w.name} ${l.loomNo} (${formatDateDMY(row.date)}) — ${row.sarees} sarees`, row, { weaverId: w.id, loomId: l.id, warpNo: wp.warpNo });
-          l.advanceBalance = (+l.advanceBalance||0) + (+row.deductAdv||0); wp.logs.splice(idx, 1);
-          recordAudit("Production", "Soft Delete Row", `${w.name} ${l.loomNo} (${formatDateDMY(row.date)})`); saveAll(); renderDetail();
-        }));
+        document.getElementById("historyBody").innerHTML = t.logs.map((x,i)=>{ const actions = `<button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;" data-edit-row="${i}">✏️ Edit</button> <button type="button" class="btn-red owner-only" data-del-row="${i}">✕</button>`; return simple ? `<tr><td>${formatDateDMY(x.date)}</td><td>${formatNumIN(x.sarees)}</td><td>${formatINR(x.grossWage)}</td><td>${formatINR(x.deductAdv)}</td><td>${formatINR(x.midCash)}</td><td><strong>${formatINR(x.netWage)}</strong></td><td>${actions}</td></tr>` : `<tr><td>${formatDateDMY(x.date)}</td><td>${formatNumIN(x.sarees)}</td><td>${formatNumIN(x.givenYarnKg, 3)}</td><td>${formatNumIN(x.returnYarnKg, 3)}</td><td>${formatNumIN(x.givenJarigaiKg, 3)}</td><td>${formatINR(x.grossWage)}</td><td>${formatINR(x.deductAdv)}</td><td>${formatINR(x.midCash)}</td><td><strong>${formatINR(x.netWage)}</strong></td><td>${actions}</td></tr>`; }).join("") || `<tr><td colspan="${simple?7:10}">No entries found</td></tr>`;
+        document.querySelectorAll("[data-edit-row]").forEach(btn => btn.addEventListener("click", () => { const idx = +btn.dataset.editRow, row = wp.logs[idx]; if (!row) return; editingRowIndex = idx; document.querySelectorAll("#editRowModal .yarn-field").forEach(el => el.classList.toggle("hidden", simple)); document.getElementById("editRowDate").value = row.date || todayISO(); document.getElementById("editRowSarees").value = row.sarees || 0; document.getElementById("editRowGivenYarn").value = row.givenYarnKg || 0; document.getElementById("editRowReturnYarn").value = row.returnYarnKg || 0; document.getElementById("editRowJarigai").value = row.givenJarigaiKg || 0; document.getElementById("editRowRate").value = (row.sarees ? ((+row.grossWage||0)/(+row.sarees||1)) : (+wp.wagePerSaree||0)).toFixed(2); document.getElementById("editRowDeductAdv").value = row.deductAdv || 0; document.getElementById("editRowMidCash").value = row.midCash || 0; document.getElementById("editRowModal").classList.add("open"); }));
+        document.querySelectorAll("[data-del-row]").forEach(btn => btn.addEventListener("click", () => { if (!requireOwner("Owner PIN is required to delete an entry.")) return; const idx = Number(btn.dataset.delRow), row = wp.logs[idx]; if (!row) return; moveToRecycleBin("PROD_ROW", `${w.name} ${l.loomNo} (${formatDateDMY(row.date)}) — ${row.sarees} sarees`, row, { weaverId: w.id, loomId: l.id, warpNo: wp.warpNo }); l.advanceBalance = (+l.advanceBalance||0) + (+row.deductAdv||0); wp.logs.splice(idx, 1); recordAudit("Production", "Soft Delete Row", `${w.name} ${l.loomNo} (${formatDateDMY(row.date)})`); saveAll(); renderDetail(); }));
         applyRolePermissions(); moveDateFirstInTable(document.getElementById("historyBody").closest("table"));
       }
-
       document.getElementById("btnCancelEditRow").addEventListener("click", () => { editingRowIndex = null; document.getElementById("editRowModal").classList.remove("open"); });
-      document.getElementById("btnSaveEditRow").addEventListener("click", () => {
-        const w = getWeaver(), l = getLoom(w), wp = getWarp(l); if (!w || !l || !wp || editingRowIndex === null) return;
-        const simple = isSimpleWeaver(w), old = wp.logs[editingRowIndex], s = +document.getElementById("editRowSarees").value||0, r = +document.getElementById("editRowRate").value||0, da = +document.getElementById("editRowDeductAdv").value||0, mc = +document.getElementById("editRowMidCash").value||0, g = s * r;
-        l.advanceBalance = Math.max(0, (+l.advanceBalance||0) + (+old.deductAdv||0) - da);
-        wp.logs[editingRowIndex] = { ...old, date: document.getElementById("editRowDate").value||todayISO(), sarees: s, givenYarnKg: simple?0:(+document.getElementById("editRowGivenYarn").value||0), returnYarnKg: simple?0:(+document.getElementById("editRowReturnYarn").value||0), givenJarigaiKg: simple?0:(+document.getElementById("editRowJarigai").value||0), grossWage: g, deductAdv: da, midCash: mc, netWage: g - da - mc };
-        recordAudit("Production", "Edit Row", `${w.name} ${l.loomNo} → ${s} sarees, Net ₹${(g-da-mc).toFixed(2)}`); editingRowIndex = null; document.getElementById("editRowModal").classList.remove("open"); saveAll(); renderDetail();
-      });
+      document.getElementById("btnSaveEditRow").addEventListener("click", () => { const w = getWeaver(), l = getLoom(w), wp = getWarp(l); if (!w || !l || !wp || editingRowIndex === null) return; const simple = isSimpleWeaver(w), old = wp.logs[editingRowIndex], s = +document.getElementById("editRowSarees").value||0, r = +document.getElementById("editRowRate").value||0, da = +document.getElementById("editRowDeductAdv").value||0, mc = +document.getElementById("editRowMidCash").value||0, g = s * r; l.advanceBalance = Math.max(0, (+l.advanceBalance||0) + (+old.deductAdv||0) - da); wp.logs[editingRowIndex] = { ...old, date: document.getElementById("editRowDate").value||todayISO(), sarees: s, givenYarnKg: simple?0:(+document.getElementById("editRowGivenYarn").value||0), returnYarnKg: simple?0:(+document.getElementById("editRowReturnYarn").value||0), givenJarigaiKg: simple?0:(+document.getElementById("editRowJarigai").value||0), grossWage: g, deductAdv: da, midCash: mc, netWage: g - da - mc }; recordAudit("Production", "Edit Row", `${w.name} ${l.loomNo} → ${s} sarees, Net ₹${(g-da-mc).toFixed(2)}`); editingRowIndex = null; document.getElementById("editRowModal").classList.remove("open"); saveAll(); renderDetail(); });
 
-      function renderInventory() {
-        showScreen("yarnInventoryScreen"); document.getElementById("bulkDate").value = todayISO();
-        const sel = document.getElementById("invWeaverSelect"); sel.innerHTML = weavers.map(w=>`<option value="${w.id}">${w.name}</option>`).join("");
-        if (!selectedInvWeaverId && weavers[0]) selectedInvWeaverId = weavers[0].id; if (selectedInvWeaverId) sel.value = selectedInvWeaverId;
-        const w = weavers.find(x=>String(x.id)===String(sel.value)) || weavers[0]; if (!w) return; selectedInvWeaverId = w.id;
-        const allEntries = yarnLedger.filter(r => r.weaverId === w.id || r.weaverName === w.name);
-        let yIssue=0, yReturn=0, jIssue=0, jReturn=0;
-        allEntries.forEach(r => { if (r.type==="RETURN") { yReturn += +r.yarnKg||0; jReturn += +r.jarigaiKg||0; } else { yIssue += +r.yarnKg||0; jIssue += +r.jarigaiKg||0; } });
-        let totalSarees = 0, totalWarpSarees = 0;
-        const loomStats = getSortedLooms(w).map(l => {
-          const loomSarees = (l.warps||[]).flatMap(wp=>wp.logs||[]).reduce((s,x)=>s+(+x.sarees||0),0), loomWarpSarees = (l.warps||[]).reduce((s,wp)=>s+(+wp.totalSarees||0),0);
-          totalSarees += loomSarees; totalWarpSarees += loomWarpSarees;
-          const wp = getWarp(l), yPer = +wp?.yarnPerSaree||0.5, jPer = +wp?.jarigaiPerSaree||0.1;
-          return { loomNo:l.loomNo, sarees:loomSarees, warpSarees:loomWarpSarees, yarnPerSaree:yPer, jarigaiPerSaree:jPer, usedYarn:loomSarees*yPer, usedJarigai:loomSarees*jPer };
-        });
+      function renderInventory(syncInputsFromWeaver = false) {
+        showScreen("yarnInventoryScreen"); document.getElementById("bulkDate").value = todayISO(); const sel = document.getElementById("invWeaverSelect"); sel.innerHTML = weavers.map(w=>`<option value="${w.id}">${w.name}</option>`).join(""); if (!selectedInvWeaverId && weavers[0]) selectedInvWeaverId = weavers[0].id; if (selectedInvWeaverId) sel.value = selectedInvWeaverId;
+        const w = weavers.find(x=>String(x.id)===String(sel.value)) || weavers[0]; if (!w) return; selectedInvWeaverId = w.id; const sortedLooms = getSortedLooms(w);
         const yInput = document.getElementById("calcYarnPerSaree"), jInput = document.getElementById("calcJarigaiPerSaree");
-        const yPer = +yInput.value || 0.5, jPer = +jInput.value || 0.1;
+        if (syncInputsFromWeaver) { const firstWp = sortedLooms.length ? getWarp(sortedLooms[0]) : null; yInput.value = (typeof w.yarnPerSaree === "number" ? w.yarnPerSaree : (firstWp?.yarnPerSaree ?? 0.5)).toFixed(3); jInput.value = (typeof w.jarigaiPerSaree === "number" ? w.jarigaiPerSaree : (firstWp?.jarigaiPerSaree ?? 0.1)).toFixed(3); }
+        const yPer = Math.max(0, +yInput.value || 0), jPer = Math.max(0, +jInput.value || 0), allEntries = yarnLedger.filter(r => r.weaverId === w.id || r.weaverName === w.name);
+        let yIssue=0, yReturn=0, jIssue=0, jReturn=0; allEntries.forEach(r => { if (r.type==="RETURN") { yReturn += +r.yarnKg||0; jReturn += +r.jarigaiKg||0; } else { yIssue += +r.yarnKg||0; jIssue += +r.jarigaiKg||0; } });
+        let totalSarees = 0, totalWarpSarees = 0;
+        const loomStats = sortedLooms.map(l => { const loomSarees = (l.warps||[]).flatMap(wp=>wp.logs||[]).reduce((s,x)=>s+(+x.sarees||0),0), loomWarpSarees = (l.warps||[]).reduce((s,wp)=>s+(+wp.totalSarees||0),0); totalSarees += loomSarees; totalWarpSarees += loomWarpSarees; return { loomNo:l.loomNo, sarees:loomSarees, warpSarees:loomWarpSarees, yarnPerSaree:yPer, jarigaiPerSaree:jPer, usedYarn:loomSarees*yPer, usedJarigai:loomSarees*jPer }; });
         const yUsed = totalSarees*yPer, balYarn = (yIssue-yReturn)-yUsed, jUsed = totalSarees*jPer, balJarigai = (jIssue-jReturn)-jUsed;
-        document.getElementById("calcTotalSarees").value = totalSarees; document.getElementById("invTotalSarees").textContent = formatNumIN(totalSarees);
-        document.getElementById("invUsedYarn").textContent = `${formatNumIN(yUsed, 3)} kg`; document.getElementById("invBalYarn").textContent = `${formatNumIN(balYarn, 3)} kg`;
-        document.getElementById("invUsedJarigai").textContent = `${formatNumIN(jUsed, 3)} kg`; document.getElementById("invBalJarigai").textContent = `${formatNumIN(balJarigai, 3)} kg`;
-        document.getElementById("invReqBalYarn").textContent = `${formatNumIN((totalWarpSarees*yPer)-yIssue, 3)} kg`;
-        document.getElementById("invReqBalJarigai").textContent = `${formatNumIN((totalWarpSarees*jPer)-jIssue, 3)} kg`;
-        document.getElementById("stmtShopTitle").textContent = shop.name || "GK Textiles"; document.getElementById("stmtWeaverTitle").textContent = w.name; document.getElementById("stmtDateLabel").textContent = `Date: ${formatDateDMY(todayISO())}`;
-        document.getElementById("stmtYarnIssue").textContent = `${formatNumIN(yIssue, 3)} kg`; document.getElementById("stmtYarnReturn").textContent = `${formatNumIN(yReturn, 3)} kg`; document.getElementById("stmtYarnUsed").textContent = `${formatNumIN(yUsed, 3)} kg`; document.getElementById("stmtYarnBal").textContent = `${formatNumIN(balYarn, 3)} kg`;
-        document.getElementById("stmtJarigaiIssue").textContent = `${formatNumIN(jIssue, 3)} kg`; document.getElementById("stmtJarigaiReturn").textContent = `${formatNumIN(jReturn, 3)} kg`; document.getElementById("stmtJarigaiUsed").textContent = `${formatNumIN(jUsed, 3)} kg`; document.getElementById("stmtJarigaiBal").textContent = `${formatNumIN(balJarigai, 3)} kg`;
+        document.getElementById("calcTotalSarees").value = totalSarees; document.getElementById("invTotalSarees").textContent = formatNumIN(totalSarees); document.getElementById("invUsedYarn").textContent = `${formatNumIN(yUsed, 3)} kg`; document.getElementById("invBalYarn").textContent = `${formatNumIN(balYarn, 3)} kg`; document.getElementById("invUsedJarigai").textContent = `${formatNumIN(jUsed, 3)} kg`; document.getElementById("invBalJarigai").textContent = `${formatNumIN(balJarigai, 3)} kg`; document.getElementById("invReqBalYarn").textContent = `${formatNumIN((totalWarpSarees*yPer)-yIssue, 3)} kg`; document.getElementById("invReqBalJarigai").textContent = `${formatNumIN((totalWarpSarees*jPer)-jIssue, 3)} kg`;
+        document.getElementById("stmtShopTitle").textContent = shop.name || "GK Textiles"; document.getElementById("stmtWeaverTitle").textContent = w.name; document.getElementById("stmtDateLabel").textContent = `Date: ${formatDateDMY(todayISO())}`; document.getElementById("stmtYarnIssue").textContent = `${formatNumIN(yIssue, 3)} kg`; document.getElementById("stmtYarnReturn").textContent = `${formatNumIN(yReturn, 3)} kg`; document.getElementById("stmtYarnUsed").textContent = `${formatNumIN(yUsed, 3)} kg`; document.getElementById("stmtYarnBal").textContent = `${formatNumIN(balYarn, 3)} kg`; document.getElementById("stmtJarigaiIssue").textContent = `${formatNumIN(jIssue, 3)} kg`; document.getElementById("stmtJarigaiReturn").textContent = `${formatNumIN(jReturn, 3)} kg`; document.getElementById("stmtJarigaiUsed").textContent = `${formatNumIN(jUsed, 3)} kg`; document.getElementById("stmtJarigaiBal").textContent = `${formatNumIN(balJarigai, 3)} kg`;
         document.getElementById("loomCalcBody").innerHTML = loomStats.map(l=>`<tr><td>${l.loomNo}</td><td><strong>${formatNumIN(l.sarees)}</strong></td><td>${formatNumIN(l.yarnPerSaree, 3)}</td><td>${formatNumIN(l.usedYarn, 3)} kg</td><td>${formatNumIN(l.jarigaiPerSaree, 3)}</td><td>${formatNumIN(l.usedJarigai, 3)} kg</td></tr>`).join("") || `<tr><td colspan="6">No looms found</td></tr>`;
-        const bulkOpts = getSortedLooms(w).map(l=>({ value: String(l.id), label: l.loomNo }));
-        renderMultiLoomDropdown({ menuId: "bulkLoomMultiMenu", labelId: "bulkLoomMultiLabel", options: bulkOpts, selected: multiLoomState.bulk, onChange: () => renderInventory() });
+        renderMultiLoomDropdown({ menuId: "bulkLoomMultiMenu", labelId: "bulkLoomMultiLabel", options: sortedLooms.map(l=>({ value: String(l.id), label: l.loomNo })), selected: multiLoomState.bulk, onChange: () => renderInventory(false) });
       }
+      document.getElementById("calcYarnPerSaree").addEventListener("input", () => renderInventory(false));
+      document.getElementById("calcJarigaiPerSaree").addEventListener("input", () => renderInventory(false));
+      document.getElementById("btnSaveYarnJarigaiPerSaree").addEventListener("click", () => { const w = weavers.find(x => String(x.id) === String(selectedInvWeaverId)) || weavers[0]; if (!w) return; const yPer = Math.max(0, +document.getElementById("calcYarnPerSaree").value || 0); const jPer = Math.max(0, +document.getElementById("calcJarigaiPerSaree").value || 0); w.yarnPerSaree = yPer; w.jarigaiPerSaree = jPer; (w.looms || []).forEach(l => { (l.warps || []).forEach(wp => { wp.yarnPerSaree = yPer; wp.jarigaiPerSaree = jPer; }); }); recordAudit("Inventory", "Save Per-Saree Weight", `${w.name}: Yarn ${yPer.toFixed(3)}kg, Jarigai ${jPer.toFixed(3)}kg (All Looms)`); saveAll(); renderInventory(false); alert("Saved! All looms for this weaver now use the updated Yarn & Jarigai per saree."); });
 
       function renderWeaverInvoice() {
-        const w = getWeaver(); if (!w) return;
-        const sortedLooms = getSortedLooms(w), active = !multiLoomState.inv.length ? sortedLooms : sortedLooms.filter(l=>multiLoomState.inv.includes(String(l.id)));
+        const w = getWeaver(); if (!w) return; const sortedLooms = getSortedLooms(w), active = !multiLoomState.inv.length ? sortedLooms : sortedLooms.filter(l=>multiLoomState.inv.includes(String(l.id)));
         const mode = document.getElementById("invPrintMode").value, dt = document.getElementById("invDateSelect").value||todayISO(), rowsPerPage = Math.max(3, parseInt(document.getElementById("invRowsPerPage").value, 10) || 10);
         const invNoVal = (document.getElementById("weaverInvNoInput")?.value || "").trim() || localStorage.getItem(WEAVER_INV_NO_KEY) || "W-INV-1";
-        document.getElementById("invNumberDisplay").textContent = invNoVal;
-        document.getElementById("invShopName").textContent = shop.name || "GK Textiles"; document.getElementById("invName").textContent = w.name; document.getElementById("invModeLabel").textContent = mode === "all" ? "All Dates" : `Date: ${formatDateDMY(dt)}`;
-        document.getElementById("invLoom").textContent = active.map(l=>l.loomNo).join(", "); document.getElementById("invAdvBalanceTop").textContent = formatINR(active.reduce((s,l)=>s+(+l.advanceBalance||0),0));
+        document.getElementById("invNumberDisplay").textContent = invNoVal; document.getElementById("invShopName").textContent = shop.name || "GK Textiles"; document.getElementById("invName").textContent = w.name; document.getElementById("invModeLabel").textContent = mode === "all" ? "All Dates" : `Date: ${formatDateDMY(dt)}`; document.getElementById("invLoom").textContent = active.map(l=>l.loomNo).join(", "); document.getElementById("invAdvBalanceTop").textContent = formatINR(active.reduce((s,l)=>s+(+l.advanceBalance||0),0));
         const entries = []; active.forEach(l => (getWarp(l).logs||[]).forEach(x => { if (mode==="all" || x.date===dt) entries.push({ l, x }); }));
         const items = entries.map(({l,x}) => ({ s: +x.sarees||0, net: +(x.netWage??0), html: `<tr><td>${formatDateDMY(x.date)}</td><td>${l.loomNo}</td><td>${formatNumIN(x.sarees)}</td><td>${formatNumIN(x.givenYarnKg, 3)}</td><td>${formatNumIN(x.givenJarigaiKg, 3)}</td><td>${formatINR(x.grossWage)}</td><td>${formatINR(x.deductAdv)}</td><td>${formatINR(x.midCash)}</td><td><strong>${formatINR(x.netWage)}</strong></td></tr>` }));
         document.getElementById("weaverInvPagesContainer").innerHTML = buildPaginatedTableHtml(["Date","Loom","Sarees","Yarn","Jarigai","Wage","-Adv","-Cash","Net"], items, rowsPerPage, chunk => `Page Total → Sarees: ${formatNumIN(chunk.reduce((a,b)=>a+b.s,0))} | Net: ${formatINR(chunk.reduce((a,b)=>a+b.net,0))}`, "No entries found.", true);
@@ -2274,7 +1952,6 @@
         document.getElementById("totalQty").textContent=formatNumIN(tq, 0); document.getElementById("totalAmount").textContent=formatNumIN(ta, 2); document.getElementById("summaryTaxable").textContent=formatNumIN(ta, 2); document.getElementById("cgstRateLabel").textContent=`${halfRate}%`; document.getElementById("sgstRateLabel").textContent=`${halfRate}%`; document.getElementById("cgstTotal").textContent=formatNumIN(cg, 2); document.getElementById("sgstTotal").textContent=formatNumIN(cg, 2); document.getElementById("totalTaxSum").textContent=formatNumIN(gst, 2); document.getElementById("roundOffDisplay").textContent=formatINR(rnd-exact, 2); document.getElementById("grandTotalDisplay").textContent=formatINR(rnd, 0);
         const wordsEl = document.getElementById("invAmountWords"); if (wordsEl) wordsEl.textContent = numberToWordsIN(rnd);
       }
-
       function updateLiveWage() { const s = +document.getElementById("prodSarees").value||0, r = +document.getElementById("prodRate").value||0, da = +document.getElementById("prodDeductAdv").value||0, mc = +document.getElementById("prodMidCash").value||0, g = s*r; document.getElementById("liveGrossWage").textContent = formatNumIN(g, 2); document.getElementById("liveNetWage").textContent = formatNumIN(g-da-mc, 2); }
       ["prodSarees","prodRate","prodDeductAdv","prodMidCash"].forEach(id=>document.getElementById(id).addEventListener("input",updateLiveWage));
 
@@ -2282,47 +1959,44 @@
       document.getElementById("tabAmtPage1").addEventListener("click", () => openAmountEntry("page1"));
       document.getElementById("tabAmtPage2").addEventListener("click", () => openAmountEntry("page2"));
       document.getElementById("tabAmtPage3").addEventListener("click", () => openAmountEntry("page3"));
+      document.getElementById("rcptAmountType").addEventListener("change", syncReceiptTypeFields);
 
       document.getElementById("p3Type").addEventListener("change", syncP3TypeFields);
       ["p3WaWarps", "p3WaRate", "p3LjKg", "p3LjRate"].forEach(id => document.getElementById(id).addEventListener("input", recalcP3Totals));
       document.getElementById("p3CancelEditBtn").addEventListener("click", resetP3Form);
       document.getElementById("p3ExpenseForm").addEventListener("submit", e => {
-        e.preventDefault();
-        const type = document.getElementById("p3Type").value;
-        const date = document.getElementById("p3Date").value || todayISO();
-        const status = document.getElementById("p3Status").value || "Pending";
+        e.preventDefault(); const type = document.getElementById("p3Type").value, date = document.getElementById("p3Date").value || todayISO(), status = document.getElementById("p3Status").value || "Pending";
         let entry = { id: editingP3Id || ("p3_" + Date.now()), date, type, status, amount: 0 };
-        if (type === "transport") {
-          entry.warps = +document.getElementById("p3TrWarps").value || 0;
-          entry.yarnKg = +document.getElementById("p3TrYarn").value || 0;
-          entry.jarigaiKg = +document.getElementById("p3TrJarigai").value || 0;
-          entry.amount = +document.getElementById("p3TrAmount").value || 0;
-        } else if (type === "warp_ani") {
-          entry.warps = +document.getElementById("p3WaWarps").value || 0;
-          entry.rate = +document.getElementById("p3WaRate").value || 0;
-          entry.amount = Number((entry.warps * entry.rate).toFixed(2));
-        } else {
-          entry.kg = +document.getElementById("p3LjKg").value || 0;
-          entry.rate = +document.getElementById("p3LjRate").value || 0;
-          entry.amount = Number((entry.kg * entry.rate).toFixed(2));
-        }
-        if (editingP3Id) {
-          const idx = amtP3Entries.findIndex(x => x.id === editingP3Id);
-          if (idx >= 0) amtP3Entries[idx] = entry;
-          recordAudit("Amount Entry P3", "Edit", `${type} ₹${entry.amount.toFixed(2)}`);
-        } else {
-          amtP3Entries.unshift(entry);
-          recordAudit("Amount Entry P3", "Add", `${type} ₹${entry.amount.toFixed(2)}`);
-        }
+        if (type === "transport") { entry.warps = +document.getElementById("p3TrWarps").value || 0; entry.yarnKg = +document.getElementById("p3TrYarn").value || 0; entry.jarigaiKg = +document.getElementById("p3TrJarigai").value || 0; entry.amount = +document.getElementById("p3TrAmount").value || 0; }
+        else if (type === "warp_ani") { entry.warps = +document.getElementById("p3WaWarps").value || 0; entry.rate = +document.getElementById("p3WaRate").value || 0; entry.amount = Number((entry.warps * entry.rate).toFixed(2)); }
+        else { entry.kg = +document.getElementById("p3LjKg").value || 0; entry.rate = +document.getElementById("p3LjRate").value || 0; entry.amount = Number((entry.kg * entry.rate).toFixed(2)); }
+        if (editingP3Id) { const idx = amtP3Entries.findIndex(x => x.id === editingP3Id); if (idx >= 0) amtP3Entries[idx] = entry; recordAudit("Amount Entry P3", "Edit", `${type} ₹${entry.amount.toFixed(2)}`); }
+        else { amtP3Entries.unshift(entry); recordAudit("Amount Entry P3", "Add", `${type} ₹${entry.amount.toFixed(2)}`); }
         saveAll(); resetP3Form(); renderPage3();
       });
 
       document.getElementById("receiptEntryForm").addEventListener("submit", e => {
         e.preventDefault();
+        const type = document.getElementById("rcptAmountType").value;
+        if (type === "advance") {
+          const dateVal = document.getElementById("advDate").value || todayISO();
+          const loomNo = (document.getElementById("advLoomNo").value || "").trim() || "Loom-1";
+          const prefer = document.getElementById("advPaymentPrefer").value;
+          const amount = Math.max(0, Number(document.getElementById("advAmount").value) || 0);
+          amtAdvances.unshift({ id: "adv_" + Date.now(), date: dateVal, loomNo, paymentPrefer: prefer, amount });
+          recordAudit("Amount Entry", "Add Advance", `${loomNo} • ${prefer} ₹${amount.toFixed(2)}`);
+          saveAll();
+          document.getElementById("advAmount").value = "";
+          document.getElementById("advLoomNo").value = "";
+          document.getElementById("advDate").value = todayISO();
+          renderAdvancePaymentsTable();
+          return;
+        }
         amtReceipts.unshift({ id: "r_" + Date.now(), date: document.getElementById("rcptDate").value || todayISO(), method: document.getElementById("rcptMethod").value, amount: Math.max(0, Number(document.getElementById("rcptAmount").value) || 0) });
         recordAudit("Amount Entry", "Add Receipt", `${document.getElementById("rcptMethod").value} ₹${document.getElementById("rcptAmount").value}`);
-        saveAll(); e.target.reset(); document.getElementById("rcptDate").value = todayISO(); renderReceiptsTable();
+        saveAll(); document.getElementById("rcptAmount").value = ""; document.getElementById("rcptDate").value = todayISO(); renderReceiptsTable();
       });
+
       ["allocWeaverSelect", "allocReceiptSelect", "autoSplitMode"].forEach(id => document.getElementById(id).addEventListener("change", () => { manualOverrides = {}; draftCredits = {}; runAutoSplit(false); }));
       document.getElementById("btnRunAutoSplit").addEventListener("click", () => runAutoSplit(false));
       document.getElementById("btnClearOverrides").addEventListener("click", () => { manualOverrides = {}; draftCredits = {}; runAutoSplit(false); });
@@ -2332,14 +2006,14 @@
       document.getElementById("btnToggleDark").addEventListener("click",()=>{prefs.theme=prefs.theme==="dark"?"light":"dark";persistLocal();applyThemePrefs();});
       document.getElementById("btnToggleContrast").addEventListener("click",()=>{prefs.contrast=prefs.contrast==="high"?"normal":"high";persistLocal();applyThemePrefs();});
       document.getElementById("btnFlushQueue").addEventListener("click",flushOfflineQueue);
-      document.querySelectorAll("#mobileBottomNav .bottom-nav-btn").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.nav; if(k==="home")renderHome(); else if(k==="gst")document.getElementById("homeOpenGstInvoice").click(); else if(k==="dc")renderDcRegister(); else if(k==="weavers")renderList(); else if(k==="inventory")renderInventory(); else if(k==="ledger")renderLedger(); }));
+      document.querySelectorAll("#mobileBottomNav .bottom-nav-btn").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.nav; if(k==="home")renderHome(); else if(k==="gst")document.getElementById("homeOpenGstInvoice").click(); else if(k==="dc")renderDcRegister(); else if(k==="weavers")renderList(); else if(k==="inventory")renderInventory(true); else if(k==="ledger")renderLedger(); }));
       document.querySelectorAll(".btnGoHome").forEach(b=>b.addEventListener("click",renderHome));
       document.getElementById("homeOpenDcRegister").addEventListener("click",renderDcRegister);
       document.getElementById("homeOpenReports").addEventListener("click",()=>{activeReportTab="multi";renderReports();});
       document.getElementById("tabRepMulti").addEventListener("click",()=>{activeReportTab="multi";renderReports();});
       document.getElementById("tabRepLoom").addEventListener("click",()=>{activeReportTab="loom";renderReports();});
       document.getElementById("tabRepWeaver").addEventListener("click",()=>{activeReportTab="weaver";renderReports();});
-      ["repDataModeSelect","repMonthFilter","repFySelect","repWeaverSelect","repRowsPerPage"].forEach(id=>document.getElementById(id).addEventListener("change",renderReports));
+      ["repDataModeSelect","repMonthFilter","repFySelect","repWeaverSelect","repRowsPerPage"].forEach(id=>document.getElementById(id).addEventListener("change",()=>{ if(id==="repWeaverSelect") multiLoomState.rep=[]; renderReports(); }));
       document.getElementById("btnExportReportCsv").addEventListener("click",()=>downloadCsvRows(["ReportRow"], currentReportCsvRows, `Report_${activeReportTab}_${todayISO()}.csv`));
       document.getElementById("btnPrintReportView").addEventListener("click",()=>openDedicatedPrintPreview("reportPrintArea",document.getElementById("repSubTitle").textContent,`Statement_${todayISO()}.pdf`,"reportStatusBox","statement"));
       document.getElementById("homeOpenLedger").addEventListener("click",()=>{activeLedgerTab="gst";renderLedger();});
@@ -2350,7 +2024,7 @@
       document.getElementById("btnLedgerPdfView").addEventListener("click",()=>openDedicatedPrintPreview("ledgerPrintArea",document.getElementById("ledgerSubTitle").textContent,`Ledger_${activeLedgerTab}_${todayISO()}.pdf`,"ledgerStatusBox","statement"));
       document.getElementById("btnLedgerPdfDownload").addEventListener("click",()=>downloadPdfFromElement("ledgerPrintArea",`Ledger_${activeLedgerTab}_${todayISO()}.pdf`,"statement","ledgerStatusBox"));
       document.getElementById("homeGoWeavers").addEventListener("click",renderList);
-      document.getElementById("homeOpenInventory").addEventListener("click",renderInventory);
+      document.getElementById("homeOpenInventory").addEventListener("click",()=>renderInventory(true));
       document.getElementById("listSearchInput").addEventListener("input",renderList);
       document.getElementById("homeToggleSettings").addEventListener("click",()=>{if(!requireOwner("Owner PIN is required to change settings."))return;toggleHomeDrawer("homeSettingsDrawer","btnToggleHomeSettings");});
       document.getElementById("btnSaveHomeSettings").addEventListener("click",()=>{if(!requireOwner("Owner PIN is required to save settings."))return;shop.name=document.getElementById("homeShopNameInput").value.trim();prefs.ownerPin=(document.getElementById("ownerPinInput").value.trim()||"1234");prefs.operatorPin=(document.getElementById("operatorPinInput").value.trim()||"0000");prefs.dateFirstInTables=document.getElementById("dateFirstTablesSelect").value||"on";recordAudit("Settings", "Save", `Shop: ${shop.name || "GK Textiles"}`);saveAll();renderHome();});
@@ -2364,65 +2038,44 @@
       document.getElementById("tabForm2").addEventListener("click",()=>{document.getElementById("tabForm2").classList.add("active");document.getElementById("tabForm1").classList.remove("active");document.getElementById("addSimpleWeaverForm").classList.remove("hidden");document.getElementById("addWeaverForm").classList.add("hidden");});
       document.getElementById("btnBackList").addEventListener("click",renderList);
       document.getElementById("btnToggleAddLoom").addEventListener("click",()=>document.getElementById("addLoomForm").classList.toggle("hidden"));
-      document.getElementById("btnRemoveLoom").addEventListener("click",()=>{
-        if(!requireOwner("Owner PIN is required to remove a loom."))return;
-        const w=getWeaver(),l=getLoom(w);if(!w||!l)return; if(w.looms.length<=1){alert("At least one loom is required!");return;} if(!confirm(`Move loom "${l.loomNo}" to Recycle Bin?`))return;
-        moveToRecycleBin("LOOM", `${w.name} — ${l.loomNo}`, l, { weaverId: w.id }); w.looms=w.looms.filter(x=>x.id!==l.id);w.activeLoomId=getSortedLooms(w)[0]?.id||null;
-        recordAudit("Weavers", "Soft Delete Loom", `${w.name} - ${l.loomNo}`);saveAll();renderDetail();
-      });
+      document.getElementById("btnRemoveLoom").addEventListener("click",()=>{if(!requireOwner("Owner PIN is required to remove a loom."))return;const w=getWeaver(),l=getLoom(w);if(!w||!l)return;if(w.looms.length<=1){alert("At least one loom is required!");return;}if(!confirm(`Move loom "${l.loomNo}" to Recycle Bin?`))return;moveToRecycleBin("LOOM", `${w.name} — ${l.loomNo}`, l, { weaverId: w.id });w.looms=w.looms.filter(x=>x.id!==l.id);w.activeLoomId=getSortedLooms(w)[0]?.id||null;recordAudit("Weavers", "Soft Delete Loom", `${w.name} - ${l.loomNo}`);saveAll();renderDetail();});
       document.getElementById("selectLoom").addEventListener("change",e=>{const w=getWeaver();if(w)w.activeLoomId=+e.target.value;saveAll();renderDetail();});
       document.getElementById("selectWarp").addEventListener("change",e=>{const l=getLoom(getWeaver());if(l)l.activeWarpNo=+e.target.value;saveAll();renderDetail();});
-      document.getElementById("addWeaverForm").addEventListener("submit",e=>{e.preventDefault();const wid=Date.now(),lid=wid+1,name=document.getElementById("inWeaverName").value.trim();weavers.push({id:wid,weaverType:"factory",name,activeLoomId:lid,looms:[{id:lid,loomNo:document.getElementById("inLoomNo").value.trim(),advanceBalance:+document.getElementById("inAdvance").value||0,activeWarpNo:1,warps:[{warpNo:1,warpMeter:+document.getElementById("inWarpMeter").value||0,totalSarees:+document.getElementById("inWarpSarees").value||1,yarnPerSaree:+document.getElementById("inYarnPerSaree").value||0,jarigaiPerSaree:+document.getElementById("inJarigaiPerSaree").value||0,wagePerSaree:+document.getElementById("inWage").value||0,logs:[]}]}]});activeWeaverId=wid;recordAudit("Weavers", "Add Factory", name);saveAll();document.getElementById("addWeaverPanel").classList.add("hidden");e.target.reset();renderList();});
-      document.getElementById("addSimpleWeaverForm").addEventListener("submit",e=>{e.preventDefault();const wid=Date.now(),lid=wid+1,wage=+document.getElementById("inSimpleWage").value||0,name=document.getElementById("inSimpleName").value.trim();weavers.push({id:wid,weaverType:"simple",name,activeLoomId:lid,looms:[{id:lid,loomNo:"Main",advanceBalance:+document.getElementById("inSimpleAdvance").value||0,activeWarpNo:1,warps:[{warpNo:1,warpMeter:0,totalSarees:1,yarnPerSaree:0,jarigaiPerSaree:0,wagePerSaree:wage,logs:[]}]}]});activeWeaverId=wid;recordAudit("Weavers", "Add Simple", name);saveAll();document.getElementById("addWeaverPanel").classList.add("hidden");e.target.reset();renderList();});
-      document.getElementById("addLoomForm").addEventListener("submit",e=>{e.preventDefault();const w=getWeaver();if(!w)return;const lid=Date.now(),loomNo=document.getElementById("newLoomNo").value.trim();w.looms.push({id:lid,loomNo,advanceBalance:+document.getElementById("newLoomAdvance").value||0,activeWarpNo:1,warps:[{warpNo:1,warpMeter:+document.getElementById("newLoomWarpMeter").value||0,totalSarees:+document.getElementById("newLoomSarees").value||1,yarnPerSaree:+document.getElementById("newLoomYarnPerSaree").value||0,jarigaiPerSaree:+document.getElementById("newLoomJarigaiPerSaree").value||0,wagePerSaree:+document.getElementById("newLoomWage").value||0,logs:[]}]});w.activeLoomId=lid;recordAudit("Weavers", "Add Loom", `${w.name} - ${loomNo}`);saveAll();document.getElementById("addLoomForm").classList.add("hidden");renderDetail();});
-      document.getElementById("btnNextWarp").addEventListener("click",()=>{if(!requireOwner("Owner PIN is required to start a new warp."))return;const w=getWeaver(),l=getLoom(w);if(!w||!l)return;const nextNo=(l.warps.length||0)+1;l.warps.push({warpNo:nextNo,warpMeter:+document.getElementById("nextWarpMeter").value||0,totalSarees:+document.getElementById("nextWarpSarees").value||1,yarnPerSaree:+document.getElementById("nextWarpYarnPerSaree").value||0,jarigaiPerSaree:+document.getElementById("nextWarpJarigaiPerSaree").value||0,wagePerSaree:getWarp(l)?.wagePerSaree||0,logs:[]});l.activeWarpNo=nextNo;recordAudit("Warp", "New Warp", `${w.name} ${l.loomNo} Warp-${nextNo}`);saveAll();renderDetail();});
-      document.getElementById("prodForm").addEventListener("submit",e=>{e.preventDefault();const w=getWeaver(),l=getLoom(w),wp=getWarp(l);if(!w||!l||!wp)return;const simple=isSimpleWeaver(w),s=+document.getElementById("prodSarees").value||0,r=+document.getElementById("prodRate").value||0,gy=simple?0:(+document.getElementById("prodGivenYarn").value||0),ry=simple?0:(+document.getElementById("prodReturnYarn").value||0),gj=simple?0:(+document.getElementById("prodGivenJarigai").value||0),da=+document.getElementById("prodDeductAdv").value||0,mc=+document.getElementById("prodMidCash").value||0,g=s*r,n=g-da-mc;wp.wagePerSaree=r;l.advanceBalance=Math.max(0,(+l.advanceBalance||0)-da);wp.logs.unshift({date:document.getElementById("prodDate").value||todayISO(),sarees:s,givenYarnKg:gy,returnYarnKg:ry,givenJarigaiKg:gj,grossWage:g,deductAdv:da,midCash:mc,netWage:n});recordAudit("Production", "Add Entry", `${w.name} ${l.loomNo} ${s} sarees`);saveAll();renderDetail();});
-
-      document.getElementById("btnPrintStatement").addEventListener("click",()=>openDedicatedPrintPreview("statementCard", "Inventory Statement", `Inventory_Statement_${todayISO()}.pdf`, "stmtDateLabel", "statement"));
-      document.getElementById("invWeaverSelect").addEventListener("change",e=>{selectedInvWeaverId=+e.target.value;multiLoomState.bulk=[];renderInventory();});
-      document.getElementById("bulkYarnForm").addEventListener("submit",e=>{e.preventDefault();const w=weavers.find(x=>String(x.id)===String(selectedInvWeaverId));if(!w)return;const sortedLooms=getSortedLooms(w),targets=!multiLoomState.bulk.length?sortedLooms:sortedLooms.filter(l=>multiLoomState.bulk.includes(String(l.id))),mode=document.getElementById("bulkAllocMode").value,type=document.getElementById("bulkType").value,date=document.getElementById("bulkDate").value||todayISO(),totalY=+document.getElementById("bulkYarnKg").value||0,totalJ=+document.getElementById("bulkJarigaiKg").value||0,ref=document.getElementById("bulkRefNo").value.trim();if(mode!=="total_only"&&targets.length){const perY=mode==="equal"?totalY/targets.length:totalY,perJ=mode==="equal"?totalJ/targets.length:totalJ;targets.forEach(l=>{const wp=getWarp(l);if(wp)wp.logs.unshift({date,sarees:0,givenYarnKg:type==="ISSUE"?perY:0,returnYarnKg:type==="RETURN"?perY:0,givenJarigaiKg:type==="ISSUE"?perJ:0,grossWage:0,deductAdv:0,midCash:0,netWage:0});});}yarnLedger.unshift({id:Date.now(),date,weaverId:w.id,weaverName:w.name,ref,type,yarnKg:totalY,jarigaiKg:totalJ,loomNames:targets.map(l=>l.loomNo)});recordAudit("Inventory", type, `${w.name} Y:${totalY}kg J:${totalJ}kg`);saveAll();renderInventory();});
-
-      document.getElementById("btnOpenWeaverInvoice").addEventListener("click",()=>{
-        const w=getWeaver();if(!w)return;
-        const sortedLooms=getSortedLooms(w);multiLoomState.inv=[];
-        renderMultiLoomDropdown({ menuId:"invLoomMultiMenu", labelId:"invLoomMultiLabel", options:sortedLooms.map(l=>({value:String(l.id),label:l.loomNo})), selected:multiLoomState.inv, onChange:renderWeaverInvoice });
-        document.getElementById("weaverInvNoInput").value = localStorage.getItem(WEAVER_INV_NO_KEY) || "W-INV-1";
-        document.getElementById("invDateSelect").value=todayISO();
-        renderWeaverInvoice();showScreen("weaverInvoiceScreen");
-      });
-      ["invPrintMode","invDateSelect","invRowsPerPage"].forEach(id=>document.getElementById(id).addEventListener("change",renderWeaverInvoice));
-      document.getElementById("weaverInvNoInput").addEventListener("input", () => { document.getElementById("invNumberDisplay").textContent = document.getElementById("weaverInvNoInput").value.trim() || "W-INV-1"; });
+      document.getElementById("addWeaverForm").addEventListener("submit",e=>{e.preventDefault();const wid=Date.now(),lid=wid+1,name=document.getElementById("inWeaverName").value.trim();weavers.push({id:wid,weaverType:"factory",name,activeLoomId:lid,looms:[{id:lid,loomNo:document.getElementById("inLoomNo").value.trim(),advanceBalance:+document.getElementById("inAdvance").value||0,activeWarpNo:1,warps:[{warpNo:1,warpMeter:+document.getElementById("inWarpMeter").value||0,totalSarees:+document.getElementById("inWarpSarees").value||1,yarnPerSaree:+document.getElementById("inYarnPerSaree").value||0,jarigaiPerSaree:+document.getElementById("inJarigaiPerSaree").value||0,wagePerSaree:+document.getElementById("inWage").value||0,logs:[]}]}]});activeWeaverId=wid;recordAudit("Weavers", "Add Factory", name);saveAll();e.target.reset();document.getElementById("addWeaverPanel").classList.add("hidden");renderDetail();});
+      document.getElementById("addSimpleWeaverForm").addEventListener("submit",e=>{e.preventDefault();const wid=Date.now(),lid=wid+1,name=document.getElementById("inSimpleName").value.trim(),adv=+document.getElementById("inSimpleAdvance").value||0,wage=+document.getElementById("inSimpleWage").value||0;weavers.push({id:wid,weaverType:"simple",name,activeLoomId:lid,looms:[{id:lid,loomNo:"Simple",advanceBalance:adv,activeWarpNo:1,warps:[{warpNo:1,warpMeter:0,totalSarees:0,yarnPerSaree:0,jarigaiPerSaree:0,wagePerSaree:wage,logs:[]}]}]});activeWeaverId=wid;recordAudit("Weavers", "Add Simple", `${name} (Adv ₹${adv}, Wage ₹${wage})`);saveAll();e.target.reset();document.getElementById("addWeaverPanel").classList.add("hidden");renderDetail();});
+      document.getElementById("addLoomForm").addEventListener("submit",e=>{e.preventDefault();const w=getWeaver();if(!w)return;const lid=Date.now(),loomNo=document.getElementById("newLoomNo").value.trim();w.looms.push({id:lid,loomNo,advanceBalance:+document.getElementById("newLoomAdvance").value||0,activeWarpNo:1,warps:[{warpNo:1,warpMeter:+document.getElementById("newLoomWarpMeter").value||0,totalSarees:+document.getElementById("newLoomSarees").value||1,yarnPerSaree:+document.getElementById("newLoomYarnPerSaree").value||0,jarigaiPerSaree:+document.getElementById("newLoomJarigaiPerSaree").value||0,wagePerSaree:+document.getElementById("newLoomWage").value||0,logs:[]}]});w.activeLoomId=lid;recordAudit("Weavers", "Add Loom", `${w.name} - ${loomNo}`);saveAll();e.target.reset();document.getElementById("addLoomForm").classList.add("hidden");renderDetail();});
+      document.getElementById("prodForm").addEventListener("submit",e=>{e.preventDefault();const w=getWeaver(),l=getLoom(w),wp=getWarp(l);if(!w||!l||!wp)return;const simple=isSimpleWeaver(w),s=+document.getElementById("prodSarees").value||0,r=+document.getElementById("prodRate").value||0,gy=simple?0:(+document.getElementById("prodGivenYarn").value||0),ry=simple?0:(+document.getElementById("prodReturnYarn").value||0),gj=simple?0:(+document.getElementById("prodGivenJarigai").value||0),da=+document.getElementById("prodDeductAdv").value||0,mc=+document.getElementById("prodMidCash").value||0,g=s*r;wp.logs.unshift({date:document.getElementById("prodDate").value,sarees:s,givenYarnKg:gy,returnYarnKg:ry,givenJarigaiKg:gj,grossWage:g,deductAdv:da,midCash:mc,netWage:g-da-mc});l.advanceBalance=Math.max(0,(+l.advanceBalance||0)-da);recordAudit("Production", "Entry", `${w.name} ${l.loomNo} (${s} sarees)`);saveAll();renderDetail();});
+      document.getElementById("btnNextWarp").addEventListener("click",()=>{if(!requireOwner("Owner PIN is required to start a new warp."))return;const w=getWeaver(),l=getLoom(w),wp=getWarp(l);if(!w||!l||!wp)return;const t=calcWarpTotals(wp),nextNo=l.warps.length+1;l.warps.push({warpNo:nextNo,warpMeter:+document.getElementById("nextWarpMeter").value||0,totalSarees:+document.getElementById("nextWarpSarees").value||1,yarnPerSaree:+document.getElementById("nextWarpYarnPerSaree").value||0,jarigaiPerSaree:+document.getElementById("nextWarpJarigaiPerSaree").value||0,wagePerSaree:wp.wagePerSaree||0,carryForwardYarnKg:t.balYarn,carryForwardJarigaiKg:t.balJarigai,logs:[]});l.activeWarpNo=nextNo;recordAudit("Weavers", "New Warp", `${w.name} ${l.loomNo} Warp-${nextNo}`);saveAll();renderDetail();});
+      document.getElementById("btnOpenWeaverInvoice").addEventListener("click",()=>{const w=getWeaver();if(!w)return;showScreen("weaverInvoiceScreen");multiLoomState.inv=[];document.getElementById("invDateSelect").value=todayISO();document.getElementById("weaverInvNoInput").value=localStorage.getItem(WEAVER_INV_NO_KEY)||"W-INV-1";renderMultiLoomDropdown({menuId:"invLoomMultiMenu",labelId:"invLoomMultiLabel",options:getSortedLooms(w).map(l=>({value:String(l.id),label:l.loomNo})),selected:multiLoomState.inv,onChange:renderWeaverInvoice});renderWeaverInvoice();});
       document.getElementById("btnCloseWeaverInvoice").addEventListener("click",renderDetail);
-      document.getElementById("btnWeaverPdfDrive").addEventListener("click",()=>{
-        recordWeaverLedgerEntry();
-        const w=getWeaver(), invNo=document.getElementById("invNumberDisplay").textContent.trim();
-        openDedicatedPrintPreview("weaverInvoiceArea",`Weaver Wage — ${w?w.name:""} (${invNo})`,`Weaver_${invNo}_${todayISO()}.pdf`,"syncStatusBox","weaver");
-      });
-      document.getElementById("homeOpenGstInvoice").addEventListener("click",()=>{const sel=document.getElementById("customerSelect");sel.innerHTML=`<option value="">-- Saved Customer --</option>`+Object.keys(customers).map(k=>`<option value="${k}">${customers[k].name}</option>`).join("");document.getElementById("invoiceNoDisplay").innerText=localStorage.getItem(INV_NO_KEY)||"1";document.getElementById("dcNoDisplay").innerText=localStorage.getItem(DC_NO_KEY)||"1";document.getElementById("invoiceDateDisplay").innerText=formatDateDMY(todayISO());recalcInvoice();showScreen("gstInvoiceScreen");});
+      ["invPrintMode","invDateSelect","invRowsPerPage","weaverInvNoInput"].forEach(id=>document.getElementById(id).addEventListener("change",renderWeaverInvoice));
+      document.getElementById("btnWeaverPdfDrive").addEventListener("click",()=>{recordWeaverLedgerEntry();openDedicatedPrintPreview("weaverInvoiceArea","Weaver Wage Invoice",`Weaver_Invoice_${todayISO()}.pdf`,"syncStatusBox","weaver");});
+      document.getElementById("btnWeaverWhatsapp").addEventListener("click",async()=>{recordWeaverLedgerEntry();await downloadPdfFromElement("weaverInvoiceArea",`Weaver_Invoice_${todayISO()}.pdf`,"weaver","syncStatusBox");window.open(`https://wa.me/?text=${encodeURIComponent("Weaver Wage Invoice PDF downloaded.")}`,"_blank");});
+      document.getElementById("bulkYarnForm").addEventListener("submit",e=>{e.preventDefault();const w=weavers.find(x=>String(x.id)===String(document.getElementById("invWeaverSelect").value))||weavers[0];if(!w)return;const mode=document.getElementById("bulkAllocMode").value,type=document.getElementById("bulkType").value,refNo=document.getElementById("bulkRefNo").value.trim(),dt=document.getElementById("bulkDate").value,y=+document.getElementById("bulkYarnKg").value||0,j=+document.getElementById("bulkJarigaiKg").value||0;const sortedLooms=getSortedLooms(w),targetLooms=!multiLoomState.bulk.length?sortedLooms:sortedLooms.filter(l=>multiLoomState.bulk.includes(String(l.id)));if(mode==="total_only"){yarnLedger.unshift({id:Date.now(),weaverId:w.id,weaverName:w.name,loomId:"ALL",loomNo:"ALL",date:dt,type,refNo,yarnKg:y,jarigaiKg:j});}else{const n=Math.max(1,targetLooms.length),yShare=mode==="equal"?y/n:y,jShare=mode==="equal"?j/n:j;targetLooms.forEach((l,idx)=>{const wp=getWarp(l);if(wp)wp.logs.unshift({date:dt,sarees:0,givenYarnKg:type==="ISSUE"?yShare:0,returnYarnKg:type==="RETURN"?yShare:0,givenJarigaiKg:type==="ISSUE"?jShare:0,grossWage:0,deductAdv:0,midCash:0,netWage:0});yarnLedger.unshift({id:Date.now()+idx,weaverId:w.id,weaverName:w.name,loomId:l.id,loomNo:l.loomNo,date:dt,type,refNo,yarnKg:yShare,jarigaiKg:jShare});});}recordAudit("Inventory", `${type} Entry`, `${w.name} Yarn ${y}kg, Jarigai ${j}kg`);saveAll();renderInventory(false);});
+      document.getElementById("btnPrintStatement").addEventListener("click",()=>openDedicatedPrintPreview("statementCard","Inventory Statement",`Inventory_Statement_${todayISO()}.pdf`,"","statement"));
+      document.getElementById("btnExportCsv").addEventListener("click",()=>{const w=weavers.find(x=>String(x.id)===String(document.getElementById("invWeaverSelect").value))||weavers[0];if(!w)return;downloadCsvRows(["Date","Loom","Type","Ref","YarnKg","JarigaiKg"],yarnLedger.filter(r=>r.weaverId===w.id||r.weaverName===w.name).map(r=>[formatDateDMY(r.date),r.loomNo||"ALL",r.type,r.refNo||"",r.yarnKg,r.jarigaiKg]),`Inventory_${w.name}_${todayISO()}.csv`);});
+      document.getElementById("homeOpenGstInvoice").addEventListener("click",()=>{showScreen("gstInvoiceScreen");if(!document.getElementById("invoiceDateDisplay").innerText.trim())document.getElementById("invoiceDateDisplay").innerText=formatDateDMY(todayISO());document.getElementById("invoiceNoDisplay").innerText=localStorage.getItem(INV_NO_KEY)||"1";document.getElementById("dcNoDisplay").innerText=localStorage.getItem(DC_NO_KEY)||"1";recalcInvoice();});
       document.getElementById("gstRateSelect").addEventListener("change",recalcInvoice);
+      document.getElementById("btnAddItem").addEventListener("click",()=>{const tr=document.createElement("tr");tr.innerHTML=`<td class="text-center"><span class="row-num">1</span><button type="button" class="delete-row-btn">✕</button></td><td class="editable-cell item-name" contenteditable="true">Item</td><td class="text-right editable-cell item-qty" contenteditable="true">1</td><td class="text-right editable-cell item-price" contenteditable="true">0</td><td class="text-right font-bold item-amount">0.00</td>`;document.getElementById("itemsTableBody").appendChild(tr);recalcInvoice();});
+      document.getElementById("itemsTableBody").addEventListener("click",e=>{if(e.target.classList.contains("delete-row-btn")){if(document.querySelectorAll("#itemsTableBody tr").length>1){e.target.closest("tr").remove();recalcInvoice();}}});
+      document.getElementById("itemsTableBody").addEventListener("input",recalcInvoice);
       document.getElementById("btnOpenModal").addEventListener("click",()=>document.getElementById("addCustomerModal").classList.add("open"));
       document.getElementById("btnCancelModal").addEventListener("click",()=>document.getElementById("addCustomerModal").classList.remove("open"));
-      document.getElementById("btnSaveCustomer").addEventListener("click",()=>{const n=document.getElementById("newCustName").value.trim();if(!n)return;customers[n]={name:n,gstin:document.getElementById("newCustGSTIN").value.trim(),address:document.getElementById("newCustAddress").value.trim(),phone:document.getElementById("newCustPhone").value.trim()};saveAll();document.getElementById("addCustomerModal").classList.remove("open");document.getElementById("homeOpenGstInvoice").click();});
-      document.getElementById("btnAddItem").addEventListener("click",()=>{const tr=document.createElement("tr");tr.innerHTML=`<td class="text-center"><span class="row-num"></span><button type="button" class="delete-row-btn">✕</button></td><td class="editable-cell item-name" contenteditable="true">Item</td><td class="text-right editable-cell item-qty" contenteditable="true">1</td><td class="text-right editable-cell item-price" contenteditable="true">0</td><td class="text-right font-bold item-amount">0.00</td>`;document.getElementById("itemsTableBody").appendChild(tr);recalcInvoice();});
-      document.getElementById("itemsTableBody").addEventListener("input",recalcInvoice);
-      document.getElementById("itemsTableBody").addEventListener("click",e=>{if(e.target.classList.contains("delete-row-btn")){e.target.closest("tr").remove();recalcInvoice();}});
-      document.getElementById("btnGstPdfDrive").addEventListener("click",()=>{recordGstLedgerEntry();const inv=document.getElementById("invoiceNoDisplay").innerText.trim();openDedicatedPrintPreview("invoiceArea",`GST Invoice #${inv}`,`GST_Invoice_${inv}_${todayISO()}.pdf`,"gstStatusBox","gst");});
-      document.getElementById("btnPrintGst").addEventListener("click",()=>{recordGstLedgerEntry();const inv=document.getElementById("invoiceNoDisplay").innerText.trim();openDedicatedPrintPreview("invoiceArea",`GST Invoice #${inv}`,`GST_Invoice_${inv}_${todayISO()}.pdf`,"gstStatusBox","gst");localStorage.setItem(INV_NO_KEY,String((parseInt(inv,10)||1)+1));});
-      function shareWhatsappPdf(title){const msg=encodeURIComponent(`${title} — ${shop.name||"GK Textiles"} (${formatDateDMY(todayISO())})`);window.open(`https://wa.me/?text=${msg}`,"_blank");}
-      document.getElementById("btnSharePdfWhatsapp").addEventListener("click",()=>shareWhatsappPdf(pendingPrintJob.fileName));
-      document.getElementById("btnGstWhatsapp").addEventListener("click",()=>{recordGstLedgerEntry();shareWhatsappPdf(`GST Invoice #${document.getElementById("invoiceNoDisplay").innerText.trim()}`);});
-      document.getElementById("btnWeaverWhatsapp").addEventListener("click",()=>{recordWeaverLedgerEntry();shareWhatsappPdf(`Weaver Invoice ${document.getElementById("invNumberDisplay").textContent.trim()}`);});
-      document.getElementById("btnDcWhatsapp").addEventListener("click",()=>shareWhatsappPdf("Job Work DC Register"));
+      document.getElementById("btnSaveCustomer").addEventListener("click",()=>{const n=document.getElementById("newCustName").value.trim();if(!n)return;customers[n]={gstin:document.getElementById("newCustGSTIN").value.trim(),address:document.getElementById("newCustAddress").value.trim(),phone:document.getElementById("newCustPhone").value.trim()};recordAudit("Customers", "Add", n);saveAll();refreshCustomers();document.getElementById("addCustomerModal").classList.remove("open");});
+      document.getElementById("customerSelect").addEventListener("change",e=>{const c=customers[e.target.value];if(!c)return;document.getElementById("billToName").innerText=e.target.value;document.getElementById("billToGSTIN").innerText=c.gstin||"";document.getElementById("billToAddress").innerText=c.address||"";document.getElementById("billToPhone").innerText=c.phone||"";document.getElementById("shipToName").innerText=e.target.value;document.getElementById("shipToAddress").innerText=c.address||"";});
+      document.getElementById("btnPrintGst").addEventListener("click",()=>{recordGstLedgerEntry();const next=(parseInt(document.getElementById("invoiceNoDisplay").innerText,10)||1)+1;localStorage.setItem(INV_NO_KEY,String(next));openDedicatedPrintPreview("invoiceArea",`GST Invoice #${document.getElementById("invoiceNoDisplay").innerText}`,`GST_Invoice_${document.getElementById("invoiceNoDisplay").innerText}.pdf`,"gstStatusBox","gst");document.getElementById("invoiceNoDisplay").innerText=String(next);});
+      document.getElementById("btnGstPdfDrive").addEventListener("click",()=>{recordGstLedgerEntry();openDedicatedPrintPreview("invoiceArea",`GST Invoice #${document.getElementById("invoiceNoDisplay").innerText}`,`GST_Invoice_${document.getElementById("invoiceNoDisplay").innerText}.pdf`,"gstStatusBox","gst");});
+      document.getElementById("btnGstWhatsapp").addEventListener("click",async()=>{recordGstLedgerEntry();const inv=document.getElementById("invoiceNoDisplay").innerText.trim()||"1";await downloadPdfFromElement("invoiceArea",`GST_Invoice_${inv}.pdf`,"gst","gstStatusBox");window.open(`https://wa.me/?text=${encodeURIComponent(`GST Invoice #${inv} PDF downloaded.`)}`,"_blank");});
+      document.getElementById("btnBackupJson").addEventListener("click",()=>{const nowIso=new Date().toISOString();localStorage.setItem(LAST_JSON_BACKUP_KEY,nowIso);const b=new Blob([JSON.stringify(buildDbSnapshot(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`GK_Backup_${todayISO()}.json`;a.click();recordAudit("Backup", "JSON Export", todayISO());persistLocal();renderJsonBackupReminder();});
+      document.getElementById("btnEmailBackup").addEventListener("click",()=>{backupEmail=document.getElementById("backupEmailInput").value.trim();localStorage.setItem(BACKUP_EMAIL_KEY,backupEmail);window.location.href=`mailto:${encodeURIComponent(backupEmail)}?subject=${encodeURIComponent("GK Textiles Backup")}`;});
+      document.getElementById("btnOpenDriveBackup").addEventListener("click",()=>window.open("https://drive.google.com/drive/my-drive","_blank"));
+      document.getElementById("btnRestoreJsonTrigger").addEventListener("click",()=>{if(!requireOwner("Owner PIN is required to restore backup data."))return;document.getElementById("restoreFileInput").click();});
+      document.getElementById("restoreFileInput").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;applyDbSnapshot(JSON.parse(await f.text()));recordAudit("Backup", "JSON Restore", f.name);saveAll();renderHome();});
+      function refreshCustomers(){const s=document.getElementById("customerSelect");s.innerHTML=`<option value="">-- Saved Customer --</option>`+Object.keys(customers).map(k=>`<option value="${k}">${k}</option>`).join("");}
 
-      document.getElementById("btnBackupJson").addEventListener("click",()=>{const nowIso=new Date().toISOString();localStorage.setItem(LAST_JSON_BACKUP_KEY,nowIso);const snap=buildDbSnapshot();const blob=new Blob([JSON.stringify(snap,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`GK_Textiles_Backup_${todayISO()}.json`;a.click();recordAudit("Backup", "JSON Export", todayISO());saveAll();renderJsonBackupReminder();});
-      document.getElementById("btnRestoreJsonTrigger").addEventListener("click",()=>{if(!requireOwner("Owner PIN is required to restore backup."))return;document.getElementById("restoreFileInput").click();});
-      document.getElementById("restoreFileInput").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(String(r.result||"{}"));applyDbSnapshot(data);recordAudit("Backup", "JSON Restore", f.name);saveAll();renderHome();alert("Backup restored successfully!");}catch(_){alert("Invalid JSON file.");}};r.readAsText(f);e.target.value="";});
-
-      loadAll();
-      applyThemePrefs();
-      resetP3Form();
-      renderHome();
-      restoreLoginGateState();
+      window.gkApplyCloudSnapshot = snap => { if (!snap) return; applyDbSnapshot(snap); renderHome(); };
+      loadAll(); restoreLoginGateState(); refreshCustomers(); renderHome(); recalcInvoice();
+      if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
     })();
   </script>
 </body>
