@@ -274,7 +274,7 @@
   <div id="pinLockModal" class="auth-gate hidden" role="dialog" aria-modal="true">
     <div class="auth-card">
       <h3>🔐 Role PIN Lock</h3>
-      <div style="font-size:12px; color:var(--muted); margin-bottom:10px;"> <code></code> <code></code></div>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:10px;"><code></code>,<code></code></div>
       <div class="form-group"><label for="pinInput">PIN Code</label><input type="password" id="pinInput" inputmode="numeric" maxlength="6" placeholder="••••" /></div>
       <button type="button" id="btnUnlockPin" class="btn-green" style="width:100%;">Unlock</button>
       <div id="pinMsg" class="auth-msg"></div>
@@ -415,7 +415,8 @@
           <div class="widget-card">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
               <h4 style="margin:0;">🛡️ Audit Log (Activity & Edit History)</h4>
-              <div style="display:flex; gap:6px;">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" id="btnArchiveOldLogs" class="btn-amber owner-only" style="padding:5px 10px; font-size:12px;">📦 Archive Logs</button>
                 <button type="button" id="btnExportAuditCsv" class="btn-teal" style="padding:5px 10px; font-size:12px;">📥 Audit CSV</button>
                 <button type="button" id="btnClearAuditLog" class="btn-red owner-only" style="padding:5px 10px; font-size:12px;">Clear Log</button>
               </div>
@@ -438,9 +439,13 @@
           <button type="button" class="btn-gray btnGoHome">🏠 Home</button>
           <h1 style="margin:0;">💰 Amount Entry</h1>
         </div>
-        <div class="tab-row" style="margin:0;">
-          <button type="button" id="tabAmtPage1" class="tab-btn active">Page 1: Receipt Entry</button>
-          <button type="button" id="tabAmtPage2" class="tab-btn">Page 2: Loom-Wise & Excess</button>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <div class="tab-row" style="margin:0;">
+            <button type="button" id="tabAmtPage1" class="tab-btn active">Page 1: Receipt Entry</button>
+            <button type="button" id="tabAmtPage2" class="tab-btn">Page 2: Loom-Wise & Excess</button>
+          </div>
+          <button type="button" id="btnAmtPdfView" class="btn-green">📄 PDF View</button>
+          <button type="button" id="btnAmtCsvExport" class="btn-teal">📥 CSV</button>
         </div>
       </div>
 
@@ -463,11 +468,18 @@
           <button type="submit" class="btn-green">+ Add Receipt</button>
         </form>
 
-        <div class="card">
-          <h3>Receipts Table</h3>
+        <div class="card" id="amtPage1PrintArea">
+          <div class="shop-banner">
+            <div>
+              <p class="shop-title" id="amtP1ShopTitle">GK Textiles</p>
+              <div style="font-size:12px; color:var(--muted); font-weight:700;">Amount Entry Statement — Master Weaver Receipts (Page 1)</div>
+            </div>
+            <div style="font-size:12px; font-weight:700;" id="amtP1DateLabel"></div>
+          </div>
+          <div class="summary-strip" id="amtP1SummaryStrip" style="margin-bottom:10px;"></div>
           <div class="table-wrap">
             <table class="loom-table" style="min-width:560px;">
-              <thead><tr><th>Date</th><th>Payment Method</th><th>Amount</th><th>Allocated</th><th>Unallocated</th><th>Action</th></tr></thead>
+              <thead><tr><th>Date</th><th>Payment Method</th><th>Amount</th><th>Allocated</th><th>Unallocated</th><th class="no-pdf">Action</th></tr></thead>
               <tbody id="receiptsTableBody"></tbody>
             </table>
           </div>
@@ -520,11 +532,18 @@
           </div>
         </div>
 
-        <div class="card">
-          <h3>Saved Allocations & Next-Cycle Excess Rows</h3>
+        <div class="card" id="amtPage2PrintArea">
+          <div class="shop-banner">
+            <div>
+              <p class="shop-title" id="amtP2ShopTitle">GK Textiles</p>
+              <div style="font-size:12px; color:var(--muted); font-weight:700;">Amount Entry Statement — Loom-Wise Allocations & Excess Advance (Page 2)</div>
+            </div>
+            <div style="font-size:12px; font-weight:700;" id="amtP2DateLabel"></div>
+          </div>
+          <div class="summary-strip" id="amtP2SummaryStrip" style="margin-bottom:10px;"></div>
           <div class="table-wrap">
             <table class="loom-table" style="min-width:820px;">
-              <thead><tr><th>Date</th><th>Weaver</th><th>Loom / Row Type</th><th>Invoice</th><th>Credited</th><th>Balance / Advance</th><th>Status</th><th>Action</th></tr></thead>
+              <thead><tr><th>Date</th><th>Weaver</th><th>Loom / Row Type</th><th>Invoice</th><th>Credited</th><th>Balance / Advance</th><th>Status</th><th class="no-pdf">Action</th></tr></thead>
               <tbody id="savedAllocTableBody"></tbody>
             </table>
           </div>
@@ -1184,6 +1203,27 @@
         recycleBin = recycleBin.filter(item => new Date(item.deletedAt).getTime() >= cutoff);
       }
 
+      function archiveOldLogsAndTrim() {
+        if (!requireOwner("Owner PIN is required to archive logs.")) return;
+        const archivePayload = {
+          archivedAt: new Date().toISOString(),
+          auditLog,
+          recycleBin
+        };
+        const blob = new Blob([JSON.stringify(archivePayload, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `GK_ARCHIVE_${todayISO()}.json`;
+        a.click();
+
+        auditLog = auditLog.slice(0, 50);
+        purgeExpiredRecycleItems();
+        recordAudit("Maintenance", "Archive", "Exported old audit/recycle logs & trimmed state");
+        saveAll();
+        renderRecycleBin();
+        renderAuditLog();
+      }
+
       function moveToRecycleBin(type, label, payload, meta) {
         purgeExpiredRecycleItems();
         recycleBin.unshift({ binId: "rb_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), deletedAt: new Date().toISOString(), type, label: String(label || type), payload: JSON.parse(JSON.stringify(payload)), meta: meta || {} });
@@ -1353,6 +1393,45 @@
         if (typeof loom.pendingInvoiceOverride === "number") return Math.max(0, loom.pendingInvoiceOverride);
         return Math.max(0, Number(t.totalNetWage) || 0);
       }
+      function updateAmountStatementHeaders() {
+        const shopLabel = shop.name || "GK Textiles";
+        const todayText = `Date: ${formatDateDMY(todayISO())}`;
+
+        const p1Shop = document.getElementById("amtP1ShopTitle");
+        const p1Date = document.getElementById("amtP1DateLabel");
+        const p1Strip = document.getElementById("amtP1SummaryStrip");
+        if (p1Shop) p1Shop.textContent = shopLabel;
+        if (p1Date) p1Date.textContent = todayText;
+        if (p1Strip) {
+          const totalRcpt = amtReceipts.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+          const totalAlloc = amtReceipts.reduce((s, r) => s + getAllocatedForReceipt(r.id), 0);
+          const totalUnalloc = totalRcpt - totalAlloc;
+          p1Strip.innerHTML = `
+            <div class="sum-box"><div class="sum-box-label">Receipts</div><div class="sum-box-val">${formatNumIN(amtReceipts.length)}</div></div>
+            <div class="sum-box"><div class="sum-box-label">Total Received</div><div class="sum-box-val">${formatINR(totalRcpt)}</div></div>
+            <div class="sum-box"><div class="sum-box-label">Allocated</div><div class="sum-box-val">${formatINR(totalAlloc)}</div></div>
+            <div class="sum-box"><div class="sum-box-label">Unallocated</div><div class="sum-box-val">${formatINR(totalUnalloc)}</div></div>
+          `;
+        }
+
+        const p2Shop = document.getElementById("amtP2ShopTitle");
+        const p2Date = document.getElementById("amtP2DateLabel");
+        const p2Strip = document.getElementById("amtP2SummaryStrip");
+        if (p2Shop) p2Shop.textContent = shopLabel;
+        if (p2Date) p2Date.textContent = todayText;
+        if (p2Strip) {
+          const totalInv = amtAllocations.reduce((s, a) => s + (Number(a.invoiceAmount) || 0), 0);
+          const totalCred = amtAllocations.reduce((s, a) => s + (Number(a.credited) || 0), 0);
+          const totalPend = amtAllocations.reduce((s, a) => s + (Number(a.pending) || 0), 0);
+          const totalExc = amtAllocations.reduce((s, a) => s + (Number(a.excess) || 0), 0);
+          p2Strip.innerHTML = `
+            <div class="sum-box"><div class="sum-box-label">Total Invoice</div><div class="sum-box-val">${formatINR(totalInv)}</div></div>
+            <div class="sum-box"><div class="sum-box-label">Total Credited</div><div class="sum-box-val">${formatINR(totalCred)}</div></div>
+            <div class="sum-box"><div class="sum-box-label">Total Pending</div><div class="sum-box-val">${formatINR(totalPend)}</div></div>
+            <div class="sum-box"><div class="sum-box-label">Excess Advance</div><div class="sum-box-val">${formatINR(totalExc)}</div></div>
+          `;
+        }
+      }
       function openAmountEntry(tab = "page1") {
         showScreen("amountEntryScreen");
         document.getElementById("tabAmtPage1").classList.toggle("active", tab === "page1");
@@ -1362,17 +1441,18 @@
         document.getElementById("rcptDate").value = todayISO();
         renderReceiptsTable();
         if (tab === "page2") { populateAllocSelectors(); runAutoSplit(false); renderSavedAllocationsTable(); }
+        updateAmountStatementHeaders();
       }
       function renderReceiptsTable() {
         const tb = document.getElementById("receiptsTableBody");
-        if (!amtReceipts.length) { tb.innerHTML = `<tr><td colspan="6">No receipts recorded yet.</td></tr>`; return; }
+        if (!amtReceipts.length) { tb.innerHTML = `<tr><td colspan="6">No receipts recorded yet.</td></tr>`; updateAmountStatementHeaders(); return; }
         tb.innerHTML = amtReceipts.map(r => {
           const alloc = getAllocatedForReceipt(r.id), unalloc = (Number(r.amount) || 0) - alloc;
-          return `<tr><td>${formatDateDMY(r.date)}</td><td><span class="badge">${r.method}</span></td><td><strong>${formatINR(r.amount)}</strong></td><td>${formatINR(alloc)}</td><td class="${unalloc < 0 ? "pool-warn" : ""}">${formatINR(unalloc)}</td><td><button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;" data-alloc-rcpt="${r.id}">Allocate</button> <button type="button" class="btn-red owner-only" data-del-rcpt="${r.id}">✕</button></td></tr>`;
+          return `<tr><td>${formatDateDMY(r.date)}</td><td><span class="badge">${r.method}</span></td><td><strong>${formatINR(r.amount)}</strong></td><td>${formatINR(alloc)}</td><td class="${unalloc < 0 ? "pool-warn" : ""}">${formatINR(unalloc)}</td><td class="no-pdf"><button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;" data-alloc-rcpt="${r.id}">Allocate</button> <button type="button" class="btn-red owner-only" data-del-rcpt="${r.id}">✕</button></td></tr>`;
         }).join("");
         tb.querySelectorAll("[data-alloc-rcpt]").forEach(btn => btn.addEventListener("click", () => { openAmountEntry("page2"); document.getElementById("allocReceiptSelect").value = btn.dataset.allocRcpt; manualOverrides = {}; draftCredits = {}; runAutoSplit(true); }));
         tb.querySelectorAll("[data-del-rcpt]").forEach(btn => btn.addEventListener("click", () => { if (!requireOwner("Owner PIN is required to delete a receipt.")) return; amtReceipts = amtReceipts.filter(x => x.id !== btn.dataset.delRcpt); recordAudit("Amount Entry", "Delete Receipt", btn.dataset.delRcpt); saveAll(); renderReceiptsTable(); }));
-        applyRolePermissions(); moveDateFirstInTable(tb.closest("table"));
+        applyRolePermissions(); moveDateFirstInTable(tb.closest("table")); updateAmountStatementHeaders();
       }
       function populateAllocSelectors() {
         const wSel = document.getElementById("allocWeaverSelect"), prevW = wSel.value;
@@ -1441,16 +1521,44 @@
       }
       function renderSavedAllocationsTable() {
         const tb = document.getElementById("savedAllocTableBody");
-        if (!amtAllocations.length) { tb.innerHTML = `<tr><td colspan="8">No saved allocations yet.</td></tr>`; return; }
+        if (!amtAllocations.length) { tb.innerHTML = `<tr><td colspan="8">No saved allocations yet.</td></tr>`; updateAmountStatementHeaders(); return; }
         const rows = [];
         amtAllocations.forEach(a => {
-          rows.push(`<tr><td>${formatDateDMY(a.date)}</td><td>${a.weaverName}</td><td>${a.loomNo} ${a.override ? `<span class="badge">Manual</span>` : `<span class="badge">Auto</span>`}</td><td>${formatINR(a.invoiceAmount)}</td><td>${formatINR(a.credited)}</td><td>${formatINR(a.pending)}</td><td><span class="status-badge ${a.pending === 0 ? "status-ok" : "status-pending"}">${a.pending === 0 ? "Paid" : "Pending"}</span></td><td><button type="button" class="btn-red owner-only" data-del-alloc="${a.id}">✕</button></td></tr>`);
-          if (a.excess > 0) rows.push(`<tr class="excess-row"><td>${formatDateDMY(a.date)}</td><td>${a.weaverName}</td><td>↳ Excess Advance (${a.loomNo})</td><td>-</td><td>+${formatINR(a.excess)}</td><td>Next Cycle Advance</td><td><span class="status-badge status-excess">Carried</span></td><td>-</td></tr>`);
+          rows.push(`<tr><td>${formatDateDMY(a.date)}</td><td>${a.weaverName}</td><td>${a.loomNo} ${a.override ? `<span class="badge">Manual</span>` : `<span class="badge">Auto</span>`}</td><td>${formatINR(a.invoiceAmount)}</td><td>${formatINR(a.credited)}</td><td>${formatINR(a.pending)}</td><td><span class="status-badge ${a.pending === 0 ? "status-ok" : "status-pending"}">${a.pending === 0 ? "Paid" : "Pending"}</span></td><td class="no-pdf"><button type="button" class="btn-red owner-only" data-del-alloc="${a.id}">✕</button></td></tr>`);
+          if (a.excess > 0) rows.push(`<tr class="excess-row"><td>${formatDateDMY(a.date)}</td><td>${a.weaverName}</td><td>↳ Excess Advance (${a.loomNo})</td><td>-</td><td>+${formatINR(a.excess)}</td><td>Next Cycle Advance</td><td><span class="status-badge status-excess">Carried</span></td><td class="no-pdf">-</td></tr>`);
         });
         tb.innerHTML = rows.join("");
         tb.querySelectorAll("[data-del-alloc]").forEach(btn => btn.addEventListener("click", () => { if (!requireOwner("Owner PIN required.")) return; amtAllocations = amtAllocations.filter(x => x.id !== btn.dataset.delAlloc); saveAll(); renderSavedAllocationsTable(); }));
-        applyRolePermissions(); moveDateFirstInTable(tb.closest("table"));
+        applyRolePermissions(); moveDateFirstInTable(tb.closest("table")); updateAmountStatementHeaders();
       }
+
+      document.getElementById("btnAmtPdfView").addEventListener("click", () => {
+        updateAmountStatementHeaders();
+        const isPage1 = !document.getElementById("amtPage1Panel").classList.contains("hidden");
+        if (isPage1) {
+          openDedicatedPrintPreview("amtPage1PrintArea", "Amount Entry — Receipts Statement", `Amount_Receipts_${todayISO()}.pdf`, "", "statement");
+        } else {
+          openDedicatedPrintPreview("amtPage2PrintArea", "Amount Entry — Loom Allocations Statement", `Amount_Allocations_${todayISO()}.pdf`, "", "statement");
+        }
+      });
+
+      document.getElementById("btnAmtCsvExport").addEventListener("click", () => {
+        const isPage1 = !document.getElementById("amtPage1Panel").classList.contains("hidden");
+        if (isPage1) {
+          const rows = amtReceipts.map(r => {
+            const alloc = getAllocatedForReceipt(r.id);
+            return [formatDateDMY(r.date), r.method, (+r.amount || 0).toFixed(2), alloc.toFixed(2), ((+r.amount || 0) - alloc).toFixed(2)];
+          });
+          downloadCsvRows(["Date", "Method", "Amount", "Allocated", "Unallocated"], rows, `Amount_Receipts_${todayISO()}.csv`);
+        } else {
+          const rows = amtAllocations.map(a => [
+            formatDateDMY(a.date), a.weaverName, a.loomNo,
+            (+a.invoiceAmount || 0).toFixed(2), (+a.credited || 0).toFixed(2),
+            (+a.pending || 0).toFixed(2), (+a.excess || 0).toFixed(2)
+          ]);
+          downloadCsvRows(["Date", "Weaver", "Loom", "Invoice", "Credited", "Pending", "Excess"], rows, `Amount_Allocations_${todayISO()}.csv`);
+        }
+      });
 
       function getWeaver() { return weavers.find(w => w.id === activeWeaverId) || weavers[0] || null; }
       function getLoom(w) { const s = getSortedLooms(w); return w ? (s.find(l => l.id === w.activeLoomId) || s[0] || null) : null; }
@@ -1465,7 +1573,6 @@
         return { logs, cfYarn, cfJarigai, recSarees, balSarees:(+warp.totalSarees||0)-recSarees, reqYarn, netGivenYarn, balYarn:reqYarn-netGivenYarn, reqJarigai, netGivenJarigai, balJarigai:reqJarigai-netGivenJarigai, totalMidCash, totalNetWage };
       }
 
-      // Page Total stays inside the SAME page's <tfoot> and is optional (disabled on Summary table)
       function buildPaginatedTableHtml(headers, rows, rowsPerPage, pageFooterBuilder, emptyText, showPageFooter = true) {
         const size = Math.max(3, parseInt(rowsPerPage, 10) || 8);
         if (!rows.length) return `<div class="table-wrap"><table class="loom-table"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody><tr><td colspan="${headers.length}">${emptyText || "No records found."}</td></tr></tbody></table></div>`;
@@ -1549,7 +1656,7 @@
         const tb = document.getElementById("dcTableBody");
         tb.innerHTML = dcRegister.length ? dcRegister.map(d => `<tr><td><strong>${d.dcNo}</strong></td><td>${formatDateDMY(d.date)}</td><td>${d.party}</td><td>${d.type}</td><td>${d.item}</td><td>${formatNumIN(d.qty, 3)}</td><td>${d.linkedInvoiceNo ? `<span class="badge">Inv #${d.linkedInvoiceNo}</span>` : "-"}</td><td>${d.note||""}</td><td><span class="status-badge ${d.status==="Received"?"status-ok":"status-pending"}">${d.status}</span></td><td><button type="button" class="btn-teal" style="padding:4px 7px;font-size:11px;" data-toggle-dc="${d.id}">Toggle</button> <button type="button" class="btn-red owner-only" data-del-dc="${d.id}">✕</button></td></tr>`).join("") : `<tr><td colspan="10">No DC records found.</td></tr>`;
         tb.querySelectorAll("[data-toggle-dc]").forEach(b => b.addEventListener("click", () => { const item = dcRegister.find(x => String(x.id) === b.dataset.toggleDc); if (!item) return; item.status = item.status === "Pending" ? "Received" : "Pending"; recordAudit("DC Register", "Status Toggle", `DC #${item.dcNo} → ${item.status}`); saveAll(); renderDcRegister(); }));
-        tb.querySelectorAll("[data-del-dc]").forEach(b => b.addEventListener("click", () => {
+        tb.querySelectorAll("[data-del-dc]").forEach(b => btn.addEventListener("click", () => {
           if (!requireOwner("Owner PIN is required to delete a DC.")) return;
           const target = dcRegister.find(x => String(x.id) === b.dataset.delDc);
           if (target) moveToRecycleBin("DC", `DC #${target.dcNo} — ${target.party} (${target.item})`, target);
@@ -1884,6 +1991,7 @@
       document.getElementById("listSearchInput").addEventListener("input",renderList);
       document.getElementById("homeToggleSettings").addEventListener("click",()=>{if(!requireOwner("Owner PIN is required to change settings."))return;toggleHomeDrawer("homeSettingsDrawer","btnToggleHomeSettings");});
       document.getElementById("btnSaveHomeSettings").addEventListener("click",()=>{if(!requireOwner("Owner PIN is required to save settings."))return;shop.name=document.getElementById("homeShopNameInput").value.trim();prefs.ownerPin=(document.getElementById("ownerPinInput").value.trim()||"1234");prefs.operatorPin=(document.getElementById("operatorPinInput").value.trim()||"0000");prefs.dateFirstInTables=document.getElementById("dateFirstTablesSelect").value||"on";recordAudit("Settings", "Save", `Shop: ${shop.name || "GK Textiles"}`);saveAll();renderHome();});
+      document.getElementById("btnArchiveOldLogs").addEventListener("click",archiveOldLogsAndTrim);
       document.getElementById("btnExportAuditCsv").addEventListener("click",()=>downloadCsvRows(["Time","Role","Module","Action","Details"], auditLog.map(a=>[a.at,a.role,a.module,a.action,a.details]), `Audit_Log_${todayISO()}.csv`));
       document.getElementById("btnClearAuditLog").addEventListener("click",()=>{if(!requireOwner("Owner PIN is required to clear audit log."))return;auditLog=[];saveAll();renderAuditLog();});
       document.getElementById("btnLogout").addEventListener("click",()=>{if(typeof window.gkLogout==="function")window.gkLogout();});
@@ -1974,6 +2082,12 @@
       try { const snap = await getDoc(doc(db, "users", user.uid, "appData", "state")); if (snap.exists() && typeof window.gkApplyCloudSnapshot === "function") window.gkApplyCloudSnapshot(snap.data()); } catch (_) {}
       window.gkOnUserSignedIn?.();
     });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
